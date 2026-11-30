@@ -112,7 +112,25 @@ export function renderPublicText(source, siteUrl, env = process.env) {
   if (mapsApiKey && !/^[A-Za-z0-9_-]+$/.test(mapsApiKey)) {
     throw new Error("GOOGLE_MAPS_API_KEY contains invalid characters.");
   }
+  const leadEndpointUrl = env.LEAD_ENDPOINT_URL?.trim() || "";
+  if (leadEndpointUrl) {
+    let parsed;
+    try {
+      parsed = new URL(leadEndpointUrl);
+    } catch {
+      throw new Error("LEAD_ENDPOINT_URL must be a valid HTTPS URL.");
+    }
+    if (parsed.protocol !== "https:") {
+      throw new Error("LEAD_ENDPOINT_URL must use HTTPS.");
+    }
+  }
+  const ga4MeasurementId = env.GA4_MEASUREMENT_ID?.trim() || "";
+  if (ga4MeasurementId && !/^G-[A-Z0-9]+$/i.test(ga4MeasurementId)) {
+    throw new Error("GA4_MEASUREMENT_ID must match G-XXXXXXXXXX format.");
+  }
   return source
     .replaceAll("__SITE_URL__", siteUrl)
-    .replaceAll("__GOOGLE_MAPS_API_KEY__", mapsApiKey);
+    .replaceAll("__GOOGLE_MAPS_API_KEY__", mapsApiKey)
+    .replaceAll("__LEAD_ENDPOINT_URL__", leadEndpointUrl)
+    .replaceAll("__GA4_MEASUREMENT_ID__", ga4MeasurementId);
 }

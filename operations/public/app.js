@@ -674,6 +674,47 @@ function initFaqAccordion() {
 // Keep duplicate protection in memory only; never persist customer details.
 const recentLeadSubmissions = new Map();
 
+function getLeadEndpoint(formEl) {
+  const inline = formEl.dataset.leadEndpoint?.trim();
+  if (inline && !inline.startsWith("__")) return inline;
+  const meta = document.querySelector('meta[name="sarathi-lead-endpoint"]')?.content?.trim();
+  if (meta && !meta.startsWith("__")) return meta;
+  return "";
+}
+
+function createHandoffControls(waUrl, waMessage) {
+  const waLink = element("a", "button whatsapp-btn", "");
+  waLink.href = waUrl;
+  waLink.target = "_blank";
+  waLink.rel = "noopener noreferrer";
+  const svgNS = "http://www.w3.org/2000/svg";
+  const waSvg = document.createElementNS(svgNS, "svg");
+  waSvg.setAttribute("viewBox", "0 0 24 24");
+  waSvg.setAttribute("aria-hidden", "true");
+  const waPath = document.createElementNS(svgNS, "path");
+  waPath.setAttribute(
+    "d",
+    "M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.375c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.516.078-1.156.109-1.875-.125-.438-.141-.984-.328-1.688-.641-2.969-1.281-4.906-4.281-5.047-4.469-.141-.188-1.203-1.609-1.203-3.063s.766-2.172 1.031-2.469c.266-.297.578-.375.781-.375.188 0 .391 0 .563.016.188.016.438-.078.688.516.25.609.859 2.094.938 2.25.078.156.125.328.016.531-.094.203-.156.328-.313.5-.156.172-.313.391-.453.516-.156.156-.313.328-.141.641.172.313.781 1.281 1.672 2.078 1.156 1.031 2.125 1.344 2.438 1.5.313.156.484.125.672-.078.188-.203.781-.906.984-1.219.203-.313.406-.266.688-.156.281.109 1.797.844 2.109 1s.516.234.594.359c.078.125.078.734-.172 1.438z"
+  );
+  waSvg.append(waPath);
+  waLink.append(waSvg, document.createTextNode("Open prepared enquiry in WhatsApp"));
+
+  const copyBtn = element("button", "button ghost lead-copy-btn", "Copy enquiry details");
+  copyBtn.type = "button";
+  copyBtn.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(waMessage);
+      copyBtn.textContent = "Copied! Paste in WhatsApp or SMS";
+    } catch {
+      copyBtn.textContent = "Please call +91 83697 04457";
+    }
+  });
+
+  const actions = element("div", "lead-handoff-actions");
+  actions.append(waLink, copyBtn);
+  return actions;
+}
+
 function initLeadForms() {
   // Remove records saved by older versions of this website on this device.
   try {
@@ -724,7 +765,7 @@ function initLeadForms() {
       feedback.textContent = "";
     });
 
-    formEl.addEventListener("submit", (event) => {
+    formEl.addEventListener("submit", async (event) => {
       event.preventDefault();
       if (formEl.dataset.submitting === "true" || formEl.elements.botcheck?.value) return;
 
@@ -756,7 +797,7 @@ function initLeadForms() {
         if (message && !firstInvalid) firstInvalid = control;
       });
       if (firstInvalid) {
-        feedback.textContent = "Please correct the highlighted fields before opening WhatsApp.";
+        feedback.textContent = "Please correct the highlighted fields before submitting.";
         feedback.className = "lead-feedback error";
         firstInvalid.focus();
         window.dispatchEvent(
@@ -767,28 +808,28 @@ function initLeadForms() {
         return;
       }
 
+      const locality = fields.leadLocality.value;
+      const propertyType = fields.leadSpace.value;
       const service = fields.leadService.value;
+      const requirement = fields.leadRequirement?.value.trim().slice(0, 600) || "";
       const waMessage = formatLeadWhatsAppMessage({
         name,
         phone: standardPhone,
-        locality: fields.leadLocality.value,
-        propertyType: fields.leadSpace.value,
+        locality,
+        propertyType,
         service,
-        message: fields.leadRequirement?.value.trim().slice(0, 600) || "",
+        message: requirement,
         formSource
       });
       const waUrl = buildWhatsAppUrl(CONTACT_CONFIG.whatsappNumber, waMessage);
-      const link = element("a", "button whatsapp-btn", "Open prepared enquiry in WhatsApp");
-      link.href = waUrl;
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
+      const handoffControls = createHandoffControls(waUrl, waMessage);
       handoff.replaceChildren(
         element(
           "p",
           "",
-          "If WhatsApp did not open, use this link. Review your details and press Send there."
+          "You can also send your prepared enquiry directly on WhatsApp or copy it below."
         ),
-        link
+        handoffControls
       );
       handoff.hidden = false;
 
@@ -800,10 +841,10 @@ function initLeadForms() {
       const fingerprint = JSON.stringify([
         name,
         standardPhone,
-        fields.leadLocality.value,
-        fields.leadSpace.value,
+        locality,
+        propertyType,
         service,
-        fields.leadRequirement?.value.trim() || ""
+        requirement
       ]);
       if (recentLeadSubmissions.has(fingerprint)) {
         feedback.textContent =
@@ -816,12 +857,63 @@ function initLeadForms() {
       formEl.setAttribute("aria-busy", "true");
       const buttonContent = [...submitBtn.childNodes].map((node) => node.cloneNode(true));
       submitBtn.disabled = true;
+      recentLeadSubmissions.set(fingerprint, now);
+
+      const endpoint = getLeadEndpoint(formEl);
+      if (endpoint) {
+        submitBtn.textContent = "Sending enquiry…";
+        feedback.textContent = "Submitting your survey enquiry…";
+        feedback.className = "lead-feedback loading";
+        try {
+          const response = await fetch(endpoint, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              Accept: "application/json"
+            },
+            body: JSON.stringify({
+              name,
+              phone: standardPhone,
+              locality,
+              propertyType,
+              service,
+              message: requirement,
+              formSource,
+              pageUrl: window.location.href
+            })
+          });
+          if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          feedback.textContent =
+            "Enquiry received! Our Mira-Bhayandar team will contact you to confirm your site survey timing.";
+          feedback.className = "lead-feedback success";
+          window.dispatchEvent(
+            new CustomEvent("sarathi:event", {
+              detail: { event: "lead_form_submitted", formSource, service, delivery: "api" }
+            })
+          );
+        } catch {
+          feedback.textContent =
+            "Direct submission is temporarily unavailable. Please tap WhatsApp below or call +91 83697 04457 so we do not miss your enquiry.";
+          feedback.className = "lead-feedback error";
+          window.dispatchEvent(
+            new CustomEvent("sarathi:event", {
+              detail: { event: "form_submission_failure", formSource, reason: "api_error" }
+            })
+          );
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.replaceChildren(...buttonContent);
+          formEl.removeAttribute("aria-busy");
+          formEl.dataset.submitting = "false";
+        }
+        return;
+      }
+
       submitBtn.textContent = "Opening WhatsApp…";
       feedback.textContent = "Preparing your WhatsApp enquiry…";
       feedback.className = "lead-feedback loading";
-      recentLeadSubmissions.set(fingerprint, now);
       try {
-        // Synchronous launch preserves browser user activation; no request is sent by this site.
+        // Synchronous launch preserves browser user activation when no backend endpoint is configured.
         window.open(waUrl, "_blank", "noopener,noreferrer");
       } catch {
         // The accessible handoff link remains available for blocked popups.
@@ -913,6 +1005,39 @@ function initAnalytics() {
         })
       );
     });
+  });
+
+  const ga4Id = document.querySelector('meta[name="sarathi-ga4-id"]')?.content?.trim() || "";
+  if (ga4Id && /^G-[A-Z0-9]+$/i.test(ga4Id)) {
+    window.dataLayer = window.dataLayer || [];
+    window.gtag =
+      window.gtag ||
+      function gtag() {
+        window.dataLayer.push(arguments);
+      };
+    window.gtag("js", new Date());
+    window.gtag("config", ga4Id, { anonymize_ip: true });
+    const script = document.createElement("script");
+    script.async = true;
+    script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(ga4Id)}`;
+    document.head.append(script);
+  }
+
+  window.addEventListener("sarathi:event", (event) => {
+    const detail = event.detail || {};
+    if (!detail.event) return;
+    const safePayload = {
+      page_path: window.location.pathname,
+      ...(detail.formSource ? { form_source: detail.formSource } : {}),
+      ...(detail.service ? { service: detail.service } : {}),
+      ...(detail.package ? { package: detail.package } : {}),
+      ...(detail.price ? { price: detail.price } : {}),
+      ...(detail.reason ? { reason: detail.reason } : {}),
+      ...(detail.delivery ? { delivery: detail.delivery } : {})
+    };
+    if (typeof window.gtag === "function") {
+      window.gtag("event", detail.event, safePayload);
+    }
   });
 }
 
@@ -1061,8 +1186,10 @@ function initGalleryFilters() {
 // Initialise page
 initImagePlaceholders();
 initNavigation();
-renderCatalogue();
-showStep(1, { moveFocus: false });
+if (document.getElementById("solutionForm")) {
+  renderCatalogue();
+  showStep(1, { moveFocus: false });
+}
 initFaqAccordion();
 initLeadForms();
 initAnalytics();

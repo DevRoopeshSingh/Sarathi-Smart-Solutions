@@ -563,8 +563,10 @@ svg {
 }
 
 .header-whatsapp-btn svg {
-  width: 16px;
-  height: 16px;
+  width: 17px;
+  height: 17px;
+  display: block;
+  flex-shrink: 0;
   fill: currentColor;
 }
 
@@ -775,6 +777,8 @@ svg {
 .button.whatsapp-cta svg {
   width: 18px;
   height: 18px;
+  display: block;
+  flex-shrink: 0;
   fill: currentColor;
 }
 
@@ -4124,6 +4128,34 @@ input:checked + .choice-check {
   box-sizing: border-box;
 }
 
+.lead-handoff-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.seo-lead-form {
+  margin-top: 20px;
+  max-width: 100%;
+}
+
+.seo-lead-form .lead-field,
+.seo-lead-form input:not([type="checkbox"]),
+.seo-lead-form select,
+.seo-lead-form textarea {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.seo-lead-form .lead-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+
 /* ==========================================================================
    Floating Contact Bar (Mobile & Desktop Quick Actions)
    ========================================================================== */
@@ -4183,13 +4215,22 @@ input:checked + .choice-check {
 }
 
 .pill-icon {
-  display: grid;
-  place-items: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
 }
 
 .pill-icon svg {
-  width: 17px;
-  height: 17px;
+  width: 18px;
+  height: 18px;
+  display: block;
+  flex-shrink: 0;
+  fill: currentColor;
+}
+
+.wa-pill .wa-icon svg {
+  fill: #ffffff;
 }
 
 .contact-mobile-label {
@@ -4361,6 +4402,14 @@ input:checked + .choice-check {
   stroke: #60a5fa;
   stroke-width: 2;
   margin-top: 3px;
+}
+
+.contact-list svg.wa-brand-svg {
+  fill: var(--whatsapp);
+  stroke: none;
+  flex: 0 0 18px;
+  width: 18px;
+  height: 18px;
 }
 
 .contact-list a {
