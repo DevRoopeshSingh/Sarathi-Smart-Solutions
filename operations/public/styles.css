@@ -8496,6 +8496,19 @@ body.seva-body .seva-card-thumb svg {
   width: 100%;
   height: auto;
 }
+body.seva-body .seva-card-thumb--photo {
+  background: #ffffff;
+}
+body.seva-body .seva-card-thumb img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  padding: 6px;
+  box-sizing: border-box;
+  background: #ffffff;
+}
 
 /* Enhanced Startup & Business Packages */
 body.seva-body .seva-pkg-filters {

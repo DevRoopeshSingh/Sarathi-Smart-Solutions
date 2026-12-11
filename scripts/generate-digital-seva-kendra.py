@@ -121,7 +121,9 @@ for cat in seva_categories:
             "turnaround": "Timing confirmed after review" if s.get("turnaround") == "Same day / depends on portal" else (s.get("turnaround") or "Timing confirmed after review"),
             "documents": s.get("documents") or "Standard ID / Address Proof",
             "notes": s.get("notes") or "",
-            "source": s.get("source") or ""
+            "source": s.get("source") or "",
+            "image": s.get("image") or "",
+            "image_alt": s.get("image_alt") or "",
         }
         all_services_data.append(svc_obj)
         services_by_id[str(s["id"])] = svc_obj
@@ -166,7 +168,15 @@ def _thumb_scene(cat_slug, accent, bg1):
     }
     return scenes.get(cat_slug, scenes["citizen"])
 
-def render_card_thumb(svc_id, cat_slug, cat_short, charge):
+def render_card_thumb(svc_id, cat_slug, cat_short, charge, image_src="", image_alt=""):
+    if image_src:
+        alt_text = image_alt or f"{cat_short} service visual"
+        return (
+            f'<div class="seva-card-thumb seva-card-thumb--photo">'
+            f'<img src="{html.escape(image_src)}" alt="{html.escape(alt_text)}" '
+            f'width="320" height="180" loading="lazy" decoding="async" />'
+            f'</div>'
+        )
     bg1, bg2, accent, dark = CATEGORY_THEMES.get(cat_slug, ("#EFF6FF", "#DBEAFE", "#1D4ED8", "#1E3A8A"))
     badge_title, badge_sub = POPULAR_THUMB_LABELS.get(str(svc_id), (cat_short.upper(), "Guided Documentation"))
     scene_svg = _thumb_scene(cat_slug, accent, bg1)
@@ -233,7 +243,14 @@ for pid in POPULAR_IDS:
 
         doc_snippet = html.escape(svc['documents'][:85] + ("..." if len(svc['documents']) > 85 else ""))
         cat_icon_svg = CATEGORY_ICONS.get(svc['category_slug'], "")
-        thumb_html = render_card_thumb(svc['id'], svc['category_slug'], svc['category_name'], svc['charge'])
+        thumb_html = render_card_thumb(
+            svc['id'],
+            svc['category_slug'],
+            svc['category_name'],
+            svc['charge'],
+            svc.get('image', ''),
+            svc.get('image_alt', ''),
+        )
 
         pcard = f"""          <article class="seva-popular-card" data-category="{svc['category_slug']}" data-id="{svc['id']}">
             <div class="seva-popular-badge-row">
@@ -289,7 +306,14 @@ for cat in seva_categories:
 
         doc_snippet = html.escape(docs[:80] + ("..." if len(docs) > 80 else ""))
         cat_icon_svg = CATEGORY_ICONS.get(meta["slug"], "")
-        thumb_html = render_card_thumb(s["id"], meta["slug"], meta["short_name"], charge)
+        thumb_html = render_card_thumb(
+            s["id"],
+            meta["slug"],
+            meta["short_name"],
+            charge,
+            s.get("image", ""),
+            s.get("image_alt", ""),
+        )
 
         card = f"""          <article class="seva-service-card" data-id="{s['id']}" data-category="{meta['slug']}" data-name="{html.escape(svc_name.lower())}" data-charge="{charge_num}" data-turnaround="{html.escape(turnaround.lower())}" data-price-type="{html.escape(price_type.lower())}">
             <div class="seva-card-top">
@@ -2671,8 +2695,11 @@ if Path("operations/public").is_dir():
     if seva_assets_dir.is_dir():
         ops_seva_assets = Path("operations/public/assets/digital-seva")
         ops_seva_assets.mkdir(parents=True, exist_ok=True)
-        for svg_file in seva_assets_dir.glob("*"):
-            if svg_file.is_file():
-                (ops_seva_assets / svg_file.name).write_bytes(svg_file.read_bytes())
+        for asset_file in seva_assets_dir.rglob("*"):
+            if asset_file.is_file():
+                rel = asset_file.relative_to(seva_assets_dir)
+                dest = ops_seva_assets / rel
+                dest.parent.mkdir(parents=True, exist_ok=True)
+                dest.write_bytes(asset_file.read_bytes())
     print("✓ Synced Seva multi-page HTML, JavaScript, SVG assets and shared CSS to operations/public")
 print(f"✓ Generated {', '.join(generated_html_files)}")
