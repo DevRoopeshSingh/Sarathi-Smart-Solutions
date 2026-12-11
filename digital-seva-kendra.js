@@ -45,6 +45,9 @@ document.addEventListener("DOMContentLoaded", () => {
   // 6. Initialize FAQ Accordion
   initFaqAccordion();
   initMobileNavigation();
+  initLocalityQuickLinks();
+  initGlanceCards();
+  initPackageFilters();
 });
 
 /**
@@ -313,6 +316,11 @@ function initServiceFinderAndDirectory(allServices) {
         const servicesSection = document.getElementById("services");
         if (servicesSection) {
           servicesSection.scrollIntoView({ behavior: "smooth" });
+        } else {
+          const val = heroSearchInput.value.trim();
+          window.location.href = val
+            ? `/digital-seva-kendra-services?q=${encodeURIComponent(val)}`
+            : "/digital-seva-kendra-services";
         }
       }
     });
@@ -349,6 +357,13 @@ function initServiceFinderAndDirectory(allServices) {
   quickPills.forEach((pill) => {
     pill.addEventListener("click", () => {
       const q = pill.getAttribute("data-query") || "";
+      const directorySection = document.getElementById("services");
+      if (!directorySection) {
+        window.location.href = q
+          ? `/digital-seva-kendra-services?q=${encodeURIComponent(q)}`
+          : "/digital-seva-kendra-services";
+        return;
+      }
       if (heroSearchInput) {
         heroSearchInput.value = q;
         if (heroSearchClear) heroSearchClear.hidden = !q;
@@ -379,12 +394,50 @@ function initServiceFinderAndDirectory(allServices) {
       applyFilter();
 
       // Smooth scroll directly to the directory
-      const directorySection = document.getElementById("services");
-      if (directorySection) {
-        directorySection.scrollIntoView({ behavior: "smooth", block: "start" });
-      }
+      directorySection.scrollIntoView({ behavior: "smooth", block: "start" });
     });
   });
+
+  // Apply URL query parameters (?q=, ?cat=, ?chip=) on directory page
+  if (document.getElementById("services-grid")) {
+    const params = new URLSearchParams(window.location.search);
+    const paramQuery = params.get("q");
+    const paramCat = params.get("cat");
+    const paramChip = params.get("chip");
+
+    if (paramQuery) {
+      currentQuery = paramQuery;
+      if (dirSearchInput) dirSearchInput.value = paramQuery;
+      if (dirSearchClear) dirSearchClear.hidden = false;
+      if (heroSearchInput) heroSearchInput.value = paramQuery;
+      if (heroSearchClear) heroSearchClear.hidden = false;
+    }
+    if (paramCat) {
+      const matchingTab = [...filterTabs].find(
+        (t) =>
+          t.getAttribute("data-filter") === paramCat || t.getAttribute("data-category") === paramCat
+      );
+      if (matchingTab) {
+        filterTabs.forEach((t) => {
+          const active = t === matchingTab;
+          t.classList.toggle("active", active);
+          t.setAttribute("aria-pressed", String(active));
+        });
+        currentCategory = matchingTab.getAttribute("data-filter") || paramCat;
+      }
+    }
+    if (paramChip) {
+      const matchingChip = [...quickChips].find((c) => c.getAttribute("data-chip") === paramChip);
+      if (matchingChip) {
+        quickChips.forEach((c) => {
+          const active = c === matchingChip;
+          c.classList.toggle("active", active);
+          c.setAttribute("aria-pressed", String(active));
+        });
+        currentChip = paramChip;
+      }
+    }
+  }
 
   // Initial Filter Run
   applyFilter();
@@ -502,11 +555,13 @@ function initServiceDetailModal(servicesById) {
           selectEl.value = service.id;
           selectEl.dispatchEvent(new Event("change"));
         }
-        if (requestSection) {
+        if (requestSection && selectEl) {
           requestSection.scrollIntoView({ behavior: "smooth" });
           setTimeout(() => {
             if (nameInput) nameInput.focus();
           }, 450);
+        } else {
+          window.location.href = `/digital-seva-kendra-contact?service=${encodeURIComponent(service.id)}#request-track`;
         }
       };
     }
@@ -563,12 +618,16 @@ function initServiceDetailModal(servicesById) {
     }
   });
 
-  // Event Delegation for "View Checklist / Requirements" buttons
+  // Event Delegation for "View Checklist / Requirements" & Fast-Track buttons
   document.addEventListener("click", (e) => {
     const btn = e.target.closest(".seva-btn-details");
     if (btn) {
       const id = btn.getAttribute("data-service-id");
       if (id) {
+        const serviceSelect = document.getElementById("request-service-select");
+        if (serviceSelect && [...serviceSelect.options].some((opt) => opt.value === id)) {
+          serviceSelect.value = id;
+        }
         openModal(id);
       }
     }
@@ -597,6 +656,20 @@ function initServiceEnquiries(servicesById) {
   const trackError = document.getElementById("track-error");
   const trackerDisplay = document.getElementById("tracker-display");
   const whatsapp = (message) => `https://wa.me/918369704457?text=${encodeURIComponent(message)}`;
+
+  const params = new URLSearchParams(window.location.search);
+  const paramService = params.get("service");
+  const paramLocality = params.get("locality");
+  if (
+    paramService &&
+    serviceInput &&
+    [...serviceInput.options].some((opt) => opt.value === paramService)
+  ) {
+    serviceInput.value = paramService;
+  }
+  if (paramLocality && notesInput && !notesInput.value.trim()) {
+    notesInput.value = `Locality: ${paramLocality}. `;
+  }
 
   function selectTab(tab) {
     tabs.forEach((t) => {
@@ -632,6 +705,8 @@ function initServiceEnquiries(servicesById) {
     confirmation.hidden = true;
     form.hidden = false;
   }
+  if (!form || !statusForm || !serviceInput) return;
+
   // The form remains usable when a checklist selects another service after an enquiry was prepared.
   serviceInput.addEventListener("change", editEnquiry);
   document.getElementById("edit-enquiry-btn").addEventListener("click", () => {
@@ -752,6 +827,96 @@ function initFaqAccordion() {
       if (toggle) {
         toggle.textContent = item.open ? "−" : "+";
       }
+    });
+  });
+}
+
+/**
+ * Pre-fills the WhatsApp enquiry notes with the selected Mira-Bhayandar locality
+ */
+function initLocalityQuickLinks() {
+  const pills = document.querySelectorAll(".seva-locality-pill");
+  const notesInput = document.getElementById("request-notes");
+  const requestSection = document.getElementById("request-service");
+  if (!pills.length) return;
+
+  pills.forEach((pill) => {
+    pill.addEventListener("click", () => {
+      const locality = pill.getAttribute("data-locality");
+      if (!locality) return;
+      pills.forEach((p) => {
+        const active = p === pill;
+        p.classList.toggle("is-active", active);
+        p.setAttribute("aria-pressed", String(active));
+      });
+      if (!notesInput) {
+        window.location.href = `/digital-seva-kendra-contact?locality=${encodeURIComponent(locality)}#request-track`;
+        return;
+      }
+      if (notesInput) {
+        const cleaned = notesInput.value.replace(/^Locality:\s*[^\n.]+\.?\s*/i, "").trim();
+        notesInput.value = cleaned
+          ? `Locality: ${locality}. ${cleaned}`
+          : `Locality: ${locality}. `;
+      }
+      if (requestSection) {
+        requestSection.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+      notesInput?.focus();
+    });
+  });
+}
+
+/**
+ * Links "Services at a Glance" cards to the 153-service directory category tabs
+ */
+function initGlanceCards() {
+  const glanceCards = document.querySelectorAll(".seva-glance-card");
+  const directorySection = document.getElementById("services");
+  if (!glanceCards.length) return;
+
+  glanceCards.forEach((card) => {
+    card.addEventListener("click", () => {
+      const cat = card.getAttribute("data-glance-cat");
+      if (!cat) return;
+      if (!directorySection) {
+        window.location.href = `/digital-seva-kendra-services?cat=${encodeURIComponent(cat)}`;
+        return;
+      }
+      const matchingTab = [...document.querySelectorAll(".seva-tab")].find(
+        (tab) =>
+          tab.getAttribute("data-filter") === cat || tab.getAttribute("data-category") === cat
+      );
+      if (matchingTab) {
+        matchingTab.click();
+      }
+      if (directorySection) {
+        directorySection.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    });
+  });
+}
+
+/**
+ * Filters the 12 Startup & Business Packages by segment group
+ */
+function initPackageFilters() {
+  const buttons = document.querySelectorAll(".seva-pkg-filter");
+  const cards = document.querySelectorAll(".seva-package-card[data-pkg-group]");
+  if (!buttons.length || !cards.length) return;
+
+  buttons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const target = btn.getAttribute("data-pkg-filter") || "all";
+      buttons.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle("active", active);
+        b.setAttribute("aria-pressed", String(active));
+      });
+      cards.forEach((card) => {
+        const match = target === "all" || card.getAttribute("data-pkg-group") === target;
+        card.hidden = !match;
+      });
     });
   });
 }

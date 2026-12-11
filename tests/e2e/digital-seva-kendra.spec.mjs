@@ -1,6 +1,11 @@
 import { test, expect } from "@playwright/test";
 
-const route = "/digital-seva-kendra";
+const homeRoute = "/digital-seva-kendra";
+const servicesRoute = "/digital-seva-kendra-services";
+const printRoute = "/digital-seva-kendra-print";
+const locationsRoute = "/digital-seva-kendra-locations";
+const contactRoute = "/digital-seva-kendra-contact";
+
 const visibleCards = (page) => page.locator("#services-grid .seva-service-card:not([hidden])");
 const message = async (locator) =>
   new URL(await locator.getAttribute("href")).searchParams.get("text");
@@ -12,7 +17,7 @@ async function fillEnquiry(page) {
   await page.locator("#request-notes").fill("Please check my documents & explain the fees.");
 }
 
-test("Seva loads cleanly with consistent catalogue, contacts, fees, and metadata", async ({
+test("Seva loads cleanly across pages with consistent catalogue, contacts, fees, and metadata", async ({
   page
 }) => {
   const errors = [];
@@ -20,19 +25,21 @@ test("Seva loads cleanly with consistent catalogue, contacts, fees, and metadata
     if (m.type() === "error") errors.push(m.text());
   });
   page.on("pageerror", (e) => errors.push(e.message));
-  await page.goto(route);
-  await expect(visibleCards(page)).toHaveCount(16);
-  expect(errors).toEqual([]);
+
+  await page.goto(homeRoute);
   await expect(page.locator("#hero-search-clear")).toBeHidden();
-  await expect(page.locator("#seva-search-clear")).toBeHidden();
+  await expect(page.locator("#reviews")).not.toContainText(/4\.9|180\+|Verified Client/);
   expect(await page.locator('link[rel="canonical"]').getAttribute("href")).not.toContain(
     "__SITE_URL__"
   );
+
+  await page.goto(servicesRoute);
+  await expect(visibleCards(page)).toHaveCount(16);
+  await expect(page.locator("#seva-search-clear")).toBeHidden();
   await expect(page.locator("#services-title")).toContainText("153");
-  await expect(page.locator("#reviews")).not.toContainText(/4\.9|180\+|Verified Client/);
-  const result = await page.evaluate(() => {
+
+  const dirResult = await page.evaluate(() => {
     const data = JSON.parse(document.getElementById("seva-data").textContent);
-    const options = [...document.querySelectorAll("#request-service-select option")];
     return {
       count: data.services.length,
       mismatches: data.services
@@ -42,11 +49,6 @@ test("Seva loads cleanly with consistent catalogue, contacts, fees, and metadata
             "text"
           );
           return (
-            !options.some(
-              (o) =>
-                o.value === s.id &&
-                o.textContent.replace(/\s+/g, " ").trim() === `${s.name} (₹${s.charge})`
-            ) ||
             !text.includes(s.name) ||
             !text.includes(`₹${s.charge}`) ||
             !card
@@ -55,6 +57,25 @@ test("Seva loads cleanly with consistent catalogue, contacts, fees, and metadata
               .includes(s.official_fee)
           );
         })
+        .map((s) => s.id)
+    };
+  });
+  expect(dirResult).toEqual({ count: 153, mismatches: [] });
+
+  await page.goto(contactRoute);
+  const contactResult = await page.evaluate(() => {
+    const data = JSON.parse(document.getElementById("seva-data").textContent);
+    const options = [...document.querySelectorAll("#request-service-select option")];
+    return {
+      missingOptions: data.services
+        .filter(
+          (s) =>
+            !options.some(
+              (o) =>
+                o.value === s.id &&
+                o.textContent.replace(/\s+/g, " ").trim() === `${s.name} (₹${s.charge})`
+            )
+        )
         .map((s) => s.id),
       phones: [
         ...new Set(
@@ -68,18 +89,24 @@ test("Seva loads cleanly with consistent catalogue, contacts, fees, and metadata
       ]
     };
   });
-  expect(result).toEqual({
-    count: 153,
-    mismatches: [],
-    phones: ["tel:+918369704457"],
+  expect(contactResult).toEqual({
+    missingOptions: [],
+    phones: ["tel:+918369704457", "tel:+919372148452"],
     emails: ["mailto:sarathidigitalsevakendra@gmail.com"]
   });
+  expect(errors).toEqual([]);
 });
 
 test("directory searches, filters, paginates, sorts and restores its original order", async ({
   page
 }) => {
-  await page.goto(route);
+  await page.goto(homeRoute);
+  await page.locator('.seva-quick-pill[data-query="Drug"]').click();
+  await expect(page).toHaveURL(/\/digital-seva-kendra-services\?q=Drug/);
+  await expect(page.locator("#seva-search")).toHaveValue("Drug");
+  expect(await visibleCards(page).count()).toBeGreaterThan(0);
+
+  await page.goto(servicesRoute);
   const original = await visibleCards(page).evaluateAll((es) => es.map((e) => e.dataset.id));
   await page.locator("#load-more-btn").click();
   await expect(visibleCards(page)).toHaveCount(32);
@@ -116,30 +143,31 @@ test("directory searches, filters, paginates, sorts and restores its original or
   }
   await page.locator('.seva-tab[data-filter="all"]').click();
   await page.locator('.seva-chip[data-chip="under300"]').click();
-  await page.locator('.seva-quick-pill[data-query="Drug"]').click();
-  await expect(page.locator('.seva-chip[data-chip="all"]')).toHaveAttribute("aria-pressed", "true");
-  expect(await visibleCards(page).count()).toBeGreaterThan(0);
   await page.locator("#seva-search").fill("zzzz-no-service");
   await expect(visibleCards(page)).toHaveCount(0);
   await expect(page.locator("#no-services-found")).toBeVisible();
-  await expect(page.locator("#hero-seva-search")).toHaveValue("zzzz-no-service");
   await page.locator("#seva-search-clear").click();
   await expect(visibleCards(page)).toHaveCount(16);
   await page.locator('.seva-chip[data-chip="printing"]').click();
   await expect(page.locator("#filter-total-count")).toHaveText("20");
 });
 
-test("checklists, service preselection, and FAQs remain functional", async ({ page }) => {
-  await page.goto(route);
+test("checklists, cross-page service preselection, and FAQs remain functional", async ({
+  page
+}) => {
+  await page.goto(homeRoute);
   await page.locator("#popular .seva-btn-details").first().click();
   await page.locator(".seva-doc-cb").first().check();
   await expect(page.locator("#checklist-counter")).toHaveText("1 of 2 documents ready");
   expect(await message(page.locator("#modal-wa-btn"))).toContain("₹250");
   await page.keyboard.press("Escape");
   await expect(page.locator("#seva-detail-modal")).not.toBeVisible();
+
   await page.locator("#popular .seva-btn-details").first().click();
   await page.locator("#modal-book-btn").click();
+  await expect(page).toHaveURL(/\/digital-seva-kendra-contact\?service=1#request-track/);
   await expect(page.locator("#request-service-select")).toHaveValue("1");
+
   for (const faq of await page.locator(".seva-faq-item").all()) {
     await faq.locator("summary").click();
     await expect(faq).toHaveAttribute("open", "");
@@ -155,7 +183,7 @@ for (const mode of ["walk-in", "online-wa"]) {
     await page.addInitScript(() =>
       localStorage.setItem("sarathi_seva_last_request", '{"customerName":"old private record"}')
     );
-    await page.goto(route);
+    await page.goto(contactRoute);
     const posts = [];
     page.on("request", (req) => {
       if (req.method() === "POST") posts.push(req.url());
@@ -191,12 +219,6 @@ for (const mode of ["walk-in", "online-wa"]) {
     await page.locator("#edit-enquiry-btn").click();
     await expect(page.locator("#request-name")).toHaveValue("QA Customer");
     await page.locator(".seva-submit-btn").click();
-    // Selecting another service from a checklist must reopen the form, not leave an old handoff.
-    await page.locator("#popular .seva-btn-details").nth(1).click();
-    await page.locator("#modal-book-btn").click();
-    await expect(page.locator("#seva-request-form")).toBeVisible();
-    await expect(page.locator("#request-service-select")).toHaveValue("4");
-    await page.locator(".seva-submit-btn").click();
     await page.locator("#new-enquiry-btn").click();
     await expect(page.locator("#request-name")).toHaveValue("");
   });
@@ -212,7 +234,7 @@ test("blocked storage works; unknown references prepare staff enquiries and neve
       }
     })
   );
-  await page.goto(route);
+  await page.goto(contactRoute);
   await fillEnquiry(page);
   await page.locator(".seva-submit-btn").click();
   await expect(page.locator("#request-confirmation")).toBeVisible();
@@ -231,34 +253,28 @@ test("blocked storage works; unknown references prepare staff enquiries and neve
 });
 
 for (const width of [320, 390, 768, 920, 1024, 1280, 1440]) {
-  test(`Seva navigation and enquiry controls fit and work at ${width}px`, async ({ page }) => {
+  test(`Seva multi-page navigation and enquiry controls fit and work at ${width}px`, async ({
+    page
+  }) => {
     await page.setViewportSize({ width, height: 900 });
-    await page.goto(route);
-    await page.addStyleTag({ content: "html { scroll-behavior: auto !important; }" });
-    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
-      width
-    );
-    for (const id of [
-      "popular",
-      "services",
-      "packages",
-      "request-track",
-      "reviews",
-      "contact",
-      "faq"
-    ]) {
-      if (width < 1260) {
-        await page.locator(".seva-mobile-menu summary").click();
-        await page.locator(`.seva-mobile-menu a[href="#${id}"]`).click();
-        await expect(page.locator(".seva-mobile-menu")).not.toHaveAttribute("open", "");
-      } else {
-        await page.locator(`.header-nav a[href="#${id}"]`).click();
-      }
-      await expect(page).toHaveURL(new RegExp(`#${id}$`));
-      expect(
-        await page.locator(`#${id}`).evaluate((e) => Math.round(e.getBoundingClientRect().top))
-      ).toBeGreaterThanOrEqual(72);
+    for (const r of [homeRoute, servicesRoute, printRoute, locationsRoute, contactRoute]) {
+      await page.goto(r);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+        width
+      );
     }
+
+    await page.goto(homeRoute);
+    if (width < 1260) {
+      await page.locator(".seva-mobile-menu summary").click();
+      await page
+        .locator('.seva-mobile-menu a[href="/digital-seva-kendra-contact#request-track"]')
+        .click();
+    } else {
+      await page.locator('.header-nav a[href="/digital-seva-kendra-contact"]').click();
+    }
+    await expect(page).toHaveURL(/\/digital-seva-kendra-contact/);
+
     await fillEnquiry(page);
     await page.locator(".seva-submit-btn").click();
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
@@ -282,7 +298,7 @@ for (const [date, text] of [
 ]) {
   test(`IST hours at ${date}`, async ({ page }) => {
     await page.clock.install({ time: new Date(date) });
-    await page.goto(route);
+    await page.goto(contactRoute);
     await expect(page.locator("#live-centre-status")).toContainText(text);
   });
 }
@@ -292,11 +308,51 @@ test("without JavaScript, the form offers a contact fallback and cannot claim su
 }) => {
   const context = await browser.newContext({ javaScriptEnabled: false });
   const page = await context.newPage();
-  await page.goto(new URL(route, test.info().project.use.baseURL).href);
+  await page.goto(new URL(contactRoute, test.info().project.use.baseURL).href);
   await expect(page.locator(".seva-submit-btn")).toBeDisabled();
   await expect(
     page.getByRole("link", { name: "contact us on WhatsApp", exact: true })
   ).toBeVisible();
   await expect(page.locator("#request-confirmation")).toBeHidden();
   await context.close();
+});
+
+const sevaSeoRoutes = [
+  "/maharashtra-certificates",
+  "/gazette-affidavit-services",
+  "/property-7-12-records",
+  "/rto-driving-license-services",
+  "/health-senior-citizen-cards",
+  "/pcc-rent-agreement",
+  "/pf-epfo-jeevan-pramaan",
+  "/utility-ration-irctc"
+];
+
+test("dedicated Bhayandar East Seva SEO landing pages load cleanly across desktop & mobile", async ({
+  page,
+  request
+}) => {
+  const errors = [];
+  page.on("console", (m) => {
+    if (m.type() === "error") errors.push(m.text());
+  });
+  page.on("pageerror", (e) => errors.push(e.message));
+
+  for (const route of sevaSeoRoutes) {
+    const res = await request.get(route);
+    expect(res.status(), `${route} HTTP 200`).toBe(200);
+
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto(route);
+    await expect(page.locator("h1")).toHaveCount(1);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+      1440
+    );
+
+    await page.setViewportSize({ width: 390, height: 844 });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+      390
+    );
+  }
+  expect(errors).toEqual([]);
 });

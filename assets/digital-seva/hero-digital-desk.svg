@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 400" width="560" height="400" fill="none" role="img" aria-labelledby="hero-desk-title">
+  <title id="hero-desk-title">Sarathi Digital Seva Kendra facilitation desk illustration</title>
+  <defs>
+    <linearGradient id="desk-bg" x1="0" y1="0" x2="560" y2="400" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#EFF6FF"/>
+      <stop offset="100%" stop-color="#DBEAFE"/>
+    </linearGradient>
+    <linearGradient id="screen-grad" x1="120" y1="70" x2="420" y2="270" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E3A8A"/>
+      <stop offset="100%" stop-color="#1D4ED8"/>
+    </linearGradient>
+    <filter id="soft-shadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#0F172A" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+
+  <!-- Soft Backdrop -->
+  <rect width="560" height="400" rx="28" fill="url(#desk-bg)"/>
+  <circle cx="470" cy="80" r="64" fill="#F97316" fill-opacity="0.12"/>
+  <circle cx="88" cy="310" r="54" fill="#1D4ED8" fill-opacity="0.1"/>
+
+  <!-- Main Portal Monitor / Desk Workstation -->
+  <g filter="url(#soft-shadow)">
+    <rect x="96" y="56" width="336" height="226" rx="18" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+    <rect x="112" y="72" width="304" height="170" rx="10" fill="url(#screen-grad)"/>
+    <!-- Browser Top Dots -->
+    <circle cx="130" cy="88" r="4" fill="#F97316"/>
+    <circle cx="144" cy="88" r="4" fill="#FBBF24"/>
+    <circle cx="158" cy="88" r="4" fill="#22C55E"/>
+    <rect x="176" y="83" width="144" height="10" rx="5" fill="#FFFFFF" fill-opacity="0.22"/>
+
+    <!-- Portal Form Rows -->
+    <rect x="132" y="110" width="168" height="16" rx="6" fill="#FFFFFF" fill-opacity="0.95"/>
+    <rect x="140" y="115" width="84" height="6" rx="3" fill="#1E3A8A"/>
+    <rect x="132" y="136" width="168" height="22" rx="6" fill="#FFFFFF" fill-opacity="0.18" stroke="#93C5FD" stroke-width="1"/>
+    <rect x="140" y="144" width="96" height="6" rx="3" fill="#E0F2FE"/>
+    <rect x="132" y="168" width="168" height="22" rx="6" fill="#FFFFFF" fill-opacity="0.18" stroke="#93C5FD" stroke-width="1"/>
+    <rect x="140" y="176" width="112" height="6" rx="3" fill="#E0F2FE"/>
+
+    <!-- Saffron Submit Pill -->
+    <rect x="132" y="202" width="106" height="24" rx="12" fill="#F97316"/>
+    <rect x="150" y="211" width="70" height="6" rx="3" fill="#FFFFFF"/>
+
+    <!-- Verified Check Badge on Screen -->
+    <rect x="316" y="110" width="82" height="116" rx="10" fill="#FFFFFF" fill-opacity="0.14" stroke="#93C5FD" stroke-width="1"/>
+    <circle cx="357" cy="148" r="20" fill="#16A34A"/>
+    <path d="M348 148l6 6 12-13" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="330" y="182" width="54" height="7" rx="3.5" fill="#FFFFFF"/>
+    <rect x="336" y="196" width="42" height="6" rx="3" fill="#BFDBFE"/>
+
+    <!-- Monitor Stand -->
+    <rect x="242" y="282" width="44" height="24" fill="#94A3B8"/>
+    <rect x="204" y="304" width="120" height="12" rx="6" fill="#64748B"/>
+  </g>
+
+  <!-- Floating Document Folder Card (Left) -->
+  <g filter="url(#soft-shadow)">
+    <rect x="32" y="148" width="136" height="162" rx="14" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+    <rect x="46" y="164" width="56" height="10" rx="5" fill="#FFF7ED"/>
+    <rect x="52" y="167" width="44" height="4" rx="2" fill="#EA580C"/>
+    <!-- Checklist Items -->
+    <circle cx="54" cy="196" r="7" fill="#DCFCE7"/>
+    <path d="M50.5 196l2.5 2.5 4.5-4.5" stroke="#16A34A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="68" y="193" width="84" height="6" rx="3" fill="#334155"/>
+
+    <circle cx="54" cy="224" r="7" fill="#DCFCE7"/>
+    <path d="M50.5 224l2.5 2.5 4.5-4.5" stroke="#16A34A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="68" y="221" width="72" height="6" rx="3" fill="#475569"/>
+
+    <circle cx="54" cy="252" r="7" fill="#DCFCE7"/>
+    <path d="M50.5 252l2.5 2.5 4.5-4.5" stroke="#16A34A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="68" y="249" width="78" height="6" rx="3" fill="#475569"/>
+
+    <rect x="46" y="274" width="108" height="22" rx="8" fill="#EFF6FF"/>
+    <rect x="58" y="282" width="84" height="6" rx="3" fill="#1D4ED8"/>
+  </g>
+
+  <!-- Floating Sample Smart Card & Receipt (Right) -->
+  <g filter="url(#soft-shadow)">
+    <rect x="378" y="208" width="150" height="96" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <rect x="378" y="208" width="150" height="24" rx="14" fill="#1D4ED8"/>
+    <rect x="378" y="220" width="150" height="12" fill="#1D4ED8"/>
+    <rect x="394" y="217" width="72" height="6" rx="3" fill="#FFFFFF"/>
+    <rect x="392" y="246" width="32" height="38" rx="6" fill="#DBEAFE"/>
+    <circle cx="408" cy="259" r="7" fill="#1D4ED8"/>
+    <path d="M397 278c2-6 20-6 22 0" fill="#1D4ED8"/>
+    <rect x="434" y="248" width="76" height="7" rx="3.5" fill="#0F172A"/>
+    <rect x="434" y="262" width="58" height="6" rx="3" fill="#64748B"/>
+    <rect x="434" y="276" width="66" height="6" rx="3" fill="#F97316"/>
+  </g>
+
+  <!-- Desk Base Line -->
+  <rect x="44" y="334" width="472" height="10" rx="5" fill="#1E3A8A" fill-opacity="0.14"/>
+</svg>

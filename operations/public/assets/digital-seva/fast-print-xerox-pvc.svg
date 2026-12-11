@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 260" width="420" height="260" fill="none" role="img" aria-labelledby="fast-print-title">
+  <title id="fast-print-title">Fast printing, photocopying, lamination, and PVC card desk illustration</title>
+  <defs>
+    <filter id="print-shadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#0F172A" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+
+  <!-- Translucent Backdrop Card -->
+  <rect width="420" height="260" rx="22" fill="#FFFFFF" fill-opacity="0.12" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="1.5"/>
+
+  <!-- High-Speed Printer Body -->
+  <g filter="url(#print-shadow)">
+    <!-- Paper Tray Top -->
+    <rect x="118" y="32" width="144" height="58" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <rect x="134" y="46" width="90" height="7" rx="3.5" fill="#1D4ED8"/>
+    <rect x="134" y="60" width="112" height="6" rx="3" fill="#94A3B8"/>
+
+    <!-- Printer Main Chassis -->
+    <rect x="74" y="76" width="232" height="102" rx="16" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="2"/>
+    <rect x="74" y="102" width="232" height="32" fill="#1E3A8A"/>
+    <!-- Status LEDs -->
+    <circle cx="270" cy="118" r="5" fill="#22C55E"/>
+    <circle cx="286" cy="118" r="5" fill="#F97316"/>
+    <rect x="96" y="114" width="84" height="8" rx="4" fill="#93C5FD" fill-opacity="0.55"/>
+
+    <!-- Output Paper Sheet -->
+    <rect x="122" y="152" width="136" height="74" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+    <rect x="138" y="168" width="104" height="8" rx="4" fill="#1D4ED8"/>
+    <rect x="138" y="184" width="86" height="6" rx="3" fill="#64748B"/>
+    <rect x="138" y="198" width="96" height="6" rx="3" fill="#94A3B8"/>
+    <rect x="138" y="210" width="54" height="6" rx="3" fill="#F97316"/>
+  </g>
+
+  <!-- Floating PVC Smart Card -->
+  <g filter="url(#print-shadow)">
+    <rect x="268" y="138" width="126" height="82" rx="12" fill="#FFFFFF" stroke="#FED7AA" stroke-width="2"/>
+    <rect x="268" y="138" width="126" height="22" rx="12" fill="#F97316"/>
+    <rect x="268" y="150" width="126" height="10" fill="#F97316"/>
+    <rect x="280" y="146" width="58" height="5" rx="2.5" fill="#FFFFFF"/>
+    <rect x="280" y="170" width="28" height="34" rx="5" fill="#DBEAFE"/>
+    <circle cx="294" cy="181" r="6" fill="#1D4ED8"/>
+    <path d="M284 198c2-5 18-5 20 0" fill="#1D4ED8"/>
+    <rect x="316" y="173" width="64" height="6" rx="3" fill="#0F172A"/>
+    <rect x="316" y="185" width="48" height="5" rx="2.5" fill="#64748B"/>
+    <rect x="316" y="197" width="54" height="5" rx="2.5" fill="#16A34A"/>
+  </g>
+
+  <!-- Lamination / Scan Badge -->
+  <g filter="url(#print-shadow)">
+    <rect x="24" y="128" width="76" height="72" rx="12" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1.5"/>
+    <circle cx="62" cy="154" r="14" fill="#EFF6FF"/>
+    <path d="M55 154h14M62 147v14" stroke="#1D4ED8" stroke-width="2.4" stroke-linecap="round"/>
+    <rect x="38" y="176" width="48" height="6" rx="3" fill="#0F172A"/>
+    <rect x="44" y="186" width="36" height="5" rx="2.5" fill="#EA580C"/>
+  </g>
+</svg>

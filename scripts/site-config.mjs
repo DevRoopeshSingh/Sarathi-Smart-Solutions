@@ -58,6 +58,18 @@ export const PUBLIC_FILES = Object.freeze([
   "amc-policy.html",
   "cancellation-refund.html",
   "digital-seva-kendra.html",
+  "digital-seva-kendra-services.html",
+  "digital-seva-kendra-print.html",
+  "digital-seva-kendra-locations.html",
+  "digital-seva-kendra-contact.html",
+  "maharashtra-certificates.html",
+  "gazette-affidavit-services.html",
+  "property-7-12-records.html",
+  "rto-driving-license-services.html",
+  "health-senior-citizen-cards.html",
+  "pcc-rent-agreement.html",
+  "pf-epfo-jeevan-pramaan.html",
+  "utility-ration-irctc.html",
   "digital-seva-kendra.js",
   "sarathi-digital-seva.vcf",
   "marketing-kit.html",
@@ -70,7 +82,9 @@ export const PUBLIC_FILES = Object.freeze([
   "assets/images/cable-management-after.jpg",
   "assets/images/seva-citizen-services.jpg",
   "assets/images/seva-business-gst.jpg",
-  "assets/images/seva-pharmacy-fda.jpg"
+  "assets/images/seva-pharmacy-fda.jpg",
+  "assets/digital-seva/hero-digital-desk.svg",
+  "assets/digital-seva/fast-print-xerox-pvc.svg"
 ]);
 
 export const DEFAULT_PRODUCTION_URL = "https://sarathismartsolutions.in";

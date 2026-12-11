@@ -14,8 +14,12 @@ const files = PUBLIC_FILES.filter(
     file === "image-loading.mjs" ||
     file.startsWith("assets/brand/") ||
     file.startsWith("assets/images/seva-") ||
+    file.startsWith("assets/digital-seva/") ||
     file.endsWith(".webp") ||
-    /^(cctv-|housing-society-cctv-|wifi-|smart-home-).*\.html$/.test(file)
+    /^(cctv-|housing-society-cctv-|wifi-|smart-home-|digital-seva-kendra).*\.html$/.test(file) ||
+    /^(maharashtra-certificates|gazette-affidavit-services|property-7-12-records|rto-driving-license-services|health-senior-citizen-cards|pcc-rent-agreement|pf-epfo-jeevan-pramaan|utility-ration-irctc)\.html$/.test(
+      file
+    )
 );
 for (const file of files) {
   const destination = new URL(`../operations/public/${file}`, import.meta.url);

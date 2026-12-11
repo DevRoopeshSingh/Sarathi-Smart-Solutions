@@ -44,6 +44,42 @@
 /digital-seva-kendra
   Cache-Control: public, max-age=0, must-revalidate
 
+/digital-seva-kendra-services
+  Cache-Control: public, max-age=0, must-revalidate
+
+/digital-seva-kendra-print
+  Cache-Control: public, max-age=0, must-revalidate
+
+/digital-seva-kendra-locations
+  Cache-Control: public, max-age=0, must-revalidate
+
+/digital-seva-kendra-contact
+  Cache-Control: public, max-age=0, must-revalidate
+
+/maharashtra-certificates
+  Cache-Control: public, max-age=0, must-revalidate
+
+/gazette-affidavit-services
+  Cache-Control: public, max-age=0, must-revalidate
+
+/property-7-12-records
+  Cache-Control: public, max-age=0, must-revalidate
+
+/rto-driving-license-services
+  Cache-Control: public, max-age=0, must-revalidate
+
+/health-senior-citizen-cards
+  Cache-Control: public, max-age=0, must-revalidate
+
+/pcc-rent-agreement
+  Cache-Control: public, max-age=0, must-revalidate
+
+/pf-epfo-jeevan-pramaan
+  Cache-Control: public, max-age=0, must-revalidate
+
+/utility-ration-irctc
+  Cache-Control: public, max-age=0, must-revalidate
+
 /cctv-installation-mira-bhayandar
   Cache-Control: public, max-age=0, must-revalidate
 
