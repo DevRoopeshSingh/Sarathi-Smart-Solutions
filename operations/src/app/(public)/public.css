@@ -30,8 +30,8 @@
   --accent-gold-light: #fef3c7;
   --accent-gold-border: #fde68a;
 
-  --whatsapp: #25d366;
-  --whatsapp-hover: #20ba59;
+  --whatsapp: #15803d;
+  --whatsapp-hover: #166534;
   --whatsapp-dark: #0f5132;
   --whatsapp-light: #e8f8ef;
 
@@ -85,6 +85,7 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 88px;
+  scroll-padding-bottom: 5.5rem;
 }
 
 section[id],
@@ -95,6 +96,7 @@ div[id] {
 
 body {
   margin: 0;
+  padding-bottom: 5rem;
   min-width: 320px;
   color: var(--text-main);
   background: var(--bg-page);
@@ -492,7 +494,10 @@ svg {
     background 0.15s ease;
 }
 
-.header-link:hover {
+.header-link:hover,
+.header-link.is-active,
+.header-link[aria-current="page"],
+.header-link[aria-current="location"] {
   color: var(--primary);
   background: var(--primary-light);
 }
@@ -1019,7 +1024,8 @@ svg {
 .hero-price-card small {
   display: block;
   font-size: 0.72rem;
-  color: var(--text-muted);
+  font-weight: 500;
+  color: var(--text-secondary);
   margin-bottom: 8px;
 }
 
@@ -2042,9 +2048,9 @@ input:checked + .choice-check {
   gap: 6px;
   padding: 4px 10px;
   border-radius: 4px;
-  border: 1px solid rgba(56, 189, 248, 0.4);
-  background: rgba(56, 189, 248, 0.1);
-  color: #38bdf8;
+  border: 1px solid rgba(125, 211, 252, 0.55);
+  background: rgba(56, 189, 248, 0.18);
+  color: #7dd3fc;
   font-size: 0.72rem;
   font-weight: 700;
   cursor: pointer;
@@ -2130,7 +2136,11 @@ input:checked + .choice-check {
   font-family: monospace;
   font-size: 0.68rem;
   font-weight: 700;
-  color: rgba(255, 255, 255, 0.4);
+  color: #f8fafc;
+  background: rgba(15, 23, 42, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  padding: 0.25rem 0.6rem;
+  border-radius: 0.375rem;
   letter-spacing: 0.08em;
   pointer-events: none;
 }
@@ -2219,7 +2229,7 @@ input:checked + .choice-check {
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  color: #64748b;
+  color: #cbd5e1;
   margin-bottom: 12px;
 }
 
@@ -2241,22 +2251,22 @@ input:checked + .choice-check {
   gap: 12px;
   padding: 12px 14px;
   border-radius: var(--radius-md);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  background: rgba(255, 255, 255, 0.03);
-  color: #94a3b8;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.06);
+  color: #e2e8f0;
   cursor: pointer;
   text-align: left;
   transition: all 0.2s ease;
 }
 
 .channel-btn:hover {
-  background: rgba(255, 255, 255, 0.08);
-  border-color: rgba(255, 255, 255, 0.2);
-  color: #f8fafc;
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.3);
+  color: #ffffff;
 }
 
 .channel-btn.is-active {
-  background: rgba(29, 78, 216, 0.25);
+  background: rgba(29, 78, 216, 0.32);
   border-color: var(--primary);
   color: #ffffff;
 }
@@ -2265,7 +2275,7 @@ input:checked + .choice-check {
   font-family: monospace;
   font-size: 1.1rem;
   font-weight: 800;
-  color: #38bdf8;
+  color: #7dd3fc;
   flex-shrink: 0;
 }
 
@@ -2283,7 +2293,7 @@ input:checked + .choice-check {
 
 .ch-info small {
   font-size: 0.68rem;
-  opacity: 0.75;
+  color: #cbd5e1;
   margin-top: 2px;
 }
 
@@ -4162,13 +4172,13 @@ input:checked + .choice-check {
 
 .floating-contact {
   position: fixed;
-  bottom: 24px;
-  right: 24px;
+  bottom: 16px;
+  right: 16px;
   z-index: 990;
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 6px 8px;
+  padding: 5px 6px;
   border-radius: var(--radius-full);
   background: rgba(255, 255, 255, 0.96);
   backdrop-filter: blur(12px);
@@ -4343,7 +4353,7 @@ input:checked + .choice-check {
 .footer-address-mini {
   margin: 0;
   font-size: 0.8rem;
-  color: #64748b;
+  color: #cbd5e1;
   line-height: 1.5;
 }
 
@@ -4367,7 +4377,7 @@ input:checked + .choice-check {
 }
 
 .footer-links-col a {
-  color: #94a3b8;
+  color: #cbd5e1;
   font-size: 0.85rem;
   transition:
     color 0.15s ease,
@@ -4428,7 +4438,7 @@ input:checked + .choice-check {
   flex-direction: column;
   gap: 12px;
   font-size: 0.78rem;
-  color: #64748b;
+  color: #cbd5e1;
 }
 
 @media (min-width: 768px) {
@@ -4770,6 +4780,13 @@ input:checked + .choice-check {
   transition:
     border-color 0.2s ease,
     box-shadow 0.2s ease;
+}
+.seva-hero-search-input::-webkit-search-cancel-button,
+.seva-hero-search-input::-webkit-search-decoration,
+.seva-search-input::-webkit-search-cancel-button,
+.seva-search-input::-webkit-search-decoration {
+  -webkit-appearance: none;
+  appearance: none;
 }
 .seva-hero-search-input:focus {
   outline: none;
@@ -5405,6 +5422,7 @@ input:checked + .choice-check {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
   gap: 20px;
+  align-items: stretch;
 }
 .seva-service-card {
   background: #081d38;
@@ -5431,6 +5449,7 @@ input:checked + .choice-check {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
+  min-height: 28px;
   margin-bottom: 12px;
 }
 .seva-category-pill {
@@ -5497,6 +5516,7 @@ input:checked + .choice-check {
   font-weight: 800;
   margin: 0 0 12px;
   line-height: 1.35;
+  min-height: 2.7em;
   color: #ffffff;
 }
 .seva-price-box {
@@ -7846,10 +7866,36 @@ body.seva-body .tag-core {
 }
 
 /* Modal Light Theme */
+.seva-body .seva-modal {
+  background: #ffffff;
+  color: #0f172a;
+  border: 1px solid #cbd5e1;
+}
 .seva-body .seva-modal-content {
   background: #ffffff;
   color: #0f172a;
-  border: 1px solid #e2e8f0;
+  border: 0;
+  padding: 0 24px 24px;
+}
+.seva-body .seva-modal-header {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: #ffffff;
+  padding: 18px 24px 14px;
+  margin: 0 -24px 18px;
+  border-bottom: 1px solid #e2e8f0;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+}
+.seva-body .seva-modal-close {
+  background: #f1f5f9;
+  color: #0f172a;
+  border: 1px solid #cbd5e1;
+  flex-shrink: 0;
+}
+.seva-body .seva-modal-close:hover {
+  background: #e2e8f0;
+  color: #0f172a;
 }
 .seva-body .seva-modal-title,
 .seva-body .seva-modal-section h3 {
@@ -7859,16 +7905,127 @@ body.seva-body .tag-core {
   background: #f8fafc;
   border: 1px solid #e2e8f0;
 }
+.seva-body .seva-price-lbl,
+.seva-body .seva-modal-pricetype,
+.seva-body .seva-modal-tip {
+  color: #475569;
+}
 .seva-body .seva-modal-price {
   color: #1d4ed8;
 }
 .seva-body .seva-modal-officialfee {
   color: #0f172a;
 }
-.seva-body .seva-checklist-item {
+.seva-body .seva-checklist-wrap {
   background: #f8fafc;
+  border: 1px solid #e2e8f0;
+}
+.seva-body .seva-checklist-counter {
+  color: #15803d;
+  background: #dcfce7;
+  border-color: #86efac;
+}
+.seva-body .seva-checklist-item {
+  background: #ffffff;
   border-color: #e2e8f0;
   color: #0f172a;
+}
+.seva-body .seva-milestones-list {
+  color: #334155;
+}
+.seva-body .seva-modal-notes {
+  background: #fff7ed;
+  border-left: 4px solid #ea580c;
+  color: #9a3412;
+}
+.seva-body .seva-modal-notes p {
+  color: #1e293b;
+}
+.seva-body .seva-modal-footer {
+  border-top-color: #e2e8f0;
+}
+
+/* Light-Theme Form Validation & Bottom FAB Clearance */
+.seva-body .seva-form-error {
+  color: #b91c1c;
+  background: #fef2f2;
+  border-left: 3px solid #dc2626;
+  border-radius: 6px;
+  font-weight: 600;
+}
+.seva-body [aria-invalid="true"] {
+  border-color: #dc2626;
+}
+.seva-body .seva-hero-search-hint {
+  margin: 6px 0 0;
+  font-size: 0.76rem;
+  color: #475569;
+}
+.seva-body .seva-hero-results {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  z-index: 30;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+  box-shadow: 0 14px 36px rgba(15, 23, 42, 0.16);
+  overflow: hidden;
+}
+.seva-body .seva-hero-results-list {
+  list-style: none;
+  margin: 0;
+  padding: 6px;
+  max-height: 280px;
+  overflow-y: auto;
+}
+.seva-body .seva-hero-result-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 12px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #0f172a;
+  text-align: left;
+  cursor: pointer;
+  font-size: 0.86rem;
+}
+.seva-body .seva-hero-result-btn:hover,
+.seva-body .seva-hero-result-btn:focus-visible {
+  background: #eff6ff;
+}
+.seva-body .seva-hero-result-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #1d4ed8;
+}
+.seva-body .seva-hero-results-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+  background: #f8fafc;
+  border-top: 1px solid #e2e8f0;
+  font-size: 0.78rem;
+  color: #475569;
+}
+.seva-body .seva-hero-results-all {
+  color: #1d4ed8;
+  font-weight: 700;
+  text-decoration: none;
+}
+.seva-body .seva-hero-results-all:hover {
+  text-decoration: underline;
 }
 
 /* Mobile Sticky Bottom Bar & Floating WhatsApp FAB */
@@ -7880,13 +8037,35 @@ body.seva-body .tag-core {
 .seva-body .seva-mbar-action {
   color: #0f172a;
 }
+.seva-body .seva-fab-wrap {
+  bottom: 16px;
+  right: 16px;
+}
 .seva-body .seva-fab {
   background: #16a34a;
   color: #ffffff;
+  padding: 10px 15px;
+  font-size: 0.8rem;
+  gap: 8px;
   box-shadow: 0 8px 24px rgba(22, 163, 74, 0.35);
 }
 .seva-body .seva-fab:hover {
   background: #15803d;
+}
+@media (max-width: 1360px) {
+  .seva-body .seva-fab-text {
+    display: none;
+  }
+  .seva-body .seva-fab {
+    padding: 12px;
+  }
+}
+body.seva-body {
+  padding-bottom: 72px;
+}
+body.seva-body .seva-section--request,
+body.seva-body .seva-section--guides {
+  padding-bottom: 76px;
 }
 
 @media (max-width: 640px) {
@@ -8087,6 +8266,11 @@ body.seva-body .header-link[aria-current="page"] {
   background: #eff6ff;
   border-radius: 999px;
   padding: 6px 12px;
+}
+body.seva-body .seva-mobile-menu nav a[aria-current="page"] {
+  color: #1d4ed8;
+  background: #eff6ff;
+  font-weight: 800;
 }
 body.seva-body .seva-subpage-hero {
   background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 58%, #2563eb 100%);
@@ -9436,5 +9620,357 @@ body.seva-body .seva-seo-crosslink-pill:hover {
   }
   .seo-actions .button {
     width: 100%;
+  }
+}
+
+/* ==========================================================================
+   Digital Seva Kendra Subtle Polish & Accessible Micro-Interactions
+   ========================================================================== */
+
+@keyframes sevaCardEnter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes sevaPanelReveal {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes sevaCounterPulse {
+  0% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.06);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+body.seva-body .seva-service-card.is-entering {
+  animation: sevaCardEnter 180ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+body.seva-body .seva-hero-results:not([hidden]) {
+  animation: sevaPanelReveal 160ms ease-out both;
+}
+
+/* Subtle Card & Chip Hover Lift */
+body.seva-body .seva-popular-card,
+body.seva-body .seva-service-card,
+body.seva-body .seva-package-card,
+body.seva-body .seva-guide-card,
+body.seva-body .seva-seo-card,
+body.seva-body .seva-artifact-card {
+  transition:
+    transform 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+body.seva-body .seva-popular-card:hover,
+body.seva-body .seva-service-card:hover,
+body.seva-body .seva-package-card:hover,
+body.seva-body .seva-guide-card:hover,
+body.seva-body .seva-seo-card:hover,
+body.seva-body .seva-artifact-card:hover {
+  transform: translateY(-2px);
+  border-color: #93c5fd;
+  box-shadow: 0 12px 26px rgba(29, 78, 216, 0.1);
+}
+
+body.seva-body .seva-quick-pill,
+body.seva-body .seva-print-chip,
+body.seva-body .seva-chip,
+body.seva-body .seva-tab,
+body.seva-body .seva-glance-card {
+  transition:
+    transform 160ms ease,
+    border-color 160ms ease,
+    background-color 160ms ease,
+    box-shadow 160ms ease,
+    color 160ms ease;
+}
+
+body.seva-body .seva-quick-pill:hover,
+body.seva-body .seva-print-chip:hover,
+body.seva-body .seva-chip:hover,
+body.seva-body .seva-tab:hover,
+body.seva-body .seva-glance-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(15, 23, 42, 0.08);
+}
+
+/* Checklist Progress Feedback */
+body.seva-body .seva-checklist-item {
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease;
+}
+
+body.seva-body .seva-checklist-item:has(input:checked) {
+  background: #f0fdf4;
+  border-color: #86efac;
+}
+
+body.seva-body .seva-checklist-counter {
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease,
+    transform 180ms ease;
+}
+
+body.seva-body .seva-checklist-counter.is-updated {
+  animation: sevaCounterPulse 220ms ease-out;
+}
+
+body.seva-body .seva-checklist-counter.is-complete {
+  background: #15803d;
+  border-color: #15803d;
+  color: #ffffff;
+}
+
+body.seva-body .seva-modal-wa {
+  transition:
+    background-color 180ms ease,
+    box-shadow 180ms ease,
+    transform 180ms ease;
+}
+
+body.seva-body .seva-modal-wa.is-progress-active {
+  box-shadow:
+    0 0 0 3px rgba(21, 128, 61, 0.22),
+    0 8px 18px rgba(21, 128, 61, 0.25);
+}
+
+/* Smooth Accordion & Modal Transitions */
+body.seva-body .seva-faq-toggle {
+  transition: transform 180ms ease;
+}
+
+body.seva-body .seva-faq-item[open] .seva-faq-answer,
+body.seva-body .seva-disclaimer-more[open] .seva-disclaimer-full {
+  animation: sevaPanelReveal 180ms ease-out both;
+}
+
+@supports (interpolate-size: allow-keywords) {
+  body.seva-body .seva-faq-item,
+  body.seva-body .seva-disclaimer-more {
+    interpolate-size: allow-keywords;
+  }
+  body.seva-body .seva-faq-item::details-content,
+  body.seva-body .seva-disclaimer-more::details-content {
+    transition:
+      height 190ms ease,
+      opacity 190ms ease,
+      content-visibility 190ms allow-discrete;
+    height: 0;
+    opacity: 0;
+    overflow: clip;
+  }
+  body.seva-body .seva-faq-item[open]::details-content,
+  body.seva-body .seva-disclaimer-more[open]::details-content {
+    height: auto;
+    opacity: 1;
+  }
+}
+
+body.seva-body .seva-modal {
+  opacity: 0;
+  transform: translateY(8px) scale(0.98);
+  transition:
+    opacity 180ms ease-out,
+    transform 180ms ease-out,
+    display 180ms allow-discrete,
+    overlay 180ms allow-discrete;
+}
+
+body.seva-body .seva-modal[open] {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+@starting-style {
+  body.seva-body .seva-modal[open] {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+}
+
+body.seva-body .seva-modal::backdrop {
+  opacity: 0;
+  transition:
+    opacity 180ms ease-out,
+    display 180ms allow-discrete,
+    overlay 180ms allow-discrete;
+}
+
+body.seva-body .seva-modal[open]::backdrop {
+  opacity: 1;
+}
+
+@starting-style {
+  body.seva-body .seva-modal[open]::backdrop {
+    opacity: 0;
+  }
+}
+
+/* One-time Stat Reveal Subtle Highlight */
+body.seva-body .seva-trust-card.is-stat-revealed {
+  animation: sevaCardEnter 220ms ease-out both;
+}
+
+/* Instant Search Match Highlight & Active Quick Pills */
+body.seva-body .seva-search-match {
+  background: #fef08a;
+  color: #0f172a;
+  border-radius: 3px;
+  padding: 0 2px;
+  font-weight: 800;
+}
+
+body.seva-body .seva-quick-pill.is-active {
+  background: #1d4ed8;
+  border-color: #1d4ed8;
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(29, 78, 216, 0.25);
+  transform: translateY(-1px);
+}
+
+/* Category Grid Active & Hover State */
+.seva-body .seva-glance-card:hover,
+.seva-body .seva-glance-card.is-active {
+  background: #eff6ff;
+  border-color: var(--cat-accent, #1d4ed8);
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.16);
+  transform: translateY(-2px) scale(1.015);
+}
+
+.seva-body .seva-glance-card.is-active .seva-glance-name {
+  color: #1e40af;
+}
+
+/* Print & PVC Chip Selection Feedback */
+.seva-body .seva-print-chip.is-selected {
+  background: #fff7ed;
+  border-color: #fb923c;
+  color: #9a3412;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.35);
+  transform: translateY(-1px) scale(1.02);
+  animation: sevaCounterPulse 200ms ease-out;
+}
+
+/* Sample Output Card Sheen & Depth Shift */
+body.seva-body .seva-artifact-card {
+  position: relative;
+  overflow: hidden;
+}
+
+body.seva-body .seva-artifact-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.48) 50%,
+    transparent 70%
+  );
+  transform: translateX(-110%);
+  transition: transform 460ms ease-out;
+  pointer-events: none;
+}
+
+body.seva-body .seva-artifact-card:hover {
+  transform: translateY(-4px) scale(1.008);
+  box-shadow: 0 16px 32px rgba(29, 78, 216, 0.12);
+}
+
+body.seva-body .seva-artifact-card:hover::after,
+body.seva-body .seva-artifact-card:focus-within::after {
+  transform: translateX(110%);
+}
+
+/* 4-Step Process Stagger (01–04 Pillars) */
+body.seva-body .seva-why-cards.has-stagger-ready .seva-why-card {
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity 220ms ease-out,
+    transform 220ms ease-out;
+}
+
+body.seva-body .seva-why-cards.has-stagger-ready .seva-why-card.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+body.seva-body .seva-why-cards.has-stagger-ready .seva-why-card:nth-child(2) {
+  transition-delay: 55ms;
+}
+
+body.seva-body .seva-why-cards.has-stagger-ready .seva-why-card:nth-child(3) {
+  transition-delay: 110ms;
+}
+
+body.seva-body .seva-why-cards.has-stagger-ready .seva-why-card:nth-child(4) {
+  transition-delay: 165ms;
+}
+
+/* Mobile / Header Menu Drawer Slide + Dimmed Backdrop Fade */
+.seva-body .seva-mobile-menu::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.45);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 180ms ease;
+  z-index: 95;
+}
+
+.seva-body .seva-mobile-menu[open]::before {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.seva-body .seva-mobile-menu summary {
+  position: relative;
+  z-index: 100;
+}
+
+.seva-body .seva-mobile-menu nav {
+  opacity: 0;
+  transform: translateX(14px);
+  transition:
+    opacity 180ms ease,
+    transform 180ms ease,
+    display 180ms allow-discrete;
+}
+
+.seva-body .seva-mobile-menu[open] nav {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+@starting-style {
+  .seva-body .seva-mobile-menu[open] nav {
+    opacity: 0;
+    transform: translateX(14px);
   }
 }

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" fill="none">
+  <rect width="320" height="180" rx="12" fill="#FDF2F8"/>
+  <rect x="44" y="26" width="104" height="128" rx="8" fill="#E7E5E4" stroke="#78716C" stroke-width="1.5"/>
+  <path d="M54 38l30 30-16 32 22 28M124 44l-18 42" stroke="#57534E" stroke-width="1.8" stroke-linecap="round"/>
+  <circle cx="96" cy="74" r="15" fill="#78716C"/>
+  <path d="M154 90h14m-5-5 5 5-5 5" stroke="#DB2777" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="174" y="26" width="104" height="128" rx="8" fill="#FFFFFF" stroke="#DB2777" stroke-width="2"/>
+  <rect x="184" y="36" width="84" height="84" rx="6" fill="#FCE7F3"/>
+  <circle cx="226" cy="68" r="15" fill="#9D174D"/>
+  <path d="M200 112c4-16 48-16 52 0" fill="#9D174D"/>
+  <text x="226" y="140" text-anchor="middle" fill="#9D174D" font-family="sans-serif" font-size="8.5" font-weight="800">PRO ENHANCE</text>
+</svg>

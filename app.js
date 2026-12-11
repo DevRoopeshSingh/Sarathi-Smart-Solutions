@@ -1067,12 +1067,26 @@ function initNavigation() {
       toggle.setAttribute("aria-expanded", String(isOpen));
       nav.classList.toggle("is-open", isOpen);
     });
+    const syncActiveHashLink = (hash = window.location.hash) => {
+      nav.querySelectorAll(".header-link").forEach((link) => {
+        const href = link.getAttribute("href") || "";
+        const active = Boolean(hash) && href === hash;
+        link.classList.toggle("is-active", active);
+        if (active) link.setAttribute("aria-current", "location");
+        else if (link.getAttribute("aria-current") === "location") {
+          link.removeAttribute("aria-current");
+        }
+      });
+    };
+    syncActiveHashLink();
+    window.addEventListener("hashchange", () => syncActiveHashLink());
     nav.addEventListener("click", (event) => {
       const link = event.target.closest("a");
       if (!link) return;
       closeMenu();
       const hash = link.getAttribute("href");
       if (hash?.startsWith("#")) {
+        syncActiveHashLink(hash);
         revealAnchor(hash);
         const target = document.getElementById(hash.slice(1));
         const focusTarget =

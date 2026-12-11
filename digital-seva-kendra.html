@@ -289,6 +289,9 @@
                     class="seva-hero-search-input"
                     placeholder="Search PAN, GST, Gumasta, FSSAI, Drug Licence, Print..."
                     aria-label="Search all 153 services"
+                    aria-autocomplete="list"
+                    aria-controls="hero-search-results"
+                    aria-expanded="false"
                   />
                   <button
                     type="button"
@@ -299,7 +302,18 @@
                   >
                     &times;
                   </button>
+                  <div
+                    id="hero-search-results"
+                    class="seva-hero-results"
+                    role="region"
+                    aria-label="Matching services preview"
+                    hidden
+                  ></div>
                 </div>
+                <p class="seva-hero-search-hint">
+                  Type a keyword for instant service matches, or press Enter to view all in the
+                  directory.
+                </p>
 
                 <!-- Quick Service Pills (Instant Jump) -->
                 <div class="seva-quick-pills-wrap" aria-label="Popular search shortcuts">
@@ -619,11 +633,11 @@
         <div class="seva-container">
           <div class="seva-trust-grid">
             <div class="seva-trust-card">
-              <span class="seva-trust-num">153+</span>
+              <span class="seva-trust-num" data-stat-target="153" data-stat-suffix="+">153+</span>
               <span class="seva-trust-lbl">Services in Directory</span>
             </div>
             <div class="seva-trust-card">
-              <span class="seva-trust-num">100%</span>
+              <span class="seva-trust-num" data-stat-target="100" data-stat-suffix="%">100%</span>
               <span class="seva-trust-lbl">Transparent Assistance Fees</span>
             </div>
             <div class="seva-trust-card">
@@ -757,7 +771,7 @@
                 <span class="seva-turnaround-badge">Timing confirmed after review</span>
               </div>
               <h3 class="seva-popular-title">New PAN application assistance</h3>
-              <div class="seva-card-thumb seva-card-thumb--photo">
+              <div class="seva-card-thumb seva-card-thumb--photo" data-image-placeholder>
                 <img
                   src="assets/digital-seva/service-cards/pan-card-sample.jpg"
                   alt="Sample Indian PAN card"
@@ -829,7 +843,7 @@
                 <span class="seva-turnaround-badge">Timing confirmed after review</span>
               </div>
               <h3 class="seva-popular-title">PAN–Aadhaar linking assistance</h3>
-              <div class="seva-card-thumb seva-card-thumb--photo">
+              <div class="seva-card-thumb seva-card-thumb--photo" data-image-placeholder>
                 <img
                   src="assets/digital-seva/service-cards/pan-aadhaar-link.webp"
                   alt="PAN and Aadhaar linking illustration"
@@ -901,7 +915,7 @@
                 <span class="seva-turnaround-badge">Timing confirmed after review</span>
               </div>
               <h3 class="seva-popular-title">Aadhaar appointment / document guidance</h3>
-              <div class="seva-card-thumb seva-card-thumb--photo">
+              <div class="seva-card-thumb seva-card-thumb--photo" data-image-placeholder>
                 <img
                   src="assets/digital-seva/service-cards/aadhaar-logo.svg"
                   alt="Aadhaar portal logo"
@@ -973,7 +987,7 @@
                 <span class="seva-turnaround-badge">Timing confirmed after review</span>
               </div>
               <h3 class="seva-popular-title">Udyam registration digital assistance</h3>
-              <div class="seva-card-thumb seva-card-thumb--photo">
+              <div class="seva-card-thumb seva-card-thumb--photo" data-image-placeholder>
                 <img
                   src="assets/digital-seva/service-cards/udyam-msme-registration.jpg"
                   alt="MSME Udyam Registration logo"
@@ -1045,7 +1059,7 @@
                 <span class="seva-turnaround-badge">Timing confirmed after review</span>
               </div>
               <h3 class="seva-popular-title">Gumasta / Shop Act intimation assistance</h3>
-              <div class="seva-card-thumb seva-card-thumb--photo">
+              <div class="seva-card-thumb seva-card-thumb--photo" data-image-placeholder>
                 <img
                   src="assets/digital-seva/service-cards/csc-jan-seva.jpg"
                   alt="Common Service Centre digital registration"
@@ -1117,7 +1131,7 @@
                 <span class="seva-turnaround-badge">Timing confirmed after review</span>
               </div>
               <h3 class="seva-popular-title">GST new registration assistance</h3>
-              <div class="seva-card-thumb seva-card-thumb--photo">
+              <div class="seva-card-thumb seva-card-thumb--photo" data-image-placeholder>
                 <img
                   src="assets/digital-seva/service-cards/gst-stamp.jpg"
                   alt="Goods and Services Tax GST seal"
@@ -1187,7 +1201,7 @@
                 <span class="seva-turnaround-badge">Timing confirmed after review</span>
               </div>
               <h3 class="seva-popular-title">FSSAI Basic Registration assistance</h3>
-              <div class="seva-card-thumb seva-card-thumb--photo">
+              <div class="seva-card-thumb seva-card-thumb--photo" data-image-placeholder>
                 <img
                   src="assets/digital-seva/service-cards/fssai-food-safety.jpg"
                   alt="FSSAI Food Safety registration logo"
@@ -1258,7 +1272,7 @@
                 <span class="seva-turnaround-badge">Timing confirmed after review</span>
               </div>
               <h3 class="seva-popular-title">FYJC admission form assistance</h3>
-              <div class="seva-card-thumb seva-card-thumb--photo">
+              <div class="seva-card-thumb seva-card-thumb--photo" data-image-placeholder>
                 <img
                   src="assets/digital-seva/service-cards/student-marksheet-portal.png"
                   alt="FYJC online admission form and marksheet"
@@ -1405,7 +1419,7 @@
               </button>
               <a
                 class="button button--primary seva-print-wa"
-                href="https://wa.me/918369704457?text=Hello%20Sarathi%20Digital%20Seva%20Kendra%2C%20I%20would%20like%20to%20send%20files%20on%20WhatsApp%20and%20pick%20up%20prints%20/%20stamps%20/%20PVC%20cards%20at%20Neelkanth%20Stationery."
+                href="https://wa.me/919372148452?text=Hello%20Sarathi%20Print%20%26%20PVC%20Desk%2C%20I%20would%20like%20to%20send%20files%20on%20WhatsApp%20and%20pick%20up%20prints%20%2F%20stamps%20%2F%20PVC%20cards%20at%20Neelkanth%20Stationery."
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -1880,22 +1894,22 @@
 
         <div class="seva-modal-pricing-box">
           <div class="seva-modal-price-col">
-            <span class="seva-price-lbl">Professional Assistance Fee</span>
+            <span class="seva-price-lbl" id="modal-price-label">Professional Assistance Fee</span>
             <strong class="seva-modal-price" id="modal-service-price">₹0</strong>
             <small class="seva-modal-pricetype" id="modal-service-pricetype"
               >(Assistance Fee)</small
             >
           </div>
           <div class="seva-modal-fee-col">
-            <span class="seva-price-lbl">Government / Statutory Fee</span>
+            <span class="seva-price-lbl" id="modal-fee-label">Government / Statutory Fee</span>
             <strong class="seva-modal-officialfee" id="modal-official-fee">Extra at actual</strong>
-            <small class="text-muted">Official receipts provided</small>
+            <small class="text-muted" id="modal-fee-note">Official receipts provided</small>
           </div>
         </div>
 
         <div class="seva-modal-section">
           <div class="seva-checklist-header">
-            <h3>Required Documents Checklist</h3>
+            <h3 id="modal-checklist-title">Required Documents Checklist</h3>
             <span class="seva-checklist-counter" id="checklist-counter">0 of 0 ready</span>
           </div>
           <p class="seva-modal-tip">
@@ -1908,8 +1922,8 @@
         </div>
 
         <div class="seva-modal-section">
-          <h3>Standard Application Milestones</h3>
-          <ol class="seva-milestones-list">
+          <h3 id="modal-milestones-title">Standard Application Milestones</h3>
+          <ol class="seva-milestones-list" id="modal-milestones-list">
             <li>
               <strong>Initial Eligibility &amp; Review:</strong> Document check and requirement
               validation at our desk.
@@ -2402,10 +2416,10 @@
             "category_name": "Citizen & Govt",
             "charge": "100",
             "price_type": "Per card",
-            "official_fee": "Extra at actual",
-            "turnaround": "Timing confirmed after review",
+            "official_fee": "Included in print rate",
+            "turnaround": "Same-day pickup (15\u201330 mins)",
             "documents": "Customer-provided e-Aadhaar/PDF",
-            "notes": "Clearly label as print/PVC service; not UIDAI-issued PVC unless ordered through UIDAI.",
+            "notes": "Wallet-sized PVC card printout from your digital copy at our counter. Note: this is a local PVC print service, not a UIDAI-dispatched postal card.",
             "source": "https://uidai.gov.in/",
             "image": "assets/digital-seva/service-cards/aadhaar-card-sample.png",
             "image_alt": "Sample Aadhaar PVC card print"
@@ -4434,13 +4448,13 @@
             "category_name": "Printing & Xerox",
             "charge": "3",
             "price_type": "Per page",
-            "official_fee": "Included",
-            "turnaround": "Timing confirmed after review",
-            "documents": "As applicable",
+            "official_fee": "Included in print rate",
+            "turnaround": "Instant / same-day pickup",
+            "documents": "PDF, Word, or image file via WhatsApp / USB + Page count & paper preference",
             "notes": "",
             "source": "",
-            "image": "assets/digital-seva/service-cards/colour-inkjet-printer.jpg",
-            "image_alt": "B&W A4 laser and inkjet printing"
+            "image": "assets/digital-seva/service-cards/bw-laser-print.svg",
+            "image_alt": "B&W A4 laser printout preview"
           },
           {
             "id": "135",
@@ -4450,9 +4464,9 @@
             "category_name": "Printing & Xerox",
             "charge": "10",
             "price_type": "Per page",
-            "official_fee": "Included",
-            "turnaround": "Timing confirmed after review",
-            "documents": "As applicable",
+            "official_fee": "Included in print rate",
+            "turnaround": "Instant / same-day pickup",
+            "documents": "PDF, Word, or image file via WhatsApp / USB + Colour print layout preference",
             "notes": "",
             "source": "",
             "image": "assets/digital-seva/service-cards/colour-inkjet-printer.jpg",
@@ -4466,9 +4480,9 @@
             "category_name": "Printing & Xerox",
             "charge": "2",
             "price_type": "Per page",
-            "official_fee": "Included",
-            "turnaround": "Timing confirmed after review",
-            "documents": "As applicable",
+            "official_fee": "Included in print rate",
+            "turnaround": "Instant walk-in pickup",
+            "documents": "Original document pages to copy + Single or double-sided preference",
             "notes": "",
             "source": "",
             "image": "assets/digital-seva/service-cards/office-photocopier.jpg",
@@ -4482,13 +4496,13 @@
             "category_name": "Printing & Xerox",
             "charge": "10",
             "price_type": "Per page",
-            "official_fee": "Included",
-            "turnaround": "Timing confirmed after review",
-            "documents": "As applicable",
+            "official_fee": "Included in print rate",
+            "turnaround": "Instant walk-in pickup",
+            "documents": "Original colour document or ID + Single or double-sided preference",
             "notes": "",
             "source": "",
-            "image": "assets/digital-seva/service-cards/office-photocopier.jpg",
-            "image_alt": "High-speed colour office photocopier"
+            "image": "assets/digital-seva/service-cards/colour-photocopy.svg",
+            "image_alt": "Colour photocopy duplication preview"
           },
           {
             "id": "138",
@@ -4498,13 +4512,13 @@
             "category_name": "Printing & Xerox",
             "charge": "10",
             "price_type": "Per page",
-            "official_fee": "Included",
-            "turnaround": "Timing confirmed after review",
-            "documents": "As applicable",
+            "official_fee": "Included in print rate",
+            "turnaround": "Instant / same-day pickup",
+            "documents": "Original physical document + Preferred output format (PDF or JPEG)",
             "notes": "",
             "source": "",
-            "image": "assets/digital-seva/service-cards/email-whatsapp-scan.png",
-            "image_alt": "Document scanning and digital export"
+            "image": "assets/digital-seva/service-cards/document-scanner.svg",
+            "image_alt": "Flatbed document scanner with PDF export"
           },
           {
             "id": "139",
@@ -4514,9 +4528,9 @@
             "category_name": "Printing & Xerox",
             "charge": "20",
             "price_type": "Per file",
-            "official_fee": "Included",
-            "turnaround": "Timing confirmed after review",
-            "documents": "As applicable",
+            "official_fee": "Included in print rate",
+            "turnaround": "Instant / same-day delivery",
+            "documents": "Original physical document + Recipient email ID or WhatsApp number",
             "notes": "",
             "source": "",
             "image": "assets/digital-seva/service-cards/email-whatsapp-scan.png",
@@ -4530,9 +4544,9 @@
             "category_name": "Printing & Xerox",
             "charge": "40",
             "price_type": "Per sheet",
-            "official_fee": "Included",
-            "turnaround": "Timing confirmed after review",
-            "documents": "As applicable",
+            "official_fee": "Included in print rate",
+            "turnaround": "Instant / same-day pickup",
+            "documents": "A4 certificate or document sheet + Matte or glossy pouch preference",
             "notes": "",
             "source": "",
             "image": "assets/digital-seva/service-cards/lamination-machine.jpg",
@@ -4546,13 +4560,13 @@
             "category_name": "Printing & Xerox",
             "charge": "80",
             "price_type": "Per sheet",
-            "official_fee": "Included",
-            "turnaround": "Timing confirmed after review",
-            "documents": "As applicable",
+            "official_fee": "Included in print rate",
+            "turnaround": "Same-day pickup",
+            "documents": "A3 sheet, chart, or certificate + Glossy thermal pouch finish",
             "notes": "",
             "source": "",
-            "image": "assets/digital-seva/service-cards/lamination-machine.jpg",
-            "image_alt": "A3 thermal pouch lamination machine"
+            "image": "assets/digital-seva/service-cards/a3-lamination-pouch.svg",
+            "image_alt": "A3 heat lamination sleeve preview"
           },
           {
             "id": "142",
@@ -4562,13 +4576,13 @@
             "category_name": "Printing & Xerox",
             "charge": "80",
             "price_type": "Per set",
-            "official_fee": "Included",
-            "turnaround": "Timing confirmed after review",
-            "documents": "As applicable",
+            "official_fee": "Included in print rate",
+            "turnaround": "Same-day pickup (10\u201320 mins)",
+            "documents": "Clear portrait photo or walk-in capture + Print size requirement",
             "notes": "",
             "source": "",
             "image": "assets/digital-seva/service-cards/passport-photo-sheet.jpg",
-            "image_alt": "Printed passport-size photo sheet"
+            "image_alt": "Printed 8-copy passport photo sheet"
           },
           {
             "id": "143",
@@ -4578,13 +4592,13 @@
             "category_name": "Printing & Xerox",
             "charge": "50",
             "price_type": "Per photo",
-            "official_fee": "Included",
-            "turnaround": "Timing confirmed after review",
-            "documents": "As applicable",
+            "official_fee": "Included in print rate",
+            "turnaround": "Same-day pickup (15\u201330 mins)",
+            "documents": "Portrait photo file via WhatsApp + Target dimensions or portal pixel limit",
             "notes": "",
             "source": "",
-            "image": "assets/digital-seva/service-cards/photo-editing-icon.png",
-            "image_alt": "Passport and ID photo editing"
+            "image": "assets/digital-seva/service-cards/id-photo-crop.svg",
+            "image_alt": "Passport and ID photo cropping guide"
           },
           {
             "id": "144",
@@ -4594,13 +4608,13 @@
             "category_name": "Printing & Xerox",
             "charge": "100",
             "price_type": "Per photo",
-            "official_fee": "Included",
-            "turnaround": "Timing confirmed after review",
-            "documents": "As applicable",
+            "official_fee": "Included in print rate",
+            "turnaround": "Same-day / 24 hr turnaround",
+            "documents": "High-resolution portrait photo + Required background colour (white or blue)",
             "notes": "",
             "source": "",
-            "image": "assets/digital-seva/service-cards/photo-editing-icon.png",
-            "image_alt": "Professional photo background correction"
+            "image": "assets/digital-seva/service-cards/bg-cleanup-portrait.svg",
+            "image_alt": "Portrait background cleanup preview"
           },
           {
             "id": "145",
@@ -4610,13 +4624,13 @@
             "category_name": "Printing & Xerox",
             "charge": "300",
             "price_type": "Starting from",
-            "official_fee": "Included",
-            "turnaround": "Timing confirmed after review",
-            "documents": "As applicable",
+            "official_fee": "Included in print rate",
+            "turnaround": "Same-day / 24 hr turnaround",
+            "documents": "Scanned or photographed old print + Notes on creases or spots to fix",
             "notes": "",
             "source": "",
-            "image": "assets/digital-seva/service-cards/photo-editing-icon.png",
-            "image_alt": "Basic old photo restoration"
+            "image": "assets/digital-seva/service-cards/photo-restore-basic.svg",
+            "image_alt": "Basic old photo restoration preview"
           },
           {
             "id": "146",
@@ -4626,13 +4640,13 @@
             "category_name": "Printing & Xerox",
             "charge": "500",
             "price_type": "Starting from",
-            "official_fee": "Included",
-            "turnaround": "Timing confirmed after review",
-            "documents": "As applicable",
+            "official_fee": "Included in print rate",
+            "turnaround": "1\u20132 working days",
+            "documents": "High-DPI scan of damaged photo + Colour or print size instructions",
             "notes": "",
             "source": "",
-            "image": "assets/digital-seva/service-cards/photo-editing-icon.png",
-            "image_alt": "Advanced old photo restoration"
+            "image": "assets/digital-seva/service-cards/photo-restore-pro.svg",
+            "image_alt": "Advanced archival photo restoration preview"
           },
           {
             "id": "147",
@@ -4642,13 +4656,13 @@
             "category_name": "Printing & Xerox",
             "charge": "500",
             "price_type": "Starting from",
-            "official_fee": "Included",
-            "turnaround": "Timing confirmed after review",
-            "documents": "As applicable",
+            "official_fee": "Included in print rate",
+            "turnaround": "1\u20132 working days",
+            "documents": "Individual portrait photos + Desired arrangement and frame print size",
             "notes": "",
             "source": "",
-            "image": "assets/digital-seva/service-cards/photo-editing-icon.png",
-            "image_alt": "Family photo composition editing"
+            "image": "assets/digital-seva/service-cards/family-portrait-frame.svg",
+            "image_alt": "Family portrait composition edit preview"
           },
           {
             "id": "148",
@@ -4658,13 +4672,13 @@
             "category_name": "Printing & Xerox",
             "charge": "500",
             "price_type": "Starting from",
-            "official_fee": "Included",
-            "turnaround": "Timing confirmed after review",
-            "documents": "As applicable",
+            "official_fee": "Included in print rate",
+            "turnaround": "Same-day / 24 hr turnaround",
+            "documents": "Selected photos via WhatsApp + Orientation and print/frame size",
             "notes": "",
             "source": "",
-            "image": "assets/digital-seva/service-cards/photo-editing-icon.png",
-            "image_alt": "Custom photo collage design"
+            "image": "assets/digital-seva/service-cards/photo-collage-grid.svg",
+            "image_alt": "Custom photo collage grid layout"
           },
           {
             "id": "149",
@@ -4674,13 +4688,13 @@
             "category_name": "Printing & Xerox",
             "charge": "150",
             "price_type": "Per card",
-            "official_fee": "Included",
-            "turnaround": "Timing confirmed after review",
-            "documents": "As applicable",
+            "official_fee": "Included in print rate",
+            "turnaround": "Same-day pickup",
+            "documents": "Digital ID PDF or design file + Single or double-sided print choice",
             "notes": "",
             "source": "",
-            "image": "assets/digital-seva/service-cards/employee-id-lanyard.jpg",
-            "image_alt": "Custom PVC ID card with lanyard"
+            "image": "assets/digital-seva/service-cards/membership-pvc-card.jpg",
+            "image_alt": "Custom CR80 PVC ID membership card"
           },
           {
             "id": "150",
@@ -4690,9 +4704,9 @@
             "category_name": "Printing & Xerox",
             "charge": "200",
             "price_type": "First card",
-            "official_fee": "Included",
-            "turnaround": "Timing confirmed after review",
-            "documents": "As applicable",
+            "official_fee": "Included in print rate",
+            "turnaround": "Same-day / 24 hr turnaround",
+            "documents": "Employee photo, Name & designation details, Company logo & brand colours",
             "notes": "",
             "source": "",
             "image": "assets/digital-seva/service-cards/employee-id-lanyard.jpg",
@@ -4706,12 +4720,12 @@
             "category_name": "Printing & Xerox",
             "charge": "50",
             "price_type": "Per card",
-            "official_fee": "Included",
-            "turnaround": "Timing confirmed after review",
-            "documents": "As applicable",
+            "official_fee": "Included in print rate",
+            "turnaround": "Same-day pickup",
+            "documents": "Approved ID card template + New staff photo & details",
             "notes": "",
             "source": "",
-            "image": "assets/digital-seva/service-cards/employee-id-lanyard.jpg",
+            "image": "assets/digital-seva/service-cards/college-smart-id.jpg",
             "image_alt": "Additional employee PVC ID card"
           },
           {
@@ -4722,13 +4736,13 @@
             "category_name": "Printing & Xerox",
             "charge": "50",
             "price_type": "Per page",
-            "official_fee": "Included",
-            "turnaround": "Timing confirmed after review",
-            "documents": "As applicable",
+            "official_fee": "Included in print rate",
+            "turnaround": "Same-day / 24 hr turnaround",
+            "documents": "Handwritten draft or reference copy + Language choice (English, Hindi, or Marathi)",
             "notes": "",
             "source": "",
             "image": "assets/digital-seva/service-cards/spiral-notebooks.jpg",
-            "image_alt": "Spiral bound and typed office documents"
+            "image_alt": "Document typing in English, Hindi, or Marathi"
           },
           {
             "id": "153",
@@ -4738,13 +4752,13 @@
             "category_name": "Printing & Xerox",
             "charge": "50",
             "price_type": "Per job",
-            "official_fee": "Included",
-            "turnaround": "Timing confirmed after review",
-            "documents": "As applicable",
+            "official_fee": "Included in print rate",
+            "turnaround": "Instant / same-day pickup",
+            "documents": "Source PDF or image files + Required page order or target KB size limit",
             "notes": "",
             "source": "",
-            "image": "assets/digital-seva/service-cards/spiral-notebooks.jpg",
-            "image_alt": "Document compilation and PDF organization"
+            "image": "assets/digital-seva/service-cards/computer-workstation.jpg",
+            "image_alt": "PDF merge, split and compression workstation"
           }
         ],
         "packages": [

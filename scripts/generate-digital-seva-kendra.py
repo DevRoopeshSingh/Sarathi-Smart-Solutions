@@ -172,7 +172,7 @@ def render_card_thumb(svc_id, cat_slug, cat_short, charge, image_src="", image_a
     if image_src:
         alt_text = image_alt or f"{cat_short} service visual"
         return (
-            f'<div class="seva-card-thumb seva-card-thumb--photo">'
+            f'<div class="seva-card-thumb seva-card-thumb--photo" data-image-placeholder>'
             f'<img src="{html.escape(image_src)}" alt="{html.escape(alt_text)}" '
             f'width="320" height="180" loading="lazy" decoding="async" />'
             f'</div>'
@@ -232,13 +232,20 @@ for cat_name in seva_categories:
 
 # Curated Popular Services (Top 8 most requested in Mira-Bhayandar)
 POPULAR_IDS = ["1", "4", "6", "31", "33", "35", "68", "99"]
+DESK_WA_NUMBER = "918369704457"
+PRINT_WA_NUMBER = "919372148452"
+
+def is_print_service(svc_id, cat_slug):
+    return cat_slug == "printing" or str(svc_id) == "7"
+
 popular_cards_html = []
 for pid in POPULAR_IDS:
     if pid in services_by_id:
         svc = services_by_id[pid]
+        wa_num = PRINT_WA_NUMBER if is_print_service(svc['id'], svc['category_slug']) else DESK_WA_NUMBER
         wa_text = f"Hello Sarathi Digital Seva Kendra, I would like to enquire about: {svc['name']} (Estimated charge: ₹{svc['charge']}). What documents are needed?"
         wa_encoded = urllib.parse.quote(wa_text)
-        wa_url = f"https://wa.me/918369704457?text={wa_encoded}"
+        wa_url = f"https://wa.me/{wa_num}?text={wa_encoded}"
         charge_num = svc['charge'].replace(",", "")
 
         doc_snippet = html.escape(svc['documents'][:85] + ("..." if len(svc['documents']) > 85 else ""))
@@ -251,6 +258,8 @@ for pid in POPULAR_IDS:
             svc.get('image', ''),
             svc.get('image_alt', ''),
         )
+        fee_prefix = "Print &amp; finish note" if is_print_service(svc['id'], svc['category_slug']) else "Government / statutory fee"
+        docs_label = "Files needed:" if is_print_service(svc['id'], svc['category_slug']) else "Required:"
 
         pcard = f"""          <article class="seva-popular-card" data-category="{svc['category_slug']}" data-id="{svc['id']}">
             <div class="seva-popular-badge-row">
@@ -263,9 +272,9 @@ for pid in POPULAR_IDS:
               <span class="seva-price-amount">₹{svc['charge']}</span>
               <span class="seva-price-type">({html.escape(svc['price_type'])})</span>
             </div>
-            <p class="seva-statutory-note">Government / statutory fee: {html.escape(svc["official_fee"])}</p>
+            <p class="seva-statutory-note">{fee_prefix}: {html.escape(svc["official_fee"])}</p>
             <div class="seva-docs-box">
-              <span class="seva-docs-label">Required:</span>
+              <span class="seva-docs-label">{docs_label}</span>
               <span class="seva-docs-content">{doc_snippet}</span>
             </div>
             <div class="seva-card-actions">
@@ -294,9 +303,16 @@ for cat in seva_categories:
         docs = s.get("documents") or "Standard ID / Address Proof"
         notes = s.get("notes") or ""
 
-        wa_text = f"Hello Sarathi Digital Seva Kendra, I would like to enquire about: {svc_name} (Estimated charge: ₹{charge}). What documents are needed?"
+        is_print = is_print_service(s["id"], meta["slug"])
+        wa_num = PRINT_WA_NUMBER if is_print else DESK_WA_NUMBER
+        if is_print:
+            wa_text = f"Hello Sarathi Print & PVC Desk, I would like to send files for: {svc_name} (Estimated rate: ₹{charge})."
+        else:
+            wa_text = f"Hello Sarathi Digital Seva Kendra, I would like to enquire about: {svc_name} (Estimated charge: ₹{charge}). What documents are needed?"
         wa_encoded = urllib.parse.quote(wa_text)
-        wa_url = f"https://wa.me/918369704457?text={wa_encoded}"
+        wa_url = f"https://wa.me/{wa_num}?text={wa_encoded}"
+        fee_prefix = "Print &amp; finish note" if is_print else "Government / statutory fee"
+        docs_label = "Files needed:" if is_print else "Required:"
 
         charge_display = f"₹{charge}"
         if price_type and price_type.lower() != "fixed":
@@ -326,9 +342,9 @@ for cat in seva_categories:
               <span class="seva-price-amount">{charge_display}</span>
               <span class="seva-price-type">{price_sub}</span>
             </div>
-            <p class="seva-statutory-note">Government / statutory fee: {html.escape(s.get("official_fee") or "Extra at actual")}</p>
+            <p class="seva-statutory-note">{fee_prefix}: {html.escape(s.get("official_fee") or "Extra at actual")}</p>
             <div class="seva-docs-box">
-              <span class="seva-docs-label">Required:</span>
+              <span class="seva-docs-label">{docs_label}</span>
               <span class="seva-docs-content">{doc_snippet}</span>
             </div>
             <div class="seva-card-actions">
@@ -630,9 +646,14 @@ sections_bundle_html = f"""
                     class="seva-hero-search-input"
                     placeholder="Search PAN, GST, Gumasta, FSSAI, Drug Licence, Print..."
                     aria-label="Search all {total_services_count} services"
+                    aria-autocomplete="list"
+                    aria-controls="hero-search-results"
+                    aria-expanded="false"
                   />
                   <button type="button" id="hero-search-clear" class="seva-search-clear" aria-label="Clear hero search" hidden>&times;</button>
+                  <div id="hero-search-results" class="seva-hero-results" role="region" aria-label="Matching services preview" hidden></div>
                 </div>
+                <p class="seva-hero-search-hint">Type a keyword for instant service matches, or press Enter to view all in the directory.</p>
 
                 <!-- Quick Service Pills (Instant Jump) -->
                 <div class="seva-quick-pills-wrap" aria-label="Popular search shortcuts">
@@ -688,11 +709,11 @@ sections_bundle_html = f"""
         <div class="seva-container">
           <div class="seva-trust-grid">
             <div class="seva-trust-card">
-              <span class="seva-trust-num">{total_services_count}+</span>
+              <span class="seva-trust-num" data-stat-target="{total_services_count}" data-stat-suffix="+">{total_services_count}+</span>
               <span class="seva-trust-lbl">Services in Directory</span>
             </div>
             <div class="seva-trust-card">
-              <span class="seva-trust-num">100%</span>
+              <span class="seva-trust-num" data-stat-target="100" data-stat-suffix="%">100%</span>
               <span class="seva-trust-lbl">Transparent Assistance Fees</span>
             </div>
             <div class="seva-trust-card">
@@ -797,7 +818,7 @@ sections_bundle_html = f"""
               <button type="button" class="button button--outline seva-btn-details seva-print-chip" data-service-id="7">PVC Card Print</button>
               <a
                 class="button button--primary seva-print-wa"
-                href="https://wa.me/918369704457?text=Hello%20Sarathi%20Digital%20Seva%20Kendra%2C%20I%20would%20like%20to%20send%20files%20on%20WhatsApp%20and%20pick%20up%20prints%20/%20stamps%20/%20PVC%20cards%20at%20Neelkanth%20Stationery."
+                href="https://wa.me/919372148452?text=Hello%20Sarathi%20Print%20%26%20PVC%20Desk%2C%20I%20would%20like%20to%20send%20files%20on%20WhatsApp%20and%20pick%20up%20prints%20%2F%20stamps%20%2F%20PVC%20cards%20at%20Neelkanth%20Stationery."
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -1545,20 +1566,20 @@ sections_bundle_html = f"""
 
         <div class="seva-modal-pricing-box">
           <div class="seva-modal-price-col">
-            <span class="seva-price-lbl">Professional Assistance Fee</span>
+            <span class="seva-price-lbl" id="modal-price-label">Professional Assistance Fee</span>
             <strong class="seva-modal-price" id="modal-service-price">₹0</strong>
             <small class="seva-modal-pricetype" id="modal-service-pricetype">(Assistance Fee)</small>
           </div>
           <div class="seva-modal-fee-col">
-            <span class="seva-price-lbl">Government / Statutory Fee</span>
+            <span class="seva-price-lbl" id="modal-fee-label">Government / Statutory Fee</span>
             <strong class="seva-modal-officialfee" id="modal-official-fee">Extra at actual</strong>
-            <small class="text-muted">Official receipts provided</small>
+            <small class="text-muted" id="modal-fee-note">Official receipts provided</small>
           </div>
         </div>
 
         <div class="seva-modal-section">
           <div class="seva-checklist-header">
-            <h3>Required Documents Checklist</h3>
+            <h3 id="modal-checklist-title">Required Documents Checklist</h3>
             <span class="seva-checklist-counter" id="checklist-counter">0 of 0 ready</span>
           </div>
           <p class="seva-modal-tip">Check off the documents you have ready. We will include this status in your WhatsApp message!</p>
@@ -1568,8 +1589,8 @@ sections_bundle_html = f"""
         </div>
 
         <div class="seva-modal-section">
-          <h3>Standard Application Milestones</h3>
-          <ol class="seva-milestones-list">
+          <h3 id="modal-milestones-title">Standard Application Milestones</h3>
+          <ol class="seva-milestones-list" id="modal-milestones-list">
             <li><strong>Initial Eligibility &amp; Review:</strong> Document check and requirement validation at our desk.</li>
             <li><strong>Digital Submission:</strong> Accurate entry and portal submission with instant acknowledgment slip.</li>
             <li><strong>Department Verification:</strong> Official authority review, biometric slot or inspection if applicable.</li>
@@ -1751,7 +1772,7 @@ def extract_section(name):
     next_marker = sections_bundle_html.find("<!-- SECTION:", start + len(marker))
     return sections_bundle_html[start:next_marker] if next_marker != -1 else sections_bundle_html[start:]
 
-def render_subpage_hero(crumb_label, heading, lead, primary_href, primary_label):
+def render_subpage_hero(crumb_label, heading, lead, primary_href, primary_label, wa_num=DESK_WA_NUMBER):
     return f"""
       <section class="seva-subpage-hero" aria-labelledby="subpage-title">
         <div class="seva-container">
@@ -1764,7 +1785,7 @@ def render_subpage_hero(crumb_label, heading, lead, primary_href, primary_label)
           <p>{html.escape(lead)}</p>
           <div class="seva-subpage-actions">
             <a class="button button--primary seva-btn-saffron" href="{primary_href}">{html.escape(primary_label)} &rarr;</a>
-            <a class="button seva-btn-wa-hero" href="https://wa.me/918369704457?text=Hello%20Sarathi%20Digital%20Seva%20Kendra,%20I%20would%20like%20to%20enquire%20about%20your%20services" target="_blank" rel="noopener noreferrer">{WA_SVG}<span>WhatsApp Now</span></a>
+            <a class="button seva-btn-wa-hero" href="https://wa.me/{wa_num}?text=Hello%20Sarathi%20Digital%20Seva%20Kendra,%20I%20would%20like%20to%20enquire%20about%20your%20services" target="_blank" rel="noopener noreferrer">{WA_SVG}<span>WhatsApp Now</span></a>
           </div>
         </div>
       </section>"""
@@ -1792,6 +1813,35 @@ print_catalog_section = f"""
           </div>
           <div class="seva-services-grid">
             {''.join(print_cards_html)}
+          </div>
+        </div>
+      </section>"""
+
+sec_print_how_it_works = """
+      <section id="how-it-works" class="seva-section" aria-labelledby="how-title">
+        <div class="seva-container">
+          <div class="section-heading">
+            <span class="tag-core">Fast Print Counter Workflow</span>
+            <h2 id="how-title">How Our Print, Scan &amp; PVC Desk Works</h2>
+            <p>Quick file sharing, clear per-page pricing, and clean finishing inside Neelkanth Stationery.</p>
+          </div>
+
+          <div class="seva-steps-grid">
+            <div class="seva-step-card">
+              <span class="seva-step-number">01</span>
+              <h3>Send Files or Walk In</h3>
+              <p>Share your PDF, Word document, or photo on WhatsApp (+91 93721 48452) or bring physical pages to Shop No. 14, Navghar Road, Bhayander East.</p>
+            </div>
+            <div class="seva-step-card">
+              <span class="seva-step-number">02</span>
+              <h3>Confirm Layout &amp; Finish</h3>
+              <p>We check page count, B&amp;W or colour settings, single/double-sided layout, A4/A3 lamination pouches, or PVC card formatting and confirm the exact rate upfront.</p>
+            </div>
+            <div class="seva-step-card">
+              <span class="seva-step-number">03</span>
+              <h3>Same-Day Print &amp; Pickup</h3>
+              <p>Your prints, photocopies, high-DPI scans, passport photos, or laminated PVC cards are prepared promptly for direct counter inspection and pickup.</p>
+            </div>
           </div>
         </div>
       </section>"""
@@ -2609,7 +2659,8 @@ pages = [
             "Send files on WhatsApp for quick printing, scanning, lamination, passport photos, and PVC card printing with same-day pickup on Navghar Road.",
             "/digital-seva-kendra-contact#request-track",
             "Send Print Enquiry",
-        ) + sec_print_strip + deliverables_section_html + print_catalog_section + sec_how_it_works,
+            PRINT_WA_NUMBER,
+        ) + sec_print_strip + deliverables_section_html + print_catalog_section + sec_print_how_it_works,
     },
     {
         "filename": "digital-seva-kendra-locations.html",

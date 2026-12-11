@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" fill="none">
+  <rect width="320" height="180" rx="12" fill="#F8FAFC"/>
+  <rect x="44" y="24" width="104" height="132" rx="10" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1.5"/>
+  <path d="M44 48h104M44 72h104M44 96h104M44 120h104M70 24v132M96 24v132M122 24v132" stroke="#CBD5E1"/>
+  <circle cx="96" cy="70" r="16" fill="#475569"/>
+  <path d="M68 126c4-18 52-18 56 0" fill="#475569"/>
+  <path d="M154 90h14m-5-5 5 5-5 5" stroke="#16A34A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="174" y="24" width="104" height="132" rx="10" fill="#FFFFFF" stroke="#16A34A" stroke-width="2"/>
+  <circle cx="226" cy="70" r="16" fill="#1D4ED8"/>
+  <path d="M198 126c4-18 52-18 56 0" fill="#1D4ED8"/>
+  <rect x="192" y="136" width="68" height="14" rx="7" fill="#DCFCE7"/>
+  <text x="226" y="146" text-anchor="middle" fill="#15803D" font-family="sans-serif" font-size="8" font-weight="800">CLEAN BG</text>
+</svg>

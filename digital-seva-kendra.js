@@ -34,10 +34,13 @@ document.addEventListener("DOMContentLoaded", () => {
   initOperatingHoursStatus();
 
   // 3. Initialize Service Finder & Directory (Search, Filter, Sort, Pagination)
-  initServiceFinderAndDirectory(ALL_SERVICES);
+  const directory = initServiceFinderAndDirectory(ALL_SERVICES);
 
   // 4. Initialize Service Detail Modal
-  initServiceDetailModal(SERVICES_BY_ID);
+  const modalApi = initServiceDetailModal(SERVICES_BY_ID);
+  if (directory && modalApi) {
+    directory.setOpenModal(modalApi.openModal);
+  }
 
   // 5. Initialize WhatsApp enquiry and status-question handoffs
   initServiceEnquiries(SERVICES_BY_ID);
@@ -45,6 +48,10 @@ document.addEventListener("DOMContentLoaded", () => {
   // 6. Initialize FAQ Accordion
   initFaqAccordion();
   initMobileNavigation();
+  initActiveNavigation();
+  initStatReveal();
+  initWhyStagger();
+  initPrintChips(SERVICES_BY_ID);
   initLocalityQuickLinks();
   initGlanceCards();
   initPackageFilters();
@@ -92,7 +99,9 @@ function initOperatingHoursStatus() {
 function initServiceFinderAndDirectory(allServices) {
   const heroSearchInput = document.getElementById("hero-seva-search");
   const heroSearchClear = document.getElementById("hero-search-clear");
+  const heroSearchResults = document.getElementById("hero-search-results");
   const dirSearchInput = document.getElementById("seva-search");
+  let openServiceModal = null;
   const dirSearchClear = document.getElementById("seva-search-clear");
   const quickPills = document.querySelectorAll(".seva-quick-pill");
 
@@ -120,7 +129,9 @@ function initServiceFinderAndDirectory(allServices) {
   let currentSort = "default";
   let visibleLimit = PAGE_SIZE;
 
-  function applyFilter() {
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function applyFilter(animate = false) {
     const query = currentQuery.trim().toLowerCase();
 
     // 1. Identify all matching cards
@@ -179,8 +190,19 @@ function initServiceFinderAndDirectory(allServices) {
     matchingCards.forEach((item, index) => {
       if (gridContainer) gridContainer.appendChild(item.card);
       if (index < countToShow) {
+        const wasHidden = item.card.hasAttribute("hidden");
         item.card.removeAttribute("hidden");
+        if (animate && !reducedMotion && wasHidden) {
+          item.card.classList.remove("is-entering");
+          void item.card.offsetWidth;
+          item.card.classList.add("is-entering");
+        } else if (animate && !reducedMotion && index < PAGE_SIZE) {
+          item.card.classList.remove("is-entering");
+          void item.card.offsetWidth;
+          item.card.classList.add("is-entering");
+        }
       } else {
+        item.card.classList.remove("is-entering");
         item.card.setAttribute("hidden", "");
       }
     });
@@ -229,7 +251,7 @@ function initServiceFinderAndDirectory(allServices) {
   if (loadMoreBtn) {
     loadMoreBtn.addEventListener("click", () => {
       visibleLimit += PAGE_SIZE;
-      applyFilter();
+      applyFilter(true);
     });
   }
 
@@ -237,7 +259,7 @@ function initServiceFinderAndDirectory(allServices) {
   if (showAllBtn) {
     showAllBtn.addEventListener("click", () => {
       visibleLimit = 9999;
-      applyFilter();
+      applyFilter(true);
     });
   }
 
@@ -253,7 +275,7 @@ function initServiceFinderAndDirectory(allServices) {
 
       currentCategory = tab.getAttribute("data-filter") || "all";
       visibleLimit = PAGE_SIZE; // reset pagination on category switch
-      applyFilter();
+      applyFilter(true);
     });
   });
 
@@ -269,7 +291,7 @@ function initServiceFinderAndDirectory(allServices) {
 
       currentChip = chip.getAttribute("data-chip") || "all";
       visibleLimit = PAGE_SIZE;
-      applyFilter();
+      applyFilter(true);
     });
   });
 
@@ -277,14 +299,42 @@ function initServiceFinderAndDirectory(allServices) {
   if (sortSelect) {
     sortSelect.addEventListener("change", (e) => {
       currentSort = e.target.value;
-      applyFilter();
+      applyFilter(true);
     });
+  }
+
+  function syncQuickPills(query) {
+    const q = query.trim().toLowerCase();
+    quickPills.forEach((pill) => {
+      const pq = (pill.getAttribute("data-query") || "").trim().toLowerCase();
+      const active = Boolean(q) && Boolean(pq) && (q === pq || q.includes(pq) || pq.includes(q));
+      pill.classList.toggle("is-active", active);
+      pill.setAttribute("aria-pressed", String(active));
+    });
+  }
+
+  function appendHighlightedText(container, text, query) {
+    const lower = text.toLowerCase();
+    const idx = query ? lower.indexOf(query) : -1;
+    if (idx === -1) {
+      container.textContent = text;
+      return;
+    }
+    if (idx > 0) container.appendChild(document.createTextNode(text.slice(0, idx)));
+    const mark = document.createElement("mark");
+    mark.className = "seva-search-match";
+    mark.textContent = text.slice(idx, idx + query.length);
+    container.appendChild(mark);
+    if (idx + query.length < text.length) {
+      container.appendChild(document.createTextNode(text.slice(idx + query.length)));
+    }
   }
 
   // Two-way Synced Search Handling with Debounce
   let searchDebounce;
   function handleSearchInput(query, sourceInput) {
     currentQuery = query;
+    syncQuickPills(query);
 
     // Synchronize both search inputs
     if (sourceInput === heroSearchInput && dirSearchInput) {
@@ -298,8 +348,74 @@ function initServiceFinderAndDirectory(allServices) {
     clearTimeout(searchDebounce);
     searchDebounce = setTimeout(() => {
       visibleLimit = PAGE_SIZE;
-      applyFilter();
+      applyFilter(true);
     }, 90);
+  }
+
+  function renderHeroPreview(query) {
+    syncQuickPills(query);
+    if (!heroSearchResults || !heroSearchInput || document.getElementById("services-grid")) {
+      return;
+    }
+    const q = query.trim().toLowerCase();
+    if (!q) {
+      heroSearchResults.hidden = true;
+      heroSearchResults.replaceChildren();
+      heroSearchInput.setAttribute("aria-expanded", "false");
+      return;
+    }
+    const matches = allServices.filter((s) =>
+      `${s.name} ${s.category} ${s.category_name} ${s.documents}`.toLowerCase().includes(q)
+    );
+    const list = document.createElement("ul");
+    list.className = "seva-hero-results-list";
+
+    if (matches.length === 0) {
+      const empty = document.createElement("li");
+      empty.className = "seva-hero-results-footer";
+      empty.textContent = `No services matched "${query.trim()}". Press Enter or ask on WhatsApp.`;
+      list.appendChild(empty);
+      heroSearchResults.replaceChildren(list);
+    } else {
+      matches.slice(0, 6).forEach((svc) => {
+        const li = document.createElement("li");
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "seva-hero-result-btn";
+        const nameSpan = document.createElement("span");
+        appendHighlightedText(nameSpan, svc.name, q);
+        const metaSpan = document.createElement("span");
+        metaSpan.className = "seva-hero-result-meta";
+        metaSpan.textContent = `${svc.category_name} · ₹${svc.charge}`;
+        btn.append(nameSpan, metaSpan);
+        btn.addEventListener("click", () => {
+          heroSearchResults.hidden = true;
+          heroSearchInput.setAttribute("aria-expanded", "false");
+          if (openServiceModal) {
+            openServiceModal(svc.id);
+          } else {
+            window.location.href = `/digital-seva-kendra-services?q=${encodeURIComponent(svc.name)}`;
+          }
+        });
+        li.appendChild(btn);
+        list.appendChild(li);
+      });
+
+      const footer = document.createElement("div");
+      footer.className = "seva-hero-results-footer";
+      const summary = document.createElement("span");
+      summary.textContent =
+        matches.length === 1 ? "1 matching service" : `${matches.length} matching services`;
+      const viewAll = document.createElement("a");
+      viewAll.className = "seva-hero-results-all";
+      viewAll.href = `/digital-seva-kendra-services?q=${encodeURIComponent(query.trim())}`;
+      viewAll.textContent = "Open in full directory →";
+      footer.append(summary, viewAll);
+      heroSearchResults.replaceChildren(list, footer);
+    }
+
+    heroSearchResults.hidden = false;
+    heroSearchInput.setAttribute("aria-expanded", "true");
   }
 
   // Hero Search Input
@@ -307,10 +423,16 @@ function initServiceFinderAndDirectory(allServices) {
     heroSearchInput.addEventListener("input", (e) => {
       const val = e.target.value;
       if (heroSearchClear) heroSearchClear.hidden = !val;
+      renderHeroPreview(val);
       handleSearchInput(val, heroSearchInput);
     });
 
     heroSearchInput.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && heroSearchResults && !heroSearchResults.hidden) {
+        heroSearchResults.hidden = true;
+        heroSearchInput.setAttribute("aria-expanded", "false");
+        return;
+      }
       if (e.key === "Enter") {
         e.preventDefault();
         const servicesSection = document.getElementById("services");
@@ -329,8 +451,22 @@ function initServiceFinderAndDirectory(allServices) {
       heroSearchClear.addEventListener("click", () => {
         heroSearchInput.value = "";
         heroSearchClear.hidden = true;
+        renderHeroPreview("");
         handleSearchInput("", heroSearchInput);
         heroSearchInput.focus();
+      });
+    }
+
+    if (heroSearchResults) {
+      document.addEventListener("click", (e) => {
+        if (
+          !heroSearchResults.hidden &&
+          e.target !== heroSearchInput &&
+          !heroSearchResults.contains(e.target)
+        ) {
+          heroSearchResults.hidden = true;
+          heroSearchInput.setAttribute("aria-expanded", "false");
+        }
       });
     }
   }
@@ -441,6 +577,12 @@ function initServiceFinderAndDirectory(allServices) {
 
   // Initial Filter Run
   applyFilter();
+
+  return {
+    setOpenModal(fn) {
+      openServiceModal = fn;
+    }
+  };
 }
 
 /**
@@ -450,19 +592,75 @@ function initServiceDetailModal(servicesById) {
   const modal = document.getElementById("seva-detail-modal");
   if (!modal) return;
 
+  const modalContent = modal.querySelector(".seva-modal-content");
   const closeBtn = document.getElementById("modal-close-btn");
   const modalCategoryPill = document.getElementById("modal-category-pill");
   const modalTurnaroundBadge = document.getElementById("modal-turnaround-badge");
   const modalServiceTitle = document.getElementById("modal-service-title");
+  const modalPriceLabel = document.getElementById("modal-price-label");
   const modalServicePrice = document.getElementById("modal-service-price");
   const modalServicePriceType = document.getElementById("modal-service-pricetype");
+  const modalFeeLabel = document.getElementById("modal-fee-label");
   const modalOfficialFee = document.getElementById("modal-official-fee");
+  const modalFeeNote = document.getElementById("modal-fee-note");
+  const modalMilestonesTitle = document.getElementById("modal-milestones-title");
+  const modalMilestonesList = document.getElementById("modal-milestones-list");
+  const modalChecklistTitle = document.getElementById("modal-checklist-title");
   const modalChecklistWrap = document.getElementById("modal-checklist-wrap");
   const checklistCounter = document.getElementById("checklist-counter");
   const modalNotesBox = document.getElementById("modal-notes-box");
   const modalNotesText = document.getElementById("modal-notes-text");
   const modalWaBtn = document.getElementById("modal-wa-btn");
   const modalBookBtn = document.getElementById("modal-book-btn");
+
+  const DESK_WA_NUMBER = "918369704457";
+  const PRINT_WA_NUMBER = "919372148452";
+  const isPrintService = (service) =>
+    service.category_slug === "printing" || String(service.id) === "7";
+
+  const GOV_MILESTONES = [
+    ["Initial Eligibility & Review:", "Document check and requirement validation at our desk."],
+    [
+      "Digital Submission:",
+      "Accurate entry and portal submission with instant acknowledgment slip."
+    ],
+    [
+      "Department Verification:",
+      "Official authority review, biometric slot or inspection if applicable."
+    ],
+    ["Handover:", "Digital certificate, e-card or physical post tracking handover."]
+  ];
+
+  const PRINT_MILESTONES = [
+    [
+      "Send File / Walk In:",
+      "Share your PDF or photo on WhatsApp (+91 93721 48452) or visit Shop No. 14."
+    ],
+    [
+      "Pre-Print Check:",
+      "We confirm page count, paper size, colour, lamination, or PVC card layout."
+    ],
+    [
+      "Printing & Finishing:",
+      "Crisp same-day print, photocopy, scan, or thermal lamination at our counter."
+    ],
+    [
+      "Counter Pickup:",
+      "Inspect your finished prints and collect directly at Neelkanth Stationery."
+    ]
+  ];
+
+  function renderMilestones(items) {
+    if (!modalMilestonesList) return;
+    modalMilestonesList.replaceChildren();
+    items.forEach(([title, body]) => {
+      const li = document.createElement("li");
+      const strong = document.createElement("strong");
+      strong.textContent = title;
+      li.append(strong, document.createTextNode(` ${body}`));
+      modalMilestonesList.appendChild(li);
+    });
+  }
 
   let activeService = null;
   let activeChecklistItems = [];
@@ -472,6 +670,7 @@ function initServiceDetailModal(servicesById) {
     if (!service) return;
 
     activeService = service;
+    const isPrint = isPrintService(service);
 
     // Populate Category & Badges
     if (modalCategoryPill) {
@@ -479,10 +678,15 @@ function initServiceDetailModal(servicesById) {
       modalCategoryPill.className = `seva-category-pill seva-pill--${service.category_slug}`;
     }
     if (modalTurnaroundBadge) {
-      modalTurnaroundBadge.textContent = service.turnaround;
+      modalTurnaroundBadge.textContent = isPrint ? "Same-day counter pickup" : service.turnaround;
     }
     if (modalServiceTitle) {
       modalServiceTitle.textContent = service.name;
+    }
+    if (modalPriceLabel) {
+      modalPriceLabel.textContent = isPrint
+        ? "Print / Counter Rate"
+        : "Professional Assistance Fee";
     }
     if (modalServicePrice) {
       modalServicePrice.textContent = `₹${service.charge}`;
@@ -490,9 +694,28 @@ function initServiceDetailModal(servicesById) {
     if (modalServicePriceType) {
       modalServicePriceType.textContent = `(${service.price_type || "Assistance fee"})`;
     }
+    if (modalFeeLabel) {
+      modalFeeLabel.textContent = isPrint ? "Print & Material Scope" : "Government / Statutory Fee";
+    }
     if (modalOfficialFee) {
       modalOfficialFee.textContent = service.official_fee || "Extra at actual";
     }
+    if (modalFeeNote) {
+      modalFeeNote.textContent = isPrint
+        ? "Confirmed before printing at counter"
+        : "Official receipts provided";
+    }
+    if (modalMilestonesTitle) {
+      modalMilestonesTitle.textContent = isPrint
+        ? "Print & Pickup Workflow"
+        : "Standard Application Milestones";
+    }
+    if (modalChecklistTitle) {
+      modalChecklistTitle.textContent = isPrint
+        ? "Files & Details Needed"
+        : "Required Documents Checklist";
+    }
+    renderMilestones(isPrint ? PRINT_MILESTONES : GOV_MILESTONES);
 
     // Populate Document Checklist
     if (modalChecklistWrap) {
@@ -521,7 +744,7 @@ function initServiceDetailModal(servicesById) {
         const span = document.createElement("span");
         span.textContent = docItem;
 
-        cb.addEventListener("change", updateChecklistState);
+        cb.addEventListener("change", () => updateChecklistState(true));
 
         itemWrap.appendChild(cb);
         itemWrap.appendChild(span);
@@ -566,15 +789,23 @@ function initServiceDetailModal(servicesById) {
       };
     }
 
+    if (modalContent) modalContent.scrollTop = 0;
+
     // Open native dialog modal
     if (typeof modal.showModal === "function") {
       modal.showModal();
     } else {
       modal.setAttribute("open", "");
     }
+    if (modalContent) {
+      modalContent.scrollTop = 0;
+      requestAnimationFrame(() => {
+        modalContent.scrollTop = 0;
+      });
+    }
   }
 
-  function updateChecklistState() {
+  function updateChecklistState(fromUserAction = false) {
     if (!activeService) return;
 
     const checkboxes = modalChecklistWrap.querySelectorAll(".seva-doc-cb");
@@ -583,10 +814,18 @@ function initServiceDetailModal(servicesById) {
 
     if (checklistCounter) {
       checklistCounter.textContent = `${checked.length} of ${total} documents ready`;
+      checklistCounter.classList.toggle("is-complete", total > 0 && checked.length === total);
+      if (fromUserAction) {
+        checklistCounter.classList.remove("is-updated");
+        void checklistCounter.offsetWidth;
+        checklistCounter.classList.add("is-updated");
+      }
     }
 
     // Dynamically update WhatsApp URL
     if (modalWaBtn) {
+      const waNum = isPrintService(activeService) ? PRINT_WA_NUMBER : DESK_WA_NUMBER;
+      modalWaBtn.classList.toggle("is-progress-active", checked.length > 0);
       let waMessage = "";
       if (checked.length > 0) {
         const checkedNames = checked.map((cb) => cb.value).join(", ");
@@ -595,7 +834,7 @@ function initServiceDetailModal(servicesById) {
         waMessage = `Hello Sarathi Digital Seva Kendra, I would like to enquire about: ${activeService.name} (Estimated fee: ₹${activeService.charge}). What is the next step and what documents are required?`;
       }
 
-      modalWaBtn.href = `https://wa.me/918369704457?text=${encodeURIComponent(waMessage)}`;
+      modalWaBtn.href = `https://wa.me/${waNum}?text=${encodeURIComponent(waMessage)}`;
     }
   }
 
@@ -632,6 +871,8 @@ function initServiceDetailModal(servicesById) {
       }
     }
   });
+
+  return { openModal };
 }
 
 /** Prepare WhatsApp enquiries without storing personal data or claiming submission. */
@@ -655,7 +896,8 @@ function initServiceEnquiries(servicesById) {
   const trackInput = document.getElementById("track-id-input");
   const trackError = document.getElementById("track-error");
   const trackerDisplay = document.getElementById("tracker-display");
-  const whatsapp = (message) => `https://wa.me/918369704457?text=${encodeURIComponent(message)}`;
+  const whatsapp = (message, number = "918369704457") =>
+    `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
 
   const params = new URLSearchParams(window.location.search);
   const paramService = params.get("service");
@@ -747,11 +989,17 @@ function initServiceEnquiries(servicesById) {
     const notes = notesInput.value.trim();
     if (notes.length > 1000)
       return showError(error, notesInput, "Keep notes within 1,000 characters.");
+    const isPrint = service.category_slug === "printing" || String(service.id) === "7";
     const price = `₹${service.charge} (${service.price_type})`;
+    const feeLine = isPrint
+      ? `Print & finish note: ${service.official_fee || "Included in print rate"}`
+      : `Government / statutory fee: ${service.official_fee || "Extra at actual"}`;
     const message = [
-      "Hello Sarathi Digital Seva Kendra, I would like assistance with:",
+      isPrint
+        ? "Hello Sarathi Print & PVC Desk, I would like assistance with:"
+        : "Hello Sarathi Digital Seva Kendra, I would like assistance with:",
       `${service.name} — ${price}`,
-      `Government / statutory fee: ${service.official_fee || "Extra at actual"}`,
+      feeLine,
       "Other applicable charges will be confirmed by your desk.",
       `Name: ${name}`,
       `Phone: +91${phone}`,
@@ -763,7 +1011,10 @@ function initServiceEnquiries(servicesById) {
     document.getElementById("confirm-customer-name").textContent = name;
     document.getElementById("confirm-service-mode").textContent = mode;
     document.getElementById("confirm-service-price").textContent = price;
-    document.getElementById("confirm-wa-btn").href = whatsapp(message);
+    document.getElementById("confirm-wa-btn").href = whatsapp(
+      message,
+      isPrint ? "919372148452" : "918369704457"
+    );
     form.hidden = true;
     confirmation.hidden = false;
     confirmation.focus();
@@ -812,8 +1063,100 @@ function initMobileNavigation() {
     }
   });
   document.addEventListener("click", (e) => {
-    if (menu.open && !menu.contains(e.target)) menu.open = false;
+    if (menu.open && (!menu.contains(e.target) || e.target === menu)) menu.open = false;
   });
+}
+
+function initActiveNavigation() {
+  const navLinks = [
+    ...document.querySelectorAll(".header-nav .header-link, .seva-mobile-menu nav a")
+  ];
+  if (!navLinks.length) return;
+
+  const isServicesPage = /\/digital-seva-kendra-services(?:\.html)?$/i.test(
+    window.location.pathname
+  );
+  if (!isServicesPage) return;
+
+  const syncServicesNav = (hash = window.location.hash) => {
+    const onPackages = hash === "#packages";
+    navLinks.forEach((link) => {
+      const href = link.getAttribute("href") || "";
+      if (href === "/digital-seva-kendra-services#packages") {
+        if (onPackages) link.setAttribute("aria-current", "page");
+        else link.removeAttribute("aria-current");
+      } else if (href === "/digital-seva-kendra-services") {
+        if (onPackages) link.removeAttribute("aria-current");
+        else link.setAttribute("aria-current", "page");
+      }
+    });
+  };
+
+  syncServicesNav();
+  window.addEventListener("hashchange", () => syncServicesNav());
+  navLinks.forEach((link) => {
+    link.addEventListener("click", () => {
+      const href = link.getAttribute("href") || "";
+      if (href.startsWith("/digital-seva-kendra-services")) {
+        const hashIdx = href.indexOf("#");
+        syncServicesNav(hashIdx >= 0 ? href.slice(hashIdx) : "");
+      }
+    });
+  });
+}
+
+/**
+ * One-time stat count reveal when the metrics band enters the viewport
+ */
+function initStatReveal() {
+  const grid = document.querySelector(".seva-trust-grid");
+  const statEls = [...document.querySelectorAll(".seva-trust-num[data-stat-target]")];
+  if (!grid || !statEls.length || grid.dataset.statRevealed === "true") return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  const animateStats = () => {
+    if (grid.dataset.statRevealed === "true") return;
+    grid.dataset.statRevealed = "true";
+
+    grid.querySelectorAll(".seva-trust-card").forEach((card) => {
+      card.classList.add("is-stat-revealed");
+    });
+
+    const duration = 420;
+    const start = performance.now();
+
+    const step = (now) => {
+      const progress = Math.min(1, (now - start) / duration);
+      const eased = 1 - (1 - progress) ** 3;
+      statEls.forEach((el) => {
+        const target = Number(el.dataset.statTarget || "0");
+        const suffix = el.dataset.statSuffix || "";
+        const val = Math.round(target * eased);
+        el.textContent = `${val}${suffix}`;
+      });
+      if (progress < 1) {
+        requestAnimationFrame(step);
+      }
+    };
+
+    requestAnimationFrame(step);
+  };
+
+  if (typeof IntersectionObserver !== "function") {
+    animateStats();
+    return;
+  }
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      if (entries.some((entry) => entry.isIntersecting)) {
+        observer.disconnect();
+        animateStats();
+      }
+    },
+    { threshold: 0.25 }
+  );
+  observer.observe(grid);
 }
 
 /**
@@ -868,6 +1211,66 @@ function initLocalityQuickLinks() {
 }
 
 /**
+ * Sequential stagger reveal for the 01–04 Why Sarathi pillars
+ */
+function initWhyStagger() {
+  const container = document.querySelector(".seva-why-cards");
+  if (!container || container.dataset.staggerRevealed === "true") return;
+  const cards = [...container.querySelectorAll(".seva-why-card")];
+  if (!cards.length) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  container.classList.add("has-stagger-ready");
+  const reveal = () => {
+    if (container.dataset.staggerRevealed === "true") return;
+    container.dataset.staggerRevealed = "true";
+    cards.forEach((card) => card.classList.add("is-revealed"));
+  };
+
+  if (typeof IntersectionObserver !== "function") {
+    reveal();
+    return;
+  }
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      if (entries.some((entry) => entry.isIntersecting)) {
+        observer.disconnect();
+        reveal();
+      }
+    },
+    { threshold: 0.15 }
+  );
+  observer.observe(container);
+}
+
+/**
+ * Interactive Print & PVC chip selection highlight and WhatsApp message tailoring
+ */
+function initPrintChips(servicesById) {
+  const chips = [...document.querySelectorAll(".seva-print-chip")];
+  const printWaBtn = document.querySelector(".seva-print-wa");
+  if (!chips.length) return;
+
+  chips.forEach((chip) => {
+    chip.addEventListener("click", () => {
+      const id = chip.getAttribute("data-service-id");
+      chips.forEach((c) => {
+        const active = c === chip;
+        c.classList.toggle("is-selected", active);
+        c.setAttribute("aria-pressed", String(active));
+      });
+      if (printWaBtn && id) {
+        const svc = servicesById.get(String(id));
+        const label = svc ? svc.name : chip.textContent.trim();
+        const msg = `Hello Sarathi Print & PVC Desk, I would like to send files on WhatsApp for ${label} and pick up at Neelkanth Stationery.`;
+        printWaBtn.href = `https://wa.me/919372148452?text=${encodeURIComponent(msg)}`;
+      }
+    });
+  });
+}
+
+/**
  * Links "Services at a Glance" cards to the 153-service directory category tabs
  */
 function initGlanceCards() {
@@ -875,10 +1278,21 @@ function initGlanceCards() {
   const directorySection = document.getElementById("services");
   if (!glanceCards.length) return;
 
+  const activeCatParam = new URLSearchParams(window.location.search).get("cat");
+  const setActiveGlance = (cat) => {
+    glanceCards.forEach((c) => {
+      const active = Boolean(cat) && c.getAttribute("data-glance-cat") === cat;
+      c.classList.toggle("is-active", active);
+      c.setAttribute("aria-pressed", String(active));
+    });
+  };
+  if (activeCatParam) setActiveGlance(activeCatParam);
+
   glanceCards.forEach((card) => {
     card.addEventListener("click", () => {
       const cat = card.getAttribute("data-glance-cat");
       if (!cat) return;
+      setActiveGlance(cat);
       if (!directorySection) {
         window.location.href = `/digital-seva-kendra-services?cat=${encodeURIComponent(cat)}`;
         return;

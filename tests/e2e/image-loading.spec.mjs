@@ -37,7 +37,11 @@ test("slow hero photo preserves content and dimensions, then clears its skeleton
 
 for (const [route, selector, pattern] of [
   ["/", ".hero-photo", /camera-mounting-\d+\.webp$/],
-  ["/digital-seva-kendra", ".seva-showcase-media", /seva-.*\.jpg$/]
+  [
+    "/digital-seva-kendra",
+    ".seva-card-thumb--photo",
+    /assets\/digital-seva\/service-cards\/.*\.(jpg|jpeg|png|webp|avif|svg)$/
+  ]
 ]) {
   test(`${route}: failed photos stop loading and keep enquiries usable`, async ({ page }) => {
     await page.route(pattern, (request) => request.abort());

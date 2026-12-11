@@ -12,6 +12,7 @@ const files = PUBLIC_FILES.filter(
     file === "locator.js" ||
     file === "recommendation.mjs" ||
     file === "image-loading.mjs" ||
+    file === "digital-seva-kendra.js" ||
     file.startsWith("assets/brand/") ||
     file.startsWith("assets/images/seva-") ||
     file.startsWith("assets/digital-seva/") ||
