@@ -969,17 +969,17 @@ function initServiceEnquiries(servicesById) {
     const service = servicesById.get(serviceInput.value);
     if (!service) return showError(error, serviceInput, "Please choose a service.");
     const name = nameInput.value.trim();
-    if (!name || name.length > 100)
-      return showError(error, nameInput, "Please enter your full name (up to 100 characters).");
-    // Accept Indian mobile numbers with optional +91/91 and conventional separators only.
+    if (name.length < 2 || name.length > 100)
+      return showError(error, nameInput, "Please enter your full name (2–100 characters).");
+    // Accept Indian mobile numbers with optional +91/0091/0 and conventional separators only.
     const raw = phoneInput.value.trim();
-    const compact = raw.replace(/[ ()-]/g, "");
-    const match = /^(?:\+?91)?([6-9]\d{9})$/.exec(compact);
+    const compact = raw.replace(/[\s().-]/g, "");
+    const match = /^(?:\+?91|0091|0)?([6-9]\d{9})$/.exec(compact);
     if (!match)
       return showError(
         error,
         phoneInput,
-        "Enter a valid 10-digit Indian mobile number, optionally prefixed with +91."
+        "Enter a valid 10-digit Indian mobile number (+91 or 0 optional)."
       );
     const phone = match[1];
     const mode =

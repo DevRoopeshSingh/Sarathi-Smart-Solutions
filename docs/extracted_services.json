@@ -945,7 +945,7 @@
     {
       "id": "73",
       "name": "Cloud kitchen startup documentation package",
-      "charge": "3500",
+      "charge": "3999",
       "price_type": "Starting from",
       "official_fee": "Extra at actual",
       "turnaround": "Same day / depends on portal",
@@ -1261,7 +1261,7 @@
     {
       "id": "97",
       "name": "Import-export starter documentation package",
-      "charge": "3999",
+      "charge": "4999",
       "price_type": "Starting from",
       "official_fee": "Extra at actual",
       "turnaround": "Same day / depends on portal",

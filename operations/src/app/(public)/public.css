@@ -4605,7 +4605,8 @@ input:checked + .choice-check {
 /* Hero Section */
 .seva-hero {
   position: relative;
-  overflow: hidden;
+  overflow-x: clip;
+  overflow-y: visible;
   max-width: 1440px;
   margin: 0 auto;
   padding: 50px 20px 75px;
@@ -7177,9 +7178,20 @@ input:checked + .choice-check {
 
 /* Crisp White Sticky Header */
 .seva-body .seva-header-sticky {
-  background: rgba(255, 255, 255, 0.96);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: rgba(255, 255, 255, 0.98);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
   border-bottom: 1px solid #e2e8f0;
   box-shadow: 0 2px 12px rgba(15, 23, 42, 0.06);
+}
+.seva-body .seva-header-sticky .site-header {
+  position: static;
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
 }
 .seva-body .brand-copy strong {
   color: #0f172a;
@@ -7216,13 +7228,13 @@ input:checked + .choice-check {
   background: #dbeafe;
 }
 .seva-body .header-cta {
-  background: #16a34a;
-  border-color: #16a34a;
+  background: #15803d;
+  border-color: #15803d;
   color: #ffffff;
 }
 .seva-body .header-cta:hover {
-  background: #15803d;
-  border-color: #15803d;
+  background: #166534;
+  border-color: #166534;
 }
 .seva-body .seva-mobile-menu summary {
   color: #0f172a;
@@ -7269,7 +7281,7 @@ input:checked + .choice-check {
   -webkit-text-fill-color: #fed7aa;
 }
 .seva-body .seva-hero-desc {
-  color: #e2e8f0;
+  color: #f8fafc;
 }
 
 /* Clean White Instant Service Finder Card */
@@ -7319,25 +7331,25 @@ input:checked + .choice-check {
   color: #1d4ed8;
 }
 .seva-body .seva-btn-saffron {
-  background: #ea580c;
-  border-color: #ea580c;
+  background: #c2410c;
+  border-color: #c2410c;
   color: #ffffff;
 }
 .seva-body .seva-btn-saffron:hover {
-  background: #c2410c;
-  border-color: #c2410c;
+  background: #9a3412;
+  border-color: #9a3412;
 }
 .seva-body .seva-btn-wa-hero {
-  background: #16a34a;
-  border: 1px solid #16a34a;
+  background: #15803d;
+  border: 1px solid #15803d;
   color: #ffffff;
   display: inline-flex;
   align-items: center;
   gap: 8px;
 }
 .seva-body .seva-btn-wa-hero:hover {
-  background: #15803d;
-  border-color: #15803d;
+  background: #166534;
+  border-color: #166534;
 }
 .seva-body .seva-btn-outline-light {
   background: #f8fafc;
@@ -7402,6 +7414,12 @@ body.seva-body .seva-trust-grid {
 /* Services at a Glance Icon + Count Tiles Inside Hero Split */
 body.seva-body .seva-hero {
   padding: 32px 20px 44px;
+  overflow-x: clip;
+  overflow-y: visible;
+}
+body.seva-body .seva-hero-left {
+  position: relative;
+  z-index: 10;
 }
 body.seva-body .seva-hero-content {
   max-width: 1240px;
@@ -7666,12 +7684,13 @@ body.seva-body .seva-disclaimer-body {
   color: #c2410c;
 }
 .seva-body .seva-print-wa {
-  background: #16a34a;
-  border-color: #16a34a;
+  background: #15803d;
+  border-color: #15803d;
   color: #ffffff;
 }
 .seva-body .seva-print-wa:hover {
-  background: #15803d;
+  background: #166534;
+  border-color: #166534;
 }
 
 /* Light Section Headings, Cards, Directory & Packages */
@@ -7767,14 +7786,65 @@ body.seva-body .tag-core {
 .seva-body .seva-card-wa,
 .seva-body .seva-service-wa,
 .seva-body .seva-submit-btn {
-  background: #16a34a;
-  border-color: #16a34a;
+  background: #15803d;
+  border-color: #15803d;
   color: #ffffff;
 }
 .seva-body .seva-card-wa:hover,
 .seva-body .seva-service-wa:hover,
 .seva-body .seva-submit-btn:hover {
-  background: #15803d;
+  background: #166534;
+  border-color: #166534;
+}
+
+/* Light-Theme Category Pills & Turnaround Badges (WCAG AA >= 4.5:1) */
+.seva-body .seva-pill--citizen {
+  background: #eff6ff;
+  color: #1e40af;
+  border-color: #bfdbfe;
+}
+.seva-body .seva-pill--business {
+  background: #fff7ed;
+  color: #9a3412;
+  border-color: #fed7aa;
+}
+.seva-body .seva-pill--pharmacy {
+  background: #ecfdf5;
+  color: #065f46;
+  border-color: #a7f3d0;
+}
+.seva-body .seva-pill--food {
+  background: #fefce8;
+  color: #854d0e;
+  border-color: #fde047;
+}
+.seva-body .seva-pill--property {
+  background: #fef2f2;
+  color: #991b1b;
+  border-color: #fecaca;
+}
+.seva-body .seva-pill--ecommerce {
+  background: #f5f3ff;
+  color: #5b21b6;
+  border-color: #ddd6fe;
+}
+.seva-body .seva-pill--student {
+  background: #f0f9ff;
+  color: #075985;
+  border-color: #bae6fd;
+}
+.seva-body .seva-pill--design {
+  background: #fff1f2;
+  color: #9f1239;
+  border-color: #fecdd3;
+}
+.seva-body .seva-pill--printing {
+  background: #ecfeff;
+  color: #155e75;
+  border-color: #a5f3fc;
+}
+.seva-body .seva-turnaround-badge {
+  color: #475569;
 }
 
 /* Directory Tabs, Search, Chips & Sort */
@@ -7813,8 +7883,8 @@ body.seva-body .tag-core {
 }
 .seva-body .seva-chip.active,
 .seva-body .seva-chip:hover {
-  background: #ea580c;
-  border-color: #ea580c;
+  background: #c2410c;
+  border-color: #c2410c;
   color: #ffffff;
 }
 .seva-body .seva-results-meta {
@@ -7855,7 +7925,7 @@ body.seva-body .tag-core {
   color: #1d4ed8;
 }
 .seva-body .seva-step-number {
-  color: #dbeafe;
+  color: #1d4ed8;
 }
 .seva-body .seva-contact-item-icon {
   background: #eff6ff;
@@ -8037,20 +8107,25 @@ body.seva-body .tag-core {
 .seva-body .seva-mbar-action {
   color: #0f172a;
 }
+.seva-body .seva-mbar-action:hover,
+.seva-body .seva-mbar-action:focus,
+.seva-body .seva-mbar-action svg {
+  color: #1d4ed8;
+}
 .seva-body .seva-fab-wrap {
   bottom: 16px;
   right: 16px;
 }
 .seva-body .seva-fab {
-  background: #16a34a;
+  background: #15803d;
   color: #ffffff;
   padding: 10px 15px;
   font-size: 0.8rem;
   gap: 8px;
-  box-shadow: 0 8px 24px rgba(22, 163, 74, 0.35);
+  box-shadow: 0 8px 24px rgba(21, 128, 61, 0.35);
 }
 .seva-body .seva-fab:hover {
-  background: #15803d;
+  background: #166534;
 }
 @media (max-width: 1360px) {
   .seva-body .seva-fab-text {
@@ -8236,12 +8311,13 @@ body.seva-body .seva-contact-actions {
   border-top-color: #e2e8f0;
 }
 body.seva-body .seva-contact-actions .button--primary {
-  background: #16a34a;
-  border-color: #16a34a;
+  background: #15803d;
+  border-color: #15803d;
   color: #ffffff;
 }
 body.seva-body .seva-contact-actions .button--primary:hover {
-  background: #15803d;
+  background: #166534;
+  border-color: #166534;
 }
 body.seva-body .seva-contact-actions .button--ghost {
   background: #eff6ff;
@@ -8760,14 +8836,14 @@ body.seva-body .seva-pkg-title {
   font-size: 1.15rem;
 }
 body.seva-body .seva-pkg-btn {
-  background: #16a34a;
-  border-color: #16a34a;
+  background: #15803d;
+  border-color: #15803d;
   color: #ffffff;
   font-weight: 700;
 }
 body.seva-body .seva-pkg-btn:hover {
-  background: #15803d;
-  border-color: #15803d;
+  background: #166534;
+  border-color: #166534;
 }
 
 /* Full-Bleed Royal Blue Reference Footer & Pre-Footer CTA */
@@ -8781,7 +8857,7 @@ body.seva-body .site-footer {
   color: #dbeafe;
 }
 body.seva-body .seva-prefooter {
-  background: linear-gradient(90deg, #f97316 0%, #ea580c 100%);
+  background: linear-gradient(90deg, #c2410c 0%, #9a3412 100%);
   padding: 40px 24px;
   text-align: center;
   border-bottom: none;
@@ -8801,7 +8877,7 @@ body.seva-body .seva-prefooter h2 {
 }
 body.seva-body .seva-prefooter p {
   margin: 0;
-  color: #fff7ed;
+  color: #ffedd5;
   font-size: 0.96rem;
 }
 body.seva-body .seva-prefooter-actions {
@@ -8813,20 +8889,21 @@ body.seva-body .seva-prefooter-actions {
 body.seva-body .seva-prefooter-call {
   background: #ffffff;
   border-color: #ffffff;
-  color: #ea580c;
+  color: #9a3412;
   font-weight: 800;
 }
 body.seva-body .seva-prefooter-call:hover {
   background: #fff7ed;
-  color: #c2410c;
+  color: #7c2d12;
 }
 body.seva-body .seva-prefooter-wa {
-  background: #16a34a;
-  border-color: #16a34a;
+  background: #15803d;
+  border-color: #15803d;
   color: #ffffff;
 }
 body.seva-body .seva-prefooter-wa:hover {
-  background: #15803d;
+  background: #166534;
+  border-color: #166534;
 }
 body.seva-body .site-footer .footer-wrap {
   max-width: 1240px;
@@ -8912,8 +8989,8 @@ body.seva-body .seva-footer-reach-btn {
   border: 1px solid rgba(255, 255, 255, 0.22);
 }
 body.seva-body .seva-footer-reach-btn--map {
-  background: #ea580c;
-  border-color: #ea580c;
+  background: #c2410c;
+  border-color: #c2410c;
 }
 body.seva-body .seva-footer-email {
   font-size: 0.78rem;
@@ -9046,7 +9123,7 @@ body.seva-body .seva-addon-kicker {
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  color: #ea580c;
+  color: #c2410c;
   margin-bottom: 6px;
 }
 body.seva-body .seva-pillar-addon-card h3 {
@@ -9105,11 +9182,11 @@ body.seva-body .seva-sign-sarathi {
   border-radius: 8px;
 }
 body.seva-body .seva-sign-plus {
-  color: #ea580c;
+  color: #c2410c;
   font-weight: 800;
 }
 body.seva-body .seva-sign-neelkanth {
-  background: #ea580c;
+  background: #c2410c;
   color: #ffffff;
   font-size: 0.76rem;
   font-weight: 800;
@@ -9261,6 +9338,16 @@ body.seva-body .seva-seo-card-actions .button {
   border-radius: 10px;
   min-height: 40px;
   font-size: 0.84rem;
+}
+body.seva-body .seva-seo-card-actions .button--primary {
+  background: #1d4ed8;
+  border: 1px solid #1d4ed8;
+  color: #ffffff;
+}
+body.seva-body .seva-seo-card-actions .button--primary:hover {
+  background: #1e40af;
+  border-color: #1e40af;
+  color: #ffffff;
 }
 body.seva-body .seva-seo-checklist-box {
   background: #ffffff;

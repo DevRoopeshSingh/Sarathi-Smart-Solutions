@@ -772,16 +772,17 @@ function initLeadForms() {
       const fields = formEl.elements;
       const name = fields.leadName.value.trim();
       const phone = fields.leadPhone.value.trim();
-      const digits = phone.replace(/[\s()+-]/g, "");
-      const standardPhone =
-        digits.length === 12 && digits.startsWith("91") ? digits.slice(2) : digits;
+      const compactPhone = phone.replace(/[\s().-]/g, "");
+      const phoneMatch = /^(?:\+?91|0091|0)?([6-9]\d{9})$/.exec(compactPhone);
+      const standardPhone = phoneMatch ? phoneMatch[1] : "";
       let firstInvalid;
       controls.forEach((control) => {
         let message = "";
         if (control.name === "leadName" && (name.length < 2 || name.length > 80)) {
           message = "Enter your name using 2–80 characters.";
-        } else if (control.name === "leadPhone" && !/^[6-9]\d{9}$/.test(standardPhone)) {
-          message = "Enter a 10-digit Indian mobile number starting with 6–9. +91 is optional.";
+        } else if (control.name === "leadPhone" && !phoneMatch) {
+          message =
+            "Enter a valid 10-digit Indian mobile number starting with 6–9 (+91 or 0 optional).";
         } else if (control.name === "leadConsent" && !control.checked) {
           message = "Please agree to be contacted about this enquiry.";
         } else if (control.tagName === "SELECT" && !control.value) {
@@ -857,7 +858,6 @@ function initLeadForms() {
       formEl.setAttribute("aria-busy", "true");
       const buttonContent = [...submitBtn.childNodes].map((node) => node.cloneNode(true));
       submitBtn.disabled = true;
-      recentLeadSubmissions.set(fingerprint, now);
 
       const endpoint = getLeadEndpoint(formEl);
       if (endpoint) {
@@ -867,6 +867,10 @@ function initLeadForms() {
         try {
           const response = await fetch(endpoint, {
             method: "POST",
+            signal:
+              typeof AbortSignal !== "undefined" && typeof AbortSignal.timeout === "function"
+                ? AbortSignal.timeout(10000)
+                : undefined,
             headers: {
               "Content-Type": "application/json",
               Accept: "application/json"
@@ -883,6 +887,7 @@ function initLeadForms() {
             })
           });
           if (!response.ok) throw new Error(`HTTP ${response.status}`);
+          recentLeadSubmissions.set(fingerprint, Date.now());
           feedback.textContent =
             "Enquiry received! Our Mira-Bhayandar team will contact you to confirm your site survey timing.";
           feedback.className = "lead-feedback success";
@@ -909,6 +914,7 @@ function initLeadForms() {
         return;
       }
 
+      recentLeadSubmissions.set(fingerprint, now);
       submitBtn.textContent = "Opening WhatsApp…";
       feedback.textContent = "Preparing your WhatsApp enquiry…";
       feedback.className = "lead-feedback loading";

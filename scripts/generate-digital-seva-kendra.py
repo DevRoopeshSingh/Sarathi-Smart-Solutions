@@ -1250,7 +1250,7 @@ sections_bundle_html = f"""
                 <li>Digital photo &amp; signature formatted to portal size</li>
               </ul>
               <div class="seva-guide-actions">
-                <button type="button" class="button button--outline seva-btn-details" data-service-id="35">Check FSSAI Checklist</button>
+                <button type="button" class="button button--outline seva-btn-details" data-service-id="68">Check FSSAI Checklist</button>
               </div>
             </article>
 
@@ -2331,9 +2331,9 @@ SEO_LANDING_PAGES = [
             {
                 "tag": "KYC & Compliance",
                 "title": "UAN KYC & Employer EPFO/ESIC",
-                "desc": "Assisted seeding of Bank Account, IFSC, PAN & Aadhaar KYC on UAN—plus Employer EPFO Registration (₹2,000) for businesses.",
+                "desc": "Assisted seeding of Bank Account, IFSC, PAN & Aadhaar KYC on UAN—plus Employer EPFO Registration (₹1,500) for businesses.",
                 "points": ["Cancelled cheque / passbook PDF resized to EPFO portal rules", "Tracking employer digital approval status on member portal", "New company EPFO & ESIC registration packages available"],
-                "service_id": "51",
+                "service_id": "49",
             },
             {
                 "tag": "Senior Pensioners",
@@ -2359,7 +2359,7 @@ SEO_LANDING_PAGES = [
             ),
             (
                 "Do you also assist businesses in Bhayandar East with new EPFO/ESIC codes?",
-                "Yes. Companies, clinics, and commercial establishments can enquire for our EPFO Employer Registration (₹2,000) and combined EPFO + ESIC Package (₹3,500) assistance.",
+                "Yes. Companies, clinics, and commercial establishments can enquire for our EPFO Employer Registration (₹1,500) and combined EPFO + ESIC Package (₹2,500) assistance.",
             ),
         ],
         "related": ["health-senior-citizen-cards", "utility-ration-irctc", "maharashtra-certificates"],

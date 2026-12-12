@@ -6,21 +6,18 @@ import { PUBLIC_FILES } from "./site-config.mjs";
 
 const files = PUBLIC_FILES.filter(
   (file) =>
-    file === "index.html" ||
     file === "styles.css" ||
     file === "app.js" ||
     file === "locator.js" ||
     file === "recommendation.mjs" ||
     file === "image-loading.mjs" ||
     file === "digital-seva-kendra.js" ||
+    file === "sarathi-digital-seva.vcf" ||
     file.startsWith("assets/brand/") ||
     file.startsWith("assets/images/seva-") ||
     file.startsWith("assets/digital-seva/") ||
     file.endsWith(".webp") ||
-    /^(cctv-|housing-society-cctv-|wifi-|smart-home-|digital-seva-kendra).*\.html$/.test(file) ||
-    /^(maharashtra-certificates|gazette-affidavit-services|property-7-12-records|rto-driving-license-services|health-senior-citizen-cards|pcc-rent-agreement|pf-epfo-jeevan-pramaan|utility-ration-irctc)\.html$/.test(
-      file
-    )
+    file.endsWith(".html")
 );
 for (const file of files) {
   const destination = new URL(`../operations/public/${file}`, import.meta.url);
@@ -45,10 +42,7 @@ await writeFile(
   new URL("../operations/src/lib/seo-sitemap.json", import.meta.url),
   JSON.stringify(entries, null, 2) + "\n"
 );
-// Sync sitemap.xml to operations/public for repository consistency; Next.js metadata routes own robots.txt.
-await copyFile(
-  new URL("../sitemap.xml", import.meta.url),
-  new URL("../operations/public/sitemap.xml", import.meta.url)
-);
+// Next.js metadata routes (robots.ts and sitemap.ts) own robots.txt and sitemap.xml.
+await rm(new URL("../operations/public/sitemap.xml", import.meta.url), { force: true });
 await rm(new URL("../operations/public/robots.txt", import.meta.url), { force: true });
 console.log(`Synced ${files.length} SEO assets and ${entries.length} sitemap entries.`);
