@@ -1296,7 +1296,7 @@ legend {
 }
 
 legend:focus {
-  outline: none;
+  outline: 2px solid transparent;
 }
 
 .question-help {
@@ -4000,7 +4000,7 @@ input:checked + .choice-check {
 .lead-field input:focus,
 .lead-field select:focus,
 .lead-field textarea:focus {
-  outline: none;
+  outline: 2px solid transparent;
   border-color: var(--primary);
   box-shadow: 0 0 0 3px var(--primary-ring);
 }
@@ -4632,17 +4632,6 @@ input:checked + .choice-check {
   padding: 4px;
   border: 2px solid #b8860b;
   box-shadow: 0 0 28px rgba(255, 153, 51, 0.45);
-  animation: sevaPulse 4s ease-in-out infinite alternate;
-}
-@keyframes sevaPulse {
-  0% {
-    transform: scale(1);
-    box-shadow: 0 0 20px rgba(255, 153, 51, 0.35);
-  }
-  100% {
-    transform: scale(1.04);
-    box-shadow: 0 0 32px rgba(255, 153, 51, 0.6);
-  }
 }
 
 .seva-badge {
@@ -4790,7 +4779,7 @@ input:checked + .choice-check {
   appearance: none;
 }
 .seva-hero-search-input:focus {
-  outline: none;
+  outline: 2px solid transparent;
   border-color: #ff9933;
   box-shadow:
     0 0 0 3px rgba(255, 153, 51, 0.25),
@@ -5291,7 +5280,7 @@ input:checked + .choice-check {
     box-shadow 0.2s ease;
 }
 .seva-search-input:focus {
-  outline: none;
+  outline: 2px solid transparent;
   border-color: #ff9933;
   box-shadow: 0 0 0 3px rgba(255, 153, 51, 0.25);
 }
@@ -5637,10 +5626,13 @@ input:checked + .choice-check {
   border: 1px solid rgba(255, 153, 51, 0.2);
 }
 .seva-progress-fill {
+  width: 100%;
   height: 100%;
   background: linear-gradient(90deg, #ff9933, #ffd166);
   border-radius: 999px;
-  transition: width 0.3s ease;
+  transform: scaleX(0.1);
+  transform-origin: left center;
+  transition: transform 0.25s ease;
 }
 .seva-pagination-actions {
   display: flex;
@@ -5669,17 +5661,20 @@ input:checked + .choice-check {
 }
 .seva-modal-content {
   padding: 28px 24px;
-  max-height: 85vh;
+  max-height: min(85vh, 85dvh);
   overflow-y: auto;
+  overscroll-behavior: contain;
 }
 .seva-modal-header {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 8px;
   margin-bottom: 16px;
 }
 .seva-modal-badges {
   display: flex;
+  flex-wrap: wrap;
   gap: 8px;
   align-items: center;
 }
@@ -5688,8 +5683,8 @@ input:checked + .choice-check {
   border: 0;
   color: #ffffff;
   font-size: 1.4rem;
-  width: 32px;
-  height: 32px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
   cursor: pointer;
   display: flex;
@@ -5755,8 +5750,10 @@ input:checked + .choice-check {
 }
 .seva-checklist-header {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
+  gap: 8px;
   margin-bottom: 6px;
 }
 .seva-checklist-counter {
@@ -5907,7 +5904,7 @@ input:checked + .choice-check {
   transition: border-color 0.2s ease;
 }
 .form-input:focus {
-  outline: none;
+  outline: 2px solid transparent;
   border-color: #ff9933;
   box-shadow: 0 0 0 3px rgba(255, 153, 51, 0.2);
 }
@@ -6097,70 +6094,6 @@ input:checked + .choice-check {
 }
 
 /* 4-step Stepper */
-.seva-stepper {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin: 28px 0;
-  position: relative;
-}
-.seva-step {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  position: relative;
-  z-index: 2;
-  flex: 1;
-}
-.step-circle {
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  background: #040e1f;
-  border: 2px solid rgba(255, 153, 51, 0.3);
-  color: #a2b7cd;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-weight: 800;
-  font-size: 0.85rem;
-  margin-bottom: 8px;
-  transition: all 0.2s ease;
-}
-.step-label strong {
-  display: block;
-  font-size: 0.75rem;
-  color: #ffffff;
-  line-height: 1.2;
-}
-.step-label small {
-  display: block;
-  font-size: 0.68rem;
-  color: #8fa6bd;
-  margin-top: 2px;
-}
-.step-line {
-  flex: 1;
-  height: 3px;
-  background: rgba(255, 153, 51, 0.2);
-  margin: -24px 4px 0;
-  z-index: 1;
-}
-.seva-step[data-status="active"] .step-circle {
-  background: #ff9933;
-  border-color: #ff9933;
-  color: #040e1f;
-  box-shadow: 0 0 14px rgba(255, 153, 51, 0.6);
-}
-.seva-step[data-status="complete"] .step-circle {
-  background: #25d366;
-  border-color: #25d366;
-  color: #040e1f;
-}
-.step-line.active {
-  background: #25d366;
-}
 .seva-tracker-note-box {
   background: rgba(10, 46, 92, 0.4);
   border: 1px solid rgba(255, 153, 51, 0.2);
@@ -6177,36 +6110,6 @@ input:checked + .choice-check {
 /* Customer Reviews Section */
 .seva-section--reviews {
   background: rgba(6, 20, 38, 0.5);
-}
-.seva-rating-card {
-  text-align: center;
-  margin-bottom: 32px;
-}
-.seva-rating-score {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  background: rgba(10, 46, 92, 0.5);
-  border: 1px solid rgba(255, 153, 51, 0.35);
-  padding: 8px 20px;
-  border-radius: 999px;
-}
-.seva-stars {
-  color: #ffc928;
-  font-size: 1.1rem;
-  letter-spacing: 2px;
-}
-.seva-score-num {
-  color: #ffffff;
-  font-size: 1.1rem;
-}
-.seva-rating-desc {
-  font-size: 0.82rem;
-  color: #a2b7cd;
-  margin-top: 8px;
-}
-.seva-rating-desc strong {
-  color: #ffffff;
 }
 .seva-reviews-grid {
   display: grid;
@@ -6227,15 +6130,6 @@ input:checked + .choice-check {
   justify-content: space-between;
   align-items: center;
   margin-bottom: 14px;
-}
-.seva-verified-pill {
-  font-size: 0.68rem;
-  font-weight: 700;
-  color: #25d366;
-  background: rgba(37, 211, 102, 0.1);
-  padding: 2px 8px;
-  border-radius: 999px;
-  border: 1px solid rgba(37, 211, 102, 0.25);
 }
 .seva-review-text {
   font-size: 0.84rem;
@@ -6611,151 +6505,6 @@ input:checked + .choice-check {
   margin: 0;
 }
 
-/* Homepage Seva Showcase Card — keep in sync with the public Next.js stylesheet. */
-.seva-home-showcase-wrap {
-  width: min(1180px, 100%);
-  margin: 0 auto 72px;
-  padding: 0 20px;
-}
-.seva-home-showcase {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 260px;
-  gap: 32px;
-  align-items: center;
-  padding: 32px;
-  border: 1px solid rgba(255, 185, 105, 0.3);
-  border-radius: 20px;
-  background: #0c1b28;
-}
-.seva-home-showcase-copy {
-  min-width: 0;
-}
-.seva-home-showcase-brand {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 20px;
-}
-.seva-home-showcase-logo {
-  flex: 0 0 48px;
-  border-radius: 50%;
-}
-.seva-home-eyebrow {
-  color: #ffc183;
-  font-size: 0.8125rem;
-  font-weight: 700;
-}
-.seva-home-showcase .seva-home-name {
-  margin: 2px 0 0;
-  color: #ecf5fa;
-  font-weight: 700;
-}
-.seva-home-showcase h2 {
-  margin: 0 0 14px;
-  color: #ecf5fa;
-  font-size: 1.75rem;
-  line-height: 1.25;
-  letter-spacing: -0.025em;
-}
-.seva-home-description {
-  margin: 0;
-  color: #bdcdda;
-  font-size: 1rem;
-  line-height: 1.65;
-}
-.seva-home-services {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: 20px 0;
-  padding: 0;
-  list-style: none;
-}
-.seva-home-services li {
-  padding: 5px 10px;
-  border-radius: 6px;
-  background: #172b3b;
-  color: #d6e3eb;
-  font-size: 0.8125rem;
-}
-.seva-home-location {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin: 0;
-  color: #bdcdda;
-  font-size: 0.875rem;
-}
-.seva-home-location svg {
-  flex-shrink: 0;
-  color: #ffc183;
-}
-.seva-home-showcase-action {
-  display: grid;
-  gap: 12px;
-  min-width: 0;
-}
-.seva-home-showcase-action .button {
-  min-height: 48px;
-  padding: 12px 16px;
-  justify-content: center;
-  text-align: center;
-  white-space: normal;
-  line-height: 1.5;
-  font-size: 0.875rem;
-  border-radius: 12px;
-}
-.seva-home-primary {
-  color: #101c28;
-  background: #ffb969;
-  border: 1px solid #ffb969;
-}
-.seva-home-primary:hover {
-  background: #ffcb92;
-  border-color: #ffcb92;
-}
-.seva-home-secondary {
-  color: #ecf5fa;
-  background: transparent;
-  border: 1px solid #66798a;
-}
-.seva-home-secondary:hover {
-  background: #172b3b;
-  border-color: #bdcdda;
-}
-.seva-home-showcase-action a:focus-visible {
-  outline: 3px solid #ffc183;
-  outline-offset: 4px;
-}
-.seva-home-fee-note {
-  margin: 0;
-  color: #bdcdda;
-  font-size: 0.8125rem;
-  line-height: 1.6;
-}
-@media (max-width: 800px) {
-  .seva-home-showcase {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 24px;
-    padding: 24px;
-  }
-  .seva-home-showcase-action {
-    max-width: 420px;
-    width: 100%;
-  }
-}
-@media (max-width: 480px) {
-  .seva-home-showcase-wrap {
-    padding: 0 16px;
-  }
-  .seva-home-showcase {
-    padding: 20px;
-  }
-  .seva-home-showcase h2 {
-    font-size: 1.5rem;
-  }
-}
-
 /* Floating WhatsApp Action Button (FAB) */
 .seva-fab-wrap {
   position: fixed;
@@ -6807,16 +6556,6 @@ input:checked + .choice-check {
   }
   .seva-form-grid {
     grid-template-columns: 1fr;
-  }
-  .seva-stepper {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 16px;
-  }
-  .step-line {
-    width: 3px;
-    height: 20px;
-    margin: 0 0 0 16px;
   }
 }
 
@@ -6975,6 +6714,7 @@ input:checked + .choice-check {
   text-decoration: underline;
 }
 
+.seva-body .footer-col h3,
 .seva-body .footer-col h4 {
   color: #f8fafc;
   font-size: 0.92rem;
@@ -7549,7 +7289,7 @@ body.seva-body .seva-glance-header a {
   padding: 4px 8px;
   white-space: nowrap;
 }
-@media (max-width: 1180px) {
+@media (max-width: 1280px) {
   .seva-body .seva-compliance-strip {
     flex-wrap: wrap;
   }
@@ -8066,8 +7806,38 @@ body.seva-body .tag-core {
   font-size: 0.86rem;
 }
 .seva-body .seva-hero-result-btn:hover,
-.seva-body .seva-hero-result-btn:focus-visible {
+.seva-body .seva-hero-result-btn:focus-visible,
+.seva-body .seva-hero-result-btn[aria-selected="true"] {
   background: #eff6ff;
+  outline: 2px solid #1d4ed8;
+  outline-offset: -2px;
+}
+
+.seva-fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+
+body.seva-modal-open,
+body.seva-menu-open {
+  overflow: hidden;
+}
+
+.seva-hero :focus-visible,
+.seva-subpage-hero :focus-visible,
+.seva-print-strip :focus-visible,
+.seva-why-band :focus-visible,
+.seva-prefooter :focus-visible,
+.seva-body .site-footer :focus-visible {
+  outline: 3px solid #fde68a;
+  outline-offset: 2px;
+}
+
+.seva-hero-finder :focus-visible,
+.seva-why-card :focus-visible {
+  outline-color: #1d4ed8;
 }
 .seva-body .seva-hero-result-meta {
   display: inline-flex;
@@ -8136,11 +7906,16 @@ body.seva-body .tag-core {
   }
 }
 body.seva-body {
-  padding-bottom: 72px;
+  padding-bottom: 0;
 }
-body.seva-body .seva-section--request,
-body.seva-body .seva-section--guides {
-  padding-bottom: 76px;
+@media (max-width: 768px) {
+  body.seva-body {
+    padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+  }
+  body.seva-body .seva-section--request,
+  body.seva-body .seva-section--guides {
+    padding-bottom: 76px;
+  }
 }
 
 @media (max-width: 640px) {
@@ -8916,6 +8691,7 @@ body.seva-body .site-footer .footer-main {
   margin-bottom: 32px;
 }
 body.seva-body .site-footer .brand-copy strong,
+body.seva-body .site-footer h3,
 body.seva-body .site-footer h4 {
   color: #ffffff;
 }
@@ -8938,8 +8714,8 @@ body.seva-body .seva-footer-social {
   margin-top: 4px;
 }
 body.seva-body .seva-footer-icon-btn {
-  width: 38px;
-  height: 38px;
+  width: 44px;
+  height: 44px;
   border-radius: 10px;
   background: rgba(255, 255, 255, 0.12);
   border: 1px solid rgba(255, 255, 255, 0.2);
@@ -8978,6 +8754,10 @@ body.seva-body .seva-footer-reach-actions {
   gap: 8px;
 }
 body.seva-body .seva-footer-reach-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
   padding: 8px 10px;
   border-radius: 8px;
   font-size: 0.76rem;
@@ -9336,7 +9116,7 @@ body.seva-body .seva-seo-card-actions .button {
   width: 100%;
   justify-content: center;
   border-radius: 10px;
-  min-height: 40px;
+  min-height: 44px;
   font-size: 0.84rem;
 }
 body.seva-body .seva-seo-card-actions .button--primary {
@@ -9365,6 +9145,7 @@ body.seva-body .seva-seo-checklist-box {
     grid-template-columns: 1fr;
   }
 }
+body.seva-body .seva-seo-checklist-box h2,
 body.seva-body .seva-seo-checklist-box h3 {
   margin: 0 0 10px;
   color: #0f172a;
@@ -9382,6 +9163,7 @@ body.seva-body .seva-seo-walkin-card {
   border-radius: 14px;
   padding: 20px;
 }
+body.seva-body .seva-seo-walkin-card h3,
 body.seva-body .seva-seo-walkin-card h4 {
   margin: 0 0 8px;
   font-size: 0.96rem;
@@ -10059,5 +9841,44 @@ body.seva-body .seva-why-cards.has-stagger-ready .seva-why-card:nth-child(4) {
   .seva-body .seva-mobile-menu[open] nav {
     opacity: 0;
     transform: translateX(14px);
+  }
+}
+
+/* Mobile Touch Targets, Modal Ergonomics & iOS Safari Input Zoom Prevention */
+@media (max-width: 768px) {
+  body.seva-body .seva-hero-search-input,
+  body.seva-body .seva-search-input,
+  body.seva-body .form-input,
+  body.seva-body .seva-sort-select,
+  body.seva-body .seva-track-input {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 768px), (pointer: coarse) {
+  body.seva-body .seva-search-clear {
+    min-width: 44px;
+    min-height: 44px;
+    right: 6px;
+    background: transparent;
+  }
+  body.seva-body .seva-chip,
+  body.seva-body .seva-quick-pill,
+  body.seva-body .seva-tab,
+  body.seva-body .seva-pkg-filter,
+  body.seva-body .seva-sort-select,
+  body.seva-body .seva-locality-pill,
+  body.seva-body .seva-seo-crosslink-pill {
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 480px) {
+  .seva-body .seva-modal-content {
+    padding: 0 16px 20px;
+  }
+  .seva-body .seva-modal-header {
+    padding: 14px 16px 12px;
+    margin: 0 -16px 14px;
   }
 }

@@ -6,6 +6,7 @@ import { PUBLIC_FILES } from "./site-config.mjs";
 
 const files = PUBLIC_FILES.filter(
   (file) =>
+    file === "01_icon_primary.png" ||
     file === "styles.css" ||
     file === "app.js" ||
     file === "locator.js" ||
@@ -42,7 +43,15 @@ await writeFile(
   new URL("../operations/src/lib/seo-sitemap.json", import.meta.url),
   JSON.stringify(entries, null, 2) + "\n"
 );
-// Next.js metadata routes (robots.ts and sitemap.ts) own robots.txt and sitemap.xml.
-await rm(new URL("../operations/public/sitemap.xml", import.meta.url), { force: true });
-await rm(new URL("../operations/public/robots.txt", import.meta.url), { force: true });
+// Remove stale unreferenced assets and files owned by Next.js metadata routes.
+for (const stale of [
+  "../operations/public/sitemap.xml",
+  "../operations/public/robots.txt",
+  "../operations/public/assets/images/seva-business-gst.jpg",
+  "../operations/public/assets/images/seva-pharmacy-fda.jpg",
+  "../operations/public/assets/brand/partners/tuya.svg",
+  "../operations/public/assets/brand/partners/yale.png"
+]) {
+  await rm(new URL(stale, import.meta.url), { force: true });
+}
 console.log(`Synced ${files.length} SEO assets and ${entries.length} sitemap entries.`);

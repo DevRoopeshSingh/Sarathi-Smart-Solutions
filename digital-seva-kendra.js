@@ -14,7 +14,30 @@
 
 import { initImagePlaceholders } from "./image-loading.mjs";
 
-document.addEventListener("DOMContentLoaded", () => {
+function scrollIntoViewSafe(target) {
+  if (!target) return;
+  const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ? "auto"
+    : "smooth";
+  target.scrollIntoView({ behavior, block: "start" });
+}
+
+function buildSafeWhatsAppUrl(message, number = "918369704457") {
+  const MAX_URL_LENGTH = 1850;
+  const base = `https://wa.me/${number}?text=`;
+  let url = base + encodeURIComponent(message);
+  if (url.length <= MAX_URL_LENGTH) return url;
+  // Trim the text gracefully before encoding exceeds safe mobile URL bounds.
+  let end = message.length;
+  while (end > 80) {
+    end = Math.floor(end * 0.78);
+    const candidate = base + encodeURIComponent(`${message.slice(0, end).trimEnd()}…`);
+    if (candidate.length <= MAX_URL_LENGTH) return candidate;
+  }
+  return base + encodeURIComponent(message.slice(0, 80));
+}
+
+function bootstrapDigitalSeva() {
   initImagePlaceholders();
   // 1. Parse Embedded Data
   const dataScript = document.getElementById("seva-data");
@@ -55,7 +78,13 @@ document.addEventListener("DOMContentLoaded", () => {
   initLocalityQuickLinks();
   initGlanceCards();
   initPackageFilters();
-});
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", bootstrapDigitalSeva);
+} else {
+  bootstrapDigitalSeva();
+}
 
 /**
  * Calculates current time in Indian Standard Time (IST) and updates live open/closed indicator
@@ -122,11 +151,21 @@ function initServiceFinderAndDirectory(allServices) {
   const searchableServices = new Map(
     allServices.map((s) => [String(s.id), `${s.name} ${s.category} ${s.documents}`.toLowerCase()])
   );
+  const cardRecords = serviceCards.map((card, order) => ({
+    card,
+    order,
+    category: card.getAttribute("data-category") || "",
+    name: card.getAttribute("data-name") || "",
+    charge: parseFloat(card.getAttribute("data-charge") || "0"),
+    text: card.textContent.toLowerCase(),
+    docs: searchableServices.get(card.dataset.id) || ""
+  }));
   const PAGE_SIZE = 16;
   let currentCategory = "all";
   let currentQuery = "";
   let currentChip = "all";
   let currentSort = "default";
+  let needsDefaultRestore = false;
   let visibleLimit = PAGE_SIZE;
 
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -134,41 +173,31 @@ function initServiceFinderAndDirectory(allServices) {
   function applyFilter(animate = false) {
     const query = currentQuery.trim().toLowerCase();
 
-    // 1. Identify all matching cards
+    // 1. Identify all matching cards using cached lowercase text
     const matchingCards = [];
 
-    serviceCards.forEach((card) => {
-      const cardCategory = card.getAttribute("data-category") || "";
-      const cardName = card.getAttribute("data-name") || "";
-      const cardCharge = parseFloat(card.getAttribute("data-charge") || "0");
-      const cardText = card.textContent.toLowerCase();
+    cardRecords.forEach((rec) => {
+      const matchesCategory = currentCategory === "all" || rec.category === currentCategory;
 
-      // Check category match
-      const matchesCategory = currentCategory === "all" || cardCategory === currentCategory;
-
-      // Check query match (name, text, category, or documents)
       const matchesSearch =
-        !query ||
-        cardName.includes(query) ||
-        cardText.includes(query) ||
-        (searchableServices.get(card.dataset.id) || "").includes(query);
+        !query || rec.name.includes(query) || rec.text.includes(query) || rec.docs.includes(query);
 
-      // Check quick chip match
       let matchesChip = true;
       if (currentChip === "printing") {
-        matchesChip = cardCategory === "printing";
+        matchesChip = rec.category === "printing";
       } else if (currentChip === "business") {
         matchesChip = ["business", "pharmacy", "food", "property", "ecommerce"].includes(
-          cardCategory
+          rec.category
         );
       } else if (currentChip === "under300") {
-        matchesChip = cardCharge > 0 && cardCharge <= 300;
+        matchesChip = rec.charge > 0 && rec.charge <= 300;
       }
 
       if (matchesCategory && matchesSearch && matchesChip) {
-        matchingCards.push({ card, charge: cardCharge, name: cardName });
+        matchingCards.push(rec);
       } else {
-        card.setAttribute("hidden", "");
+        rec.card.classList.remove("is-entering");
+        rec.card.setAttribute("hidden", "");
       }
     });
 
@@ -177,29 +206,36 @@ function initServiceFinderAndDirectory(allServices) {
     // 2. Sort matching cards if requested
     if (currentSort === "price-asc") {
       matchingCards.sort((a, b) => a.charge - b.charge);
+      needsDefaultRestore = true;
     } else if (currentSort === "price-desc") {
       matchingCards.sort((a, b) => b.charge - a.charge);
+      needsDefaultRestore = true;
     } else if (currentSort === "name-asc") {
       matchingCards.sort((a, b) => a.name.localeCompare(b.name));
+      needsDefaultRestore = true;
+    } else if (needsDefaultRestore) {
+      matchingCards.sort((a, b) => a.order - b.order);
     }
 
-    // 3. Progressive disclosure: Render visible batch
+    // 3. Batch DOM order updates when sorting changed, and avoid per-card forced reflows
     const gridContainer = document.getElementById("services-grid");
     const countToShow = Math.min(totalMatches, visibleLimit);
+    const toEnter = [];
+
+    if (gridContainer && (currentSort !== "default" || needsDefaultRestore)) {
+      const frag = document.createDocumentFragment();
+      matchingCards.forEach((item) => frag.appendChild(item.card));
+      gridContainer.appendChild(frag);
+      if (currentSort === "default") needsDefaultRestore = false;
+    }
 
     matchingCards.forEach((item, index) => {
-      if (gridContainer) gridContainer.appendChild(item.card);
       if (index < countToShow) {
         const wasHidden = item.card.hasAttribute("hidden");
         item.card.removeAttribute("hidden");
-        if (animate && !reducedMotion && wasHidden) {
+        if (animate && !reducedMotion && (wasHidden || index < PAGE_SIZE)) {
           item.card.classList.remove("is-entering");
-          void item.card.offsetWidth;
-          item.card.classList.add("is-entering");
-        } else if (animate && !reducedMotion && index < PAGE_SIZE) {
-          item.card.classList.remove("is-entering");
-          void item.card.offsetWidth;
-          item.card.classList.add("is-entering");
+          toEnter.push(item.card);
         }
       } else {
         item.card.classList.remove("is-entering");
@@ -207,18 +243,24 @@ function initServiceFinderAndDirectory(allServices) {
       }
     });
 
+    if (toEnter.length > 0) {
+      requestAnimationFrame(() => {
+        toEnter.forEach((cardEl) => cardEl.classList.add("is-entering"));
+      });
+    }
+
     // 4. Update count displays
     if (visibleCountEl) visibleCountEl.textContent = countToShow;
     if (totalCountEl) totalCountEl.textContent = totalMatches;
 
-    // 5. Update pagination status
+    // 5. Update pagination status using GPU-composited scaleX
     if (paginationStatusText) {
       paginationStatusText.textContent = `Showing ${countToShow} of ${totalMatches} services`;
     }
 
     if (paginationProgressFill) {
-      const pct = totalMatches > 0 ? Math.round((countToShow / totalMatches) * 100) : 0;
-      paginationProgressFill.style.width = `${pct}%`;
+      const pct = totalMatches > 0 ? Math.min(1, countToShow / totalMatches) : 0;
+      paginationProgressFill.style.transform = `scaleX(${pct})`;
     }
 
     if (paginationWrap) {
@@ -232,11 +274,13 @@ function initServiceFinderAndDirectory(allServices) {
           loadMoreBtn.hidden = false;
           const remaining = totalMatches - countToShow;
           const nextBatch = Math.min(PAGE_SIZE, remaining);
-          loadMoreBtn.querySelector("span").textContent = `Load More Services (+${nextBatch})`;
+          (loadMoreBtn.querySelector("span") || loadMoreBtn).textContent =
+            `Load More Services (+${nextBatch})`;
         }
         if (showAllBtn) {
           showAllBtn.hidden = false;
-          showAllBtn.querySelector("span").textContent = `Show All (${totalMatches})`;
+          (showAllBtn.querySelector("span") || showAllBtn).textContent =
+            `Show All (${totalMatches})`;
         }
       }
     }
@@ -346,10 +390,34 @@ function initServiceFinderAndDirectory(allServices) {
     }
 
     clearTimeout(searchDebounce);
+    if (!document.getElementById("services-grid")) return;
     searchDebounce = setTimeout(() => {
       visibleLimit = PAGE_SIZE;
       applyFilter(true);
     }, 90);
+  }
+
+  let heroActiveIndex = -1;
+  function updateHeroSelection(options, nextIndex) {
+    heroActiveIndex = nextIndex;
+    options.forEach((opt, i) => {
+      const selected = i === heroActiveIndex;
+      opt.setAttribute("aria-selected", String(selected));
+    });
+    if (heroActiveIndex >= 0 && options[heroActiveIndex]) {
+      heroSearchInput?.setAttribute("aria-activedescendant", options[heroActiveIndex].id);
+      options[heroActiveIndex].scrollIntoView({ block: "nearest" });
+    } else {
+      heroSearchInput?.removeAttribute("aria-activedescendant");
+    }
+  }
+
+  function closeHeroPreview() {
+    if (!heroSearchResults || !heroSearchInput) return;
+    heroSearchResults.hidden = true;
+    heroSearchInput.setAttribute("aria-expanded", "false");
+    heroSearchInput.removeAttribute("aria-activedescendant");
+    heroActiveIndex = -1;
   }
 
   function renderHeroPreview(query) {
@@ -358,10 +426,11 @@ function initServiceFinderAndDirectory(allServices) {
       return;
     }
     const q = query.trim().toLowerCase();
+    heroActiveIndex = -1;
+    heroSearchInput.removeAttribute("aria-activedescendant");
     if (!q) {
-      heroSearchResults.hidden = true;
+      closeHeroPreview();
       heroSearchResults.replaceChildren();
-      heroSearchInput.setAttribute("aria-expanded", "false");
       return;
     }
     const matches = allServices.filter((s) =>
@@ -369,19 +438,25 @@ function initServiceFinderAndDirectory(allServices) {
     );
     const list = document.createElement("ul");
     list.className = "seva-hero-results-list";
+    list.setAttribute("role", "presentation");
 
     if (matches.length === 0) {
       const empty = document.createElement("li");
       empty.className = "seva-hero-results-footer";
+      empty.setAttribute("role", "status");
       empty.textContent = `No services matched "${query.trim()}". Press Enter or ask on WhatsApp.`;
       list.appendChild(empty);
       heroSearchResults.replaceChildren(list);
     } else {
-      matches.slice(0, 6).forEach((svc) => {
+      matches.slice(0, 6).forEach((svc, idx) => {
         const li = document.createElement("li");
+        li.setAttribute("role", "presentation");
         const btn = document.createElement("button");
         btn.type = "button";
+        btn.id = `hero-opt-${idx}`;
         btn.className = "seva-hero-result-btn";
+        btn.setAttribute("role", "option");
+        btn.setAttribute("aria-selected", "false");
         const nameSpan = document.createElement("span");
         appendHighlightedText(nameSpan, svc.name, q);
         const metaSpan = document.createElement("span");
@@ -389,8 +464,7 @@ function initServiceFinderAndDirectory(allServices) {
         metaSpan.textContent = `${svc.category_name} · ₹${svc.charge}`;
         btn.append(nameSpan, metaSpan);
         btn.addEventListener("click", () => {
-          heroSearchResults.hidden = true;
-          heroSearchInput.setAttribute("aria-expanded", "false");
+          closeHeroPreview();
           if (openServiceModal) {
             openServiceModal(svc.id);
           } else {
@@ -420,6 +494,7 @@ function initServiceFinderAndDirectory(allServices) {
 
   // Hero Search Input
   if (heroSearchInput) {
+    const heroSearchWrap = heroSearchInput.closest(".seva-hero-search-wrap");
     heroSearchInput.addEventListener("input", (e) => {
       const val = e.target.value;
       if (heroSearchClear) heroSearchClear.hidden = !val;
@@ -428,16 +503,56 @@ function initServiceFinderAndDirectory(allServices) {
     });
 
     heroSearchInput.addEventListener("keydown", (e) => {
-      if (e.key === "Escape" && heroSearchResults && !heroSearchResults.hidden) {
-        heroSearchResults.hidden = true;
-        heroSearchInput.setAttribute("aria-expanded", "false");
+      if (e.key === "Escape") {
+        if (heroSearchResults && !heroSearchResults.hidden) {
+          e.preventDefault();
+          closeHeroPreview();
+          return;
+        }
+        if (heroSearchInput.value) {
+          e.preventDefault();
+          heroSearchInput.value = "";
+          if (heroSearchClear) heroSearchClear.hidden = true;
+          renderHeroPreview("");
+          handleSearchInput("", heroSearchInput);
+        }
+        return;
+      }
+      if (
+        (e.key === "ArrowDown" || e.key === "ArrowUp") &&
+        heroSearchResults &&
+        !heroSearchResults.hidden
+      ) {
+        const options = [
+          ...heroSearchResults.querySelectorAll('.seva-hero-result-btn[role="option"]')
+        ];
+        if (!options.length) return;
+        e.preventDefault();
+        const delta = e.key === "ArrowDown" ? 1 : -1;
+        const nextIndex =
+          heroActiveIndex < 0
+            ? e.key === "ArrowDown"
+              ? 0
+              : options.length - 1
+            : (heroActiveIndex + delta + options.length) % options.length;
+        updateHeroSelection(options, nextIndex);
         return;
       }
       if (e.key === "Enter") {
+        if (heroActiveIndex >= 0 && heroSearchResults && !heroSearchResults.hidden) {
+          const activeOpt = heroSearchResults.querySelectorAll(
+            '.seva-hero-result-btn[role="option"]'
+          )[heroActiveIndex];
+          if (activeOpt) {
+            e.preventDefault();
+            activeOpt.click();
+            return;
+          }
+        }
         e.preventDefault();
         const servicesSection = document.getElementById("services");
         if (servicesSection) {
-          servicesSection.scrollIntoView({ behavior: "smooth" });
+          scrollIntoViewSafe(servicesSection);
         } else {
           const val = heroSearchInput.value.trim();
           window.location.href = val
@@ -464,8 +579,16 @@ function initServiceFinderAndDirectory(allServices) {
           e.target !== heroSearchInput &&
           !heroSearchResults.contains(e.target)
         ) {
-          heroSearchResults.hidden = true;
-          heroSearchInput.setAttribute("aria-expanded", "false");
+          closeHeroPreview();
+        }
+      });
+      heroSearchWrap?.addEventListener("focusout", (e) => {
+        if (
+          !heroSearchResults.hidden &&
+          e.relatedTarget &&
+          !heroSearchWrap.contains(e.relatedTarget)
+        ) {
+          closeHeroPreview();
         }
       });
     }
@@ -530,19 +653,20 @@ function initServiceFinderAndDirectory(allServices) {
       applyFilter();
 
       // Smooth scroll directly to the directory
-      directorySection.scrollIntoView({ behavior: "smooth", block: "start" });
+      scrollIntoViewSafe(directorySection);
     });
   });
 
   // Apply URL query parameters (?q=, ?cat=, ?chip=) on directory page
   if (document.getElementById("services-grid")) {
     const params = new URLSearchParams(window.location.search);
-    const paramQuery = params.get("q");
-    const paramCat = params.get("cat");
-    const paramChip = params.get("chip");
+    const paramQuery = (params.get("q") || "").trim();
+    const paramCat = (params.get("cat") || "").trim();
+    const paramChip = (params.get("chip") || "").trim();
 
     if (paramQuery) {
       currentQuery = paramQuery;
+      syncQuickPills(paramQuery);
       if (dirSearchInput) dirSearchInput.value = paramQuery;
       if (dirSearchClear) dirSearchClear.hidden = false;
       if (heroSearchInput) heroSearchInput.value = paramQuery;
@@ -664,11 +788,23 @@ function initServiceDetailModal(servicesById) {
 
   let activeService = null;
   let activeChecklistItems = [];
+  let lastTriggerEl = null;
 
-  function openModal(serviceId) {
+  function restoreModalFocus() {
+    document.body.classList.remove("seva-modal-open");
+    if (lastTriggerEl && document.contains(lastTriggerEl)) {
+      lastTriggerEl.focus({ preventScroll: true });
+    } else if (document.getElementById("hero-seva-search")) {
+      document.getElementById("hero-seva-search").focus({ preventScroll: true });
+    }
+    lastTriggerEl = null;
+  }
+
+  function openModal(serviceId, triggerEl = null) {
     const service = servicesById.get(String(serviceId));
     if (!service) return;
 
+    lastTriggerEl = triggerEl || document.activeElement;
     activeService = service;
     const isPrint = isPrintService(service);
 
@@ -767,33 +903,45 @@ function initServiceDetailModal(servicesById) {
     // Modal Book Button
     if (modalBookBtn) {
       modalBookBtn.onclick = () => {
+        const checkedDocs = modalChecklistWrap
+          ? [...modalChecklistWrap.querySelectorAll(".seva-doc-cb:checked")]
+              .map((cb) => cb.value)
+              .join(", ")
+          : "";
         closeModal();
         const requestSection = document.getElementById("request-track");
         const selectEl = document.getElementById("request-service-select");
         const reqTabBtn = document.getElementById("tab-btn-request");
         const nameInput = document.getElementById("request-name");
+        const notesInput = document.getElementById("request-notes");
 
         if (reqTabBtn) reqTabBtn.click();
         if (selectEl) {
           selectEl.value = service.id;
           selectEl.dispatchEvent(new Event("change"));
         }
+        if (checkedDocs && notesInput && !notesInput.value.trim()) {
+          notesInput.value = `Ready: ${checkedDocs}. `;
+        }
         if (requestSection && selectEl) {
-          requestSection.scrollIntoView({ behavior: "smooth" });
+          scrollIntoViewSafe(requestSection);
           setTimeout(() => {
             if (nameInput) nameInput.focus();
           }, 450);
         } else {
-          window.location.href = `/digital-seva-kendra-contact?service=${encodeURIComponent(service.id)}#request-track`;
+          const qs = new URLSearchParams({ service: service.id });
+          if (checkedDocs) qs.set("docs", checkedDocs);
+          window.location.href = `/digital-seva-kendra-contact?${qs.toString()}#request-track`;
         }
       };
     }
 
     if (modalContent) modalContent.scrollTop = 0;
+    document.body.classList.add("seva-modal-open");
 
     // Open native dialog modal
     if (typeof modal.showModal === "function") {
-      modal.showModal();
+      if (!modal.open) modal.showModal();
     } else {
       modal.setAttribute("open", "");
     }
@@ -803,48 +951,63 @@ function initServiceDetailModal(servicesById) {
         modalContent.scrollTop = 0;
       });
     }
+    if (closeBtn) {
+      closeBtn.focus({ preventScroll: true });
+    }
   }
 
   function updateChecklistState(fromUserAction = false) {
     if (!activeService) return;
 
-    const checkboxes = modalChecklistWrap.querySelectorAll(".seva-doc-cb");
+    const isPrint = isPrintService(activeService);
+    const checkboxes = modalChecklistWrap
+      ? modalChecklistWrap.querySelectorAll(".seva-doc-cb")
+      : [];
     const checked = Array.from(checkboxes).filter((cb) => cb.checked);
     const total = checkboxes.length;
 
     if (checklistCounter) {
-      checklistCounter.textContent = `${checked.length} of ${total} documents ready`;
+      checklistCounter.textContent = isPrint
+        ? `${checked.length} of ${total} files/details ready`
+        : `${checked.length} of ${total} documents ready`;
       checklistCounter.classList.toggle("is-complete", total > 0 && checked.length === total);
       if (fromUserAction) {
         checklistCounter.classList.remove("is-updated");
-        void checklistCounter.offsetWidth;
-        checklistCounter.classList.add("is-updated");
+        requestAnimationFrame(() => checklistCounter.classList.add("is-updated"));
       }
     }
 
     // Dynamically update WhatsApp URL
     if (modalWaBtn) {
-      const waNum = isPrintService(activeService) ? PRINT_WA_NUMBER : DESK_WA_NUMBER;
+      const waNum = isPrint ? PRINT_WA_NUMBER : DESK_WA_NUMBER;
       modalWaBtn.classList.toggle("is-progress-active", checked.length > 0);
       let waMessage = "";
       if (checked.length > 0) {
         const checkedNames = checked.map((cb) => cb.value).join(", ");
-        waMessage = `Hello Sarathi Digital Seva Kendra, I would like to apply for: ${activeService.name} (Estimated fee: ₹${activeService.charge}). I have ${checked.length} of ${total} documents ready: (${checkedNames}). How should I proceed?`;
+        waMessage = isPrint
+          ? `Hello Sarathi Print & PVC Desk, I need counter print assistance for: ${activeService.name} (Rate: ₹${activeService.charge}). Ready: ${checked.length} of ${total} (${checkedNames}). Where should I send the files?`
+          : `Hello Sarathi Digital Seva Kendra, I would like to apply for: ${activeService.name} (Estimated fee: ₹${activeService.charge}). I have ${checked.length} of ${total} documents ready: (${checkedNames}). How should I proceed?`;
       } else {
-        waMessage = `Hello Sarathi Digital Seva Kendra, I would like to enquire about: ${activeService.name} (Estimated fee: ₹${activeService.charge}). What is the next step and what documents are required?`;
+        waMessage = isPrint
+          ? `Hello Sarathi Print & PVC Desk, I need counter print assistance for: ${activeService.name} (Rate: ₹${activeService.charge}). Please confirm format and pickup timing.`
+          : `Hello Sarathi Digital Seva Kendra, I would like to enquire about: ${activeService.name} (Estimated fee: ₹${activeService.charge}). What is the next step and what documents are required?`;
       }
 
-      modalWaBtn.href = `https://wa.me/${waNum}?text=${encodeURIComponent(waMessage)}`;
+      modalWaBtn.href = buildSafeWhatsAppUrl(waMessage, waNum);
     }
   }
 
   function closeModal() {
     if (typeof modal.close === "function") {
-      modal.close();
+      if (modal.open) modal.close();
+      else restoreModalFocus();
     } else {
       modal.removeAttribute("open");
+      restoreModalFocus();
     }
   }
+
+  modal.addEventListener("close", restoreModalFocus);
 
   if (closeBtn) {
     closeBtn.addEventListener("click", closeModal);
@@ -857,6 +1020,34 @@ function initServiceDetailModal(servicesById) {
     }
   });
 
+  // Fallback Escape & focus trapping for browsers without native dialog.showModal()
+  modal.addEventListener("keydown", (e) => {
+    const isFallbackOpen = typeof modal.showModal !== "function" && modal.hasAttribute("open");
+    if (!modal.open && !isFallbackOpen) return;
+    if (e.key === "Escape" && isFallbackOpen) {
+      e.preventDefault();
+      closeModal();
+      return;
+    }
+    if (e.key === "Tab" && isFallbackOpen) {
+      const focusable = [
+        ...modal.querySelectorAll(
+          'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        )
+      ].filter((el) => !el.hidden && el.offsetParent !== null);
+      if (!focusable.length) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
+  });
+
   // Event Delegation for "View Checklist / Requirements" & Fast-Track buttons
   document.addEventListener("click", (e) => {
     const btn = e.target.closest(".seva-btn-details");
@@ -866,8 +1057,9 @@ function initServiceDetailModal(servicesById) {
         const serviceSelect = document.getElementById("request-service-select");
         if (serviceSelect && [...serviceSelect.options].some((opt) => opt.value === id)) {
           serviceSelect.value = id;
+          serviceSelect.dispatchEvent(new Event("change"));
         }
-        openModal(id);
+        openModal(id, btn);
       }
     }
   });
@@ -896,12 +1088,13 @@ function initServiceEnquiries(servicesById) {
   const trackInput = document.getElementById("track-id-input");
   const trackError = document.getElementById("track-error");
   const trackerDisplay = document.getElementById("tracker-display");
-  const whatsapp = (message, number = "918369704457") =>
-    `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
+  const whatsapp = (message, number = "918369704457") => buildSafeWhatsAppUrl(message, number);
 
   const params = new URLSearchParams(window.location.search);
-  const paramService = params.get("service");
-  const paramLocality = params.get("locality");
+  const paramService = (params.get("service") || "").trim();
+  const paramLocality = (params.get("locality") || "").trim();
+  const paramDocs = (params.get("docs") || "").trim();
+  const paramTab = (params.get("tab") || "").trim();
   if (
     paramService &&
     serviceInput &&
@@ -909,8 +1102,11 @@ function initServiceEnquiries(servicesById) {
   ) {
     serviceInput.value = paramService;
   }
-  if (paramLocality && notesInput && !notesInput.value.trim()) {
-    notesInput.value = `Locality: ${paramLocality}. `;
+  if (notesInput && !notesInput.value.trim()) {
+    const prefillParts = [];
+    if (paramLocality) prefillParts.push(`Locality: ${paramLocality}.`);
+    if (paramDocs) prefillParts.push(`Ready: ${paramDocs}.`);
+    if (prefillParts.length) notesInput.value = `${prefillParts.join(" ")} `;
   }
 
   function selectTab(tab) {
@@ -919,14 +1115,17 @@ function initServiceEnquiries(servicesById) {
       t.classList.toggle("active", active);
       t.setAttribute("aria-selected", String(active));
       t.tabIndex = active ? 0 : -1;
-      document.getElementById(t.getAttribute("aria-controls")).hidden = !active;
+      const panelId = t.getAttribute("aria-controls");
+      const panelEl = panelId ? document.getElementById(panelId) : null;
+      if (panelEl) panelEl.hidden = !active;
     });
   }
   tabs.forEach((tab, index) => {
     tab.addEventListener("click", () => selectTab(tab));
     tab.addEventListener("keydown", (e) => {
       let next;
-      if (e.key === "ArrowRight" || e.key === "ArrowLeft") next = tabs[(index + 1) % tabs.length];
+      if (e.key === "ArrowRight") next = tabs[(index + 1) % tabs.length];
+      if (e.key === "ArrowLeft") next = tabs[(index - 1 + tabs.length) % tabs.length];
       if (e.key === "Home") next = tabs[0];
       if (e.key === "End") next = tabs[tabs.length - 1];
       if (next) {
@@ -937,129 +1136,201 @@ function initServiceEnquiries(servicesById) {
     });
   });
 
+  if (window.location.hash === "#panel-track" || paramTab === "track") {
+    const trackTab = document.getElementById("tab-btn-track");
+    if (trackTab) selectTab(trackTab);
+  }
+
   function showError(node, field, message) {
-    node.textContent = message;
-    node.hidden = false;
-    field.setAttribute("aria-invalid", "true");
-    field.focus();
+    if (node) {
+      node.textContent = message;
+      node.hidden = false;
+    }
+    if (field) {
+      field.setAttribute("aria-invalid", "true");
+      field.focus();
+    }
+  }
+  function clearFormErrors(targetForm, errorNode) {
+    if (errorNode) errorNode.hidden = true;
+    targetForm
+      ?.querySelectorAll("[aria-invalid]")
+      .forEach((el) => el.removeAttribute("aria-invalid"));
   }
   function editEnquiry() {
-    confirmation.hidden = true;
-    form.hidden = false;
-  }
-  if (!form || !statusForm || !serviceInput) return;
-
-  // The form remains usable when a checklist selects another service after an enquiry was prepared.
-  serviceInput.addEventListener("change", editEnquiry);
-  document.getElementById("edit-enquiry-btn").addEventListener("click", () => {
-    editEnquiry();
-    nameInput.focus();
-  });
-  document.getElementById("new-enquiry-btn").addEventListener("click", () => {
-    form.reset();
-    editEnquiry();
-    error.hidden = true;
-    serviceInput.focus();
-  });
-  form.querySelector('[type="submit"]').disabled = false;
-  form.addEventListener("submit", (e) => {
-    e.preventDefault();
-    error.hidden = true;
-    form.querySelectorAll("[aria-invalid]").forEach((el) => el.removeAttribute("aria-invalid"));
-    const service = servicesById.get(serviceInput.value);
-    if (!service) return showError(error, serviceInput, "Please choose a service.");
-    const name = nameInput.value.trim();
-    if (name.length < 2 || name.length > 100)
-      return showError(error, nameInput, "Please enter your full name (2–100 characters).");
-    // Accept Indian mobile numbers with optional +91/0091/0 and conventional separators only.
-    const raw = phoneInput.value.trim();
-    const compact = raw.replace(/[\s().-]/g, "");
-    const match = /^(?:\+?91|0091|0)?([6-9]\d{9})$/.exec(compact);
-    if (!match)
-      return showError(
-        error,
-        phoneInput,
-        "Enter a valid 10-digit Indian mobile number (+91 or 0 optional)."
-      );
-    const phone = match[1];
-    const mode =
-      form.querySelector('input[name="service-mode"]:checked')?.value === "online-wa"
-        ? "Online assistance via WhatsApp"
-        : "Walk-in at Navghar Road Centre (Chandan Park, Bhayander East)";
-    const notes = notesInput.value.trim();
-    if (notes.length > 1000)
-      return showError(error, notesInput, "Keep notes within 1,000 characters.");
-    const isPrint = service.category_slug === "printing" || String(service.id) === "7";
-    const price = `₹${service.charge} (${service.price_type})`;
-    const feeLine = isPrint
-      ? `Print & finish note: ${service.official_fee || "Included in print rate"}`
-      : `Government / statutory fee: ${service.official_fee || "Extra at actual"}`;
-    const message = [
-      isPrint
-        ? "Hello Sarathi Print & PVC Desk, I would like assistance with:"
-        : "Hello Sarathi Digital Seva Kendra, I would like assistance with:",
-      `${service.name} — ${price}`,
-      feeLine,
-      "Other applicable charges will be confirmed by your desk.",
-      `Name: ${name}`,
-      `Phone: +91${phone}`,
-      `Preferred mode: ${mode}`,
-      ...(notes ? [`Notes: ${notes}`] : []),
-      "Please confirm availability, total charges, and next steps."
-    ].join("\n");
-    document.getElementById("confirm-service-name").textContent = service.name;
-    document.getElementById("confirm-customer-name").textContent = name;
-    document.getElementById("confirm-service-mode").textContent = mode;
-    document.getElementById("confirm-service-price").textContent = price;
-    document.getElementById("confirm-wa-btn").href = whatsapp(
-      message,
-      isPrint ? "919372148452" : "918369704457"
-    );
-    form.hidden = true;
-    confirmation.hidden = false;
-    confirmation.focus();
-  });
-
-  statusForm.querySelector('[type="submit"]').disabled = false;
-  trackInput.addEventListener("input", () => {
-    trackerDisplay.hidden = true;
-  });
-  statusForm.addEventListener("submit", (e) => {
-    e.preventDefault();
-    trackError.hidden = true;
-    trackInput.removeAttribute("aria-invalid");
-    const reference = trackInput.value.trim();
-    if (
-      !reference ||
-      reference.length > 80 ||
-      [...reference].some((char) => char.charCodeAt(0) < 32 || char.charCodeAt(0) === 127)
-    ) {
-      return showError(
-        trackError,
-        trackInput,
-        "Enter the reference from your receipt or conversation (up to 80 characters)."
-      );
+    if (confirmation) confirmation.hidden = true;
+    if (form) {
+      form.hidden = false;
+      clearFormErrors(form, error);
     }
-    document.getElementById("tracker-wa-help").href = whatsapp(
-      `Hello Sarathi Digital Seva Kendra, please check the latest status for reference: ${reference}. Please let me know if you need further details.`
-    );
-    trackerDisplay.hidden = false;
-    trackerDisplay.focus();
-  });
+  }
+
+  if (form && serviceInput && nameInput && phoneInput && notesInput) {
+    const editEnquiryBtn = document.getElementById("edit-enquiry-btn");
+    const newEnquiryBtn = document.getElementById("new-enquiry-btn");
+    const submitBtn = form.querySelector('[type="submit"]');
+
+    // The form remains usable when a checklist selects another service after an enquiry was prepared.
+    serviceInput.addEventListener("change", editEnquiry);
+    form.addEventListener("input", () => clearFormErrors(form, error));
+    form.addEventListener("change", () => clearFormErrors(form, error));
+
+    editEnquiryBtn?.addEventListener("click", () => {
+      editEnquiry();
+      nameInput.focus();
+    });
+    newEnquiryBtn?.addEventListener("click", () => {
+      form.reset();
+      editEnquiry();
+      serviceInput.focus();
+    });
+    if (submitBtn) submitBtn.disabled = false;
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      clearFormErrors(form, error);
+      const service = servicesById.get(serviceInput.value);
+      if (!service) return showError(error, serviceInput, "Please choose a service.");
+      const name = nameInput.value.trim();
+      if (name.length < 2 || name.length > 100)
+        return showError(error, nameInput, "Please enter your full name (2–100 characters).");
+      // Accept Indian mobile numbers with optional +91/0091/0 and conventional separators only.
+      const raw = phoneInput.value.trim();
+      const compact = raw.replace(/[\s().-]/g, "");
+      const match = /^(?:\+?91|0091|0)?([6-9]\d{9})$/.exec(compact);
+      if (!match)
+        return showError(
+          error,
+          phoneInput,
+          "Enter a valid 10-digit Indian mobile number (+91 or 0 optional)."
+        );
+      const phone = match[1];
+      const mode =
+        form.querySelector('input[name="service-mode"]:checked')?.value === "online-wa"
+          ? "Online assistance via WhatsApp"
+          : "Walk-in at Navghar Road Centre (Chandan Park, Bhayander East)";
+      const notes = notesInput.value.trim();
+      if (notes.length > 1000)
+        return showError(error, notesInput, "Keep notes within 1,000 characters.");
+      const isPrint = service.category_slug === "printing" || String(service.id) === "7";
+      const price = `₹${service.charge} (${service.price_type})`;
+      const feeLine = isPrint
+        ? `Print & finish note: ${service.official_fee || "Included in print rate"}`
+        : `Government / statutory fee: ${service.official_fee || "Extra at actual"}`;
+      const message = [
+        isPrint
+          ? "Hello Sarathi Print & PVC Desk, I would like assistance with:"
+          : "Hello Sarathi Digital Seva Kendra, I would like assistance with:",
+        `${service.name} — ${price}`,
+        feeLine,
+        "Other applicable charges will be confirmed by your desk.",
+        `Name: ${name}`,
+        `Phone: +91${phone}`,
+        `Preferred mode: ${mode}`,
+        ...(notes ? [`Notes: ${notes}`] : []),
+        "Please confirm availability, total charges, and next steps."
+      ].join("\n");
+      const confirmServiceName = document.getElementById("confirm-service-name");
+      const confirmCustomerName = document.getElementById("confirm-customer-name");
+      const confirmServiceMode = document.getElementById("confirm-service-mode");
+      const confirmServicePrice = document.getElementById("confirm-service-price");
+      const confirmWaBtn = document.getElementById("confirm-wa-btn");
+      if (confirmServiceName) confirmServiceName.textContent = service.name;
+      if (confirmCustomerName) confirmCustomerName.textContent = name;
+      if (confirmServiceMode) confirmServiceMode.textContent = mode;
+      if (confirmServicePrice) confirmServicePrice.textContent = price;
+      if (confirmWaBtn) {
+        confirmWaBtn.href = whatsapp(message, isPrint ? "919372148452" : "918369704457");
+      }
+      if (confirmation) {
+        form.hidden = true;
+        confirmation.hidden = false;
+        confirmation.focus();
+      }
+    });
+  }
+
+  if (statusForm && trackInput) {
+    const trackSubmitBtn = statusForm.querySelector('[type="submit"]');
+    if (trackSubmitBtn) trackSubmitBtn.disabled = false;
+    trackInput.addEventListener("input", () => {
+      if (trackerDisplay) trackerDisplay.hidden = true;
+      clearFormErrors(statusForm, trackError);
+    });
+    statusForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      clearFormErrors(statusForm, trackError);
+      const reference = trackInput.value.trim();
+      if (
+        !reference ||
+        reference.length > 80 ||
+        [...reference].some((char) => char.charCodeAt(0) < 32 || char.charCodeAt(0) === 127)
+      ) {
+        return showError(
+          trackError,
+          trackInput,
+          "Enter the reference from your receipt or conversation (up to 80 characters)."
+        );
+      }
+      const trackerWaHelp = document.getElementById("tracker-wa-help");
+      if (trackerWaHelp) {
+        trackerWaHelp.href = whatsapp(
+          `Hello Sarathi Digital Seva Kendra, please check the latest status for reference: ${reference}. Please let me know if you need further details.`
+        );
+      }
+      if (trackerDisplay) {
+        trackerDisplay.hidden = false;
+        trackerDisplay.focus();
+      }
+    });
+  }
 }
 
 function initMobileNavigation() {
   const menu = document.getElementById("seva-mobile-menu");
   if (!menu) return;
-  menu.querySelectorAll("a").forEach((link) =>
+  const summary = menu.querySelector("summary");
+  const navLinks = [...menu.querySelectorAll("nav a")];
+
+  const syncMenuState = () => {
+    if (summary) summary.setAttribute("aria-expanded", String(menu.open));
+    document.body.classList.toggle("seva-menu-open", menu.open);
+    if (menu.open && navLinks[0]) {
+      requestAnimationFrame(() => navLinks[0].focus());
+    }
+  };
+
+  menu.addEventListener("toggle", syncMenuState);
+  navLinks.forEach((link) =>
     link.addEventListener("click", () => {
       menu.open = false;
     })
   );
+
+  const desktopQuery = window.matchMedia("(min-width: 1260px)");
+  const closeOnDesktop = (mq) => {
+    if (mq.matches && menu.open) menu.open = false;
+  };
+  desktopQuery.addEventListener("change", closeOnDesktop);
+
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && menu.open) {
+    if (!menu.open) return;
+    if (e.key === "Escape") {
+      e.preventDefault();
       menu.open = false;
-      menu.querySelector("summary").focus();
+      summary?.focus();
+      return;
+    }
+    if (e.key === "Tab" && summary && navLinks.length) {
+      const focusOrder = [summary, ...navLinks];
+      const first = focusOrder[0];
+      const last = focusOrder[focusOrder.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
     }
   });
   document.addEventListener("click", (e) => {
@@ -1180,7 +1451,7 @@ function initFaqAccordion() {
 function initLocalityQuickLinks() {
   const pills = document.querySelectorAll(".seva-locality-pill");
   const notesInput = document.getElementById("request-notes");
-  const requestSection = document.getElementById("request-service");
+  const requestSection = document.getElementById("request-track");
   if (!pills.length) return;
 
   pills.forEach((pill) => {
@@ -1203,7 +1474,7 @@ function initLocalityQuickLinks() {
           : `Locality: ${locality}. `;
       }
       if (requestSection) {
-        requestSection.scrollIntoView({ behavior: "smooth", block: "start" });
+        scrollIntoViewSafe(requestSection);
       }
       notesInput?.focus();
     });
@@ -1264,7 +1535,7 @@ function initPrintChips(servicesById) {
         const svc = servicesById.get(String(id));
         const label = svc ? svc.name : chip.textContent.trim();
         const msg = `Hello Sarathi Print & PVC Desk, I would like to send files on WhatsApp for ${label} and pick up at Neelkanth Stationery.`;
-        printWaBtn.href = `https://wa.me/919372148452?text=${encodeURIComponent(msg)}`;
+        printWaBtn.href = buildSafeWhatsAppUrl(msg, "919372148452");
       }
     });
   });
@@ -1305,7 +1576,7 @@ function initGlanceCards() {
         matchingTab.click();
       }
       if (directorySection) {
-        directorySection.scrollIntoView({ behavior: "smooth", block: "start" });
+        scrollIntoViewSafe(directorySection);
       }
     });
   });

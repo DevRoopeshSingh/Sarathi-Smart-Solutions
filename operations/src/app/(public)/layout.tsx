@@ -1,13 +1,20 @@
 import type { Metadata } from "next";
+import { publicRuntimeMeta } from "@/lib/public-site";
 import "./public.css";
 
 const siteUrl = process.env.PUBLIC_SITE_URL || "https://sarathismartsolutions.in";
+const runtimeMeta = publicRuntimeMeta();
 const description =
   "CCTV installation and AMC in Mira Road and Bhayandar. Camera packages, mobile viewing and local support for homes, shops and societies. Request a free survey.";
 
 export const metadata: Metadata = {
   title: "CCTV Installation in Mira-Bhayandar | Sarathi Smart Solutions",
   description,
+  other: {
+    "google-maps-api-key": runtimeMeta.mapsApiKey,
+    "sarathi-lead-endpoint": runtimeMeta.leadEndpointUrl,
+    "sarathi-ga4-id": runtimeMeta.ga4MeasurementId
+  },
   keywords: [
     "CCTV installation Mira Road",
     "CCTV installation Bhayandar",
@@ -31,7 +38,7 @@ export const metadata: Metadata = {
     type: "website",
     title: "CCTV Installation in Mira-Bhayandar | Sarathi Smart Solutions",
     description,
-    url: siteUrl,
+    url: `${siteUrl}/`,
     siteName: "Sarathi Smart Solutions",
     locale: "en_IN",
     images: [

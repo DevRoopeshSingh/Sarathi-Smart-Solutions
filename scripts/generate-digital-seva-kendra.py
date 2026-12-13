@@ -128,6 +128,27 @@ for cat in seva_categories:
         all_services_data.append(svc_obj)
         services_by_id[str(s["id"])] = svc_obj
 
+# Compact service payload for client search/modals (omit unused fields like packages/image/source)
+client_services_data = [
+    {
+        k: s[k]
+        for k in (
+            "id",
+            "name",
+            "category",
+            "category_slug",
+            "category_name",
+            "charge",
+            "price_type",
+            "official_fee",
+            "turnaround",
+            "documents",
+            "notes",
+        )
+    }
+    for s in all_services_data
+]
+
 # WhatsApp SVG path icon
 WA_SVG = '<svg class="wa-brand-svg" viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="currentColor"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.375c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.516.078-1.156.109-1.875-.125-.438-.141-.984-.328-1.688-.641-2.969-1.281-4.906-4.281-5.047-4.469-.141-.188-1.203-1.609-1.203-3.063s.766-2.172 1.031-2.469c.266-.297.578-.375.781-.375.188 0 .391 0 .563.016.188.016.438-.078.688.516.25.609.859 2.094.938 2.25.078.156.125.328.016.531-.094.203-.156.328-.313.5-.156.172-.313.391-.453.516-.156.156-.313.328-.141.641.172.313.781 1.281 1.672 2.078 1.156 1.031 2.125 1.344 2.438 1.5.313.156.484.125.672-.078.188-.203.781-.906.984-1.219.203-.313.406-.266.688-.156.281.109 1.797.844 2.109 1s.516.234.594.359c.078.125.078.734-.172 1.438z"/></svg>'
 
@@ -426,11 +447,11 @@ for cat in seva_categories:
         group_options.append(f'<option value="{s["id"]}">{html.escape(s["name"])} (₹{s["charge"]})</option>')
     service_select_options_html.append(f'<optgroup label="{html.escape(meta["short_name"])}">{"".join(group_options)}</optgroup>')
 
-# Complete JSON dataset for script tag
-json_dataset_str = json.dumps({
-    "services": all_services_data,
-    "packages": seva_packages
-}, separators=(',', ':'))
+# Compact JSON dataset for script tag (safely escaped for HTML embedding)
+json_dataset_str = json.dumps(
+    {"services": client_services_data},
+    separators=(",", ":"),
+).replace("</", "<\\/")
 
 def render_head(title, description, keywords, canonical_path, og_title, og_description, extra_schema_json=""):
     return f"""<!doctype html>
@@ -470,10 +491,10 @@ def render_head(title, description, keywords, canonical_path, og_title, og_descr
     <link rel="icon" type="image/png" sizes="32x32" href="01_icon_primary.png" />
     <link rel="apple-touch-icon" sizes="256x256" href="01_icon_primary.png" />
 
+    <link rel="stylesheet" href="styles.css" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet" />
 
     <!-- Structured Data (JSON-LD) specifically for Sarathi Digital Seva Kendra -->
     <script type="application/ld+json">
@@ -584,14 +605,14 @@ def render_header(active_nav):
           <a class="header-link header-link--division" href="/" title="Switch to Sarathi Smart Solutions CCTV &amp; Security">Smart Solutions</a>
         </nav>
         <details class="seva-mobile-menu" id="seva-mobile-menu">
-          <summary aria-label="Open section navigation">Menu</summary>
-          <nav aria-label="Mobile section navigation">
-            <a href="/digital-seva-kendra">Home &amp; Popular</a>
-            <a href="/digital-seva-kendra-services">Services ({total_services_count})</a>
+          <summary aria-label="Open section navigation" aria-expanded="false" aria-controls="seva-mobile-nav">Menu</summary>
+          <nav id="seva-mobile-nav" aria-label="Mobile section navigation">
+            <a href="/digital-seva-kendra"{nav_attr("home")}>Home &amp; Popular</a>
+            <a href="/digital-seva-kendra-services"{nav_attr("services")}>Services ({total_services_count})</a>
             <a href="/digital-seva-kendra-services#packages">Startup Packages</a>
-            <a href="/digital-seva-kendra-print">Xerox / Print &amp; PVC</a>
-            <a href="/digital-seva-kendra-locations">Locations &amp; Guides</a>
-            <a href="/digital-seva-kendra-contact#request-track">Enquiry &amp; Status</a>
+            <a href="/digital-seva-kendra-print"{nav_attr("print")}>Xerox / Print &amp; PVC</a>
+            <a href="/digital-seva-kendra-locations"{nav_attr("locations")}>Locations &amp; Guides</a>
+            <a href="/digital-seva-kendra-contact#request-track"{nav_attr("contact")}>Enquiry &amp; Status</a>
             <a href="/digital-seva-kendra-contact#faq">FAQ &amp; Contact</a>
             <a href="/">Sarathi Smart Solutions</a>
           </nav>
@@ -630,7 +651,7 @@ sections_bundle_html = f"""
               </p>
 
               <!-- Integrated Hero Service Finder Widget -->
-              <div class="seva-hero-finder" role="search" aria-label="Service Finder">
+              <form class="seva-hero-finder" action="/digital-seva-kendra-services" method="get" role="search" aria-label="Service Finder">
                 <div class="seva-hero-finder-header">
                   <span class="seva-finder-label">Instant Service &amp; Document Finder</span>
                   <span class="seva-finder-count">{total_services_count} services</span>
@@ -642,16 +663,18 @@ sections_bundle_html = f"""
                   </svg>
                   <input
                     type="search"
+                    name="q"
                     id="hero-seva-search"
                     class="seva-hero-search-input"
                     placeholder="Search PAN, GST, Gumasta, FSSAI, Drug Licence, Print..."
                     aria-label="Search all {total_services_count} services"
+                    role="combobox"
                     aria-autocomplete="list"
                     aria-controls="hero-search-results"
                     aria-expanded="false"
                   />
                   <button type="button" id="hero-search-clear" class="seva-search-clear" aria-label="Clear hero search" hidden>&times;</button>
-                  <div id="hero-search-results" class="seva-hero-results" role="region" aria-label="Matching services preview" hidden></div>
+                  <div id="hero-search-results" class="seva-hero-results" role="listbox" aria-label="Matching services preview" hidden></div>
                 </div>
                 <p class="seva-hero-search-hint">Type a keyword for instant service matches, or press Enter to view all in the directory.</p>
 
@@ -685,7 +708,7 @@ sections_bundle_html = f"""
                     <span>Enquire / Status</span>
                   </a>
                 </div>
-              </div>
+              </form>
             </div>
 
             <div class="seva-hero-right">
@@ -888,7 +911,7 @@ sections_bundle_html = f"""
           </div>
 
           <div class="seva-pkg-filters" role="group" aria-label="Filter startup packages">
-            <button type="button" class="seva-pkg-filter active" data-pkg-filter="all" aria-pressed="true">All Bundles (12)</button>
+            <button type="button" class="seva-pkg-filter active" data-pkg-filter="all" aria-pressed="true">All Bundles ({len(seva_packages)})</button>
             <button type="button" class="seva-pkg-filter" data-pkg-filter="business" aria-pressed="false">Business &amp; Branding</button>
             <button type="button" class="seva-pkg-filter" data-pkg-filter="food-pharma" aria-pressed="false">Food &amp; Pharmacy</button>
             <button type="button" class="seva-pkg-filter" data-pkg-filter="property-trade" aria-pressed="false">Property, E-com &amp; Trade</button>
@@ -987,7 +1010,7 @@ sections_bundle_html = f"""
           <div class="seva-pagination-wrap" id="seva-pagination">
             <div class="seva-progress-indicator">
               <span id="pagination-status-text">Showing 16 of {total_services_count} services</span>
-              <div class="seva-progress-bar"><div class="seva-progress-fill" id="pagination-progress-fill" style="width: 10%;"></div></div>
+              <div class="seva-progress-bar"><div class="seva-progress-fill" id="pagination-progress-fill"></div></div>
             </div>
             <div class="seva-pagination-actions">
               <button type="button" id="load-more-btn" class="button button--primary seva-load-more">
@@ -1051,8 +1074,8 @@ sections_bundle_html = f"""
                       <input type="tel" id="request-phone" class="form-input" inputmode="tel" maxlength="20" aria-describedby="request-error" placeholder="10-digit mobile or +91 followed by 10 digits" required autocomplete="tel" />
                     </div>
 
-                    <div class="form-group full-width">
-                      <label class="form-label">Preferred Mode of Assistance <span class="req">*</span></label>
+                    <fieldset class="form-group full-width seva-fieldset">
+                      <legend class="form-label">Preferred Mode of Assistance <span class="req">*</span></legend>
                       <div class="seva-radio-group">
                         <label class="seva-radio-label">
                           <input type="radio" name="service-mode" value="walk-in" checked />
@@ -1063,11 +1086,11 @@ sections_bundle_html = f"""
                           <span>📱 Digital Online Filing via WhatsApp</span>
                         </label>
                       </div>
-                    </div>
+                    </fieldset>
 
                     <div class="form-group full-width">
                       <label for="request-notes">Notes or Documents Status (Optional)</label>
-                      <input type="text" id="request-notes" class="form-input" maxlength="1000" placeholder="e.g. I have Aadhaar and PAN card ready; need guidance on electricity bill" />
+                      <input type="text" id="request-notes" class="form-input" maxlength="1000" aria-describedby="request-error" placeholder="e.g. I have Aadhaar and PAN card ready; need guidance on electricity bill" />
                     </div>
                   </div>
 
@@ -1124,6 +1147,7 @@ sections_bundle_html = f"""
                     <button type="submit" id="track-submit-btn" class="button button--primary" disabled>Prepare Status Enquiry</button>
                   </div>
                 </form>
+                <noscript><p>To ask about an existing application, <a href="https://wa.me/918369704457" target="_blank" rel="noopener noreferrer">message our desk on WhatsApp</a> or call <a href="tel:+918369704457">+91 83697 04457</a>.</p></noscript>
                 <p id="tracker-display" class="seva-tracker-note-box" tabindex="-1" hidden>
                   Your status enquiry is ready. Open WhatsApp and press Send; our team will check the reference and reply.
                   <a id="tracker-wa-help" class="button button--primary" href="https://wa.me/918369704457" target="_blank" rel="noopener noreferrer">Ask Staff on WhatsApp</a>
@@ -1646,6 +1670,7 @@ sections_bundle_html = f"""
                 alt="Sarathi Digital Seva Kendra emblem"
                 width="52"
                 height="52"
+                loading="lazy"
               />
               <span class="brand-copy">
                 <strong>Sarathi</strong>
@@ -1670,7 +1695,7 @@ sections_bundle_html = f"""
           </div>
 
           <div class="footer-col">
-            <h4>Quick Links</h4>
+            <h3>Quick Links</h3>
             <ul class="footer-links">
               <li><a href="/digital-seva-kendra">Home</a></li>
               <li><a href="/digital-seva-kendra-services">Services ({total_services_count})</a></li>
@@ -1683,7 +1708,7 @@ sections_bundle_html = f"""
           </div>
 
           <div class="footer-col">
-            <h4>Top Services &amp; Legal</h4>
+            <h3>Top Services &amp; Legal</h3>
             <ul class="footer-links">
               <li><a href="/digital-seva-kendra-services?cat=citizen">PAN &amp; Aadhaar Guidance</a></li>
               <li><a href="/digital-seva-kendra-services?cat=business">Gumasta, Udyam &amp; GST</a></li>
@@ -1696,7 +1721,7 @@ sections_bundle_html = f"""
           </div>
 
           <div class="footer-col">
-            <h4>Visit Our Walk-In Center</h4>
+            <h3>Visit Our Walk-In Center</h3>
             <div class="seva-footer-reach-card">
               <p class="seva-footer-address">
                 <strong>Sarathi Digital Seva Kendra</strong> (Co-located at <strong>Neelkanth Stationery</strong>)<br />
@@ -1730,7 +1755,7 @@ sections_bundle_html = f"""
         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
         <span>Call Desk</span>
       </a>
-      <a class="seva-mbar-action" href="https://www.google.com/maps/search/?api=1&query=19.3152633,72.8586247" target="_blank" rel="noopener noreferrer">
+      <a class="seva-mbar-action" href="https://share.google/iWIPNvJLy2FVB1wBf" target="_blank" rel="noopener noreferrer">
         <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2a8 8 0 0 0-8 8c0 5.25 8 12 8 12s8-6.75 8-12a8 8 0 0 0-8-8zm0 11a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/></svg>
         <span>Directions</span>
       </a>
@@ -2412,7 +2437,7 @@ SEO_LANDING_PAGES = [
             ),
             (
                 "Can I walk into Neelkanth Stationery just to print my e-Ration card or train ticket?",
-                "Yes. You can forward your PDF over WhatsApp (+91 83697 04457) or walk straight to Shop No. 14 on Navghar Road for instant B&W (₹3) or colour (₹10) prints and lamination.",
+                "Yes. You can forward your PDF over WhatsApp (+91 93721 48452) or walk straight to Shop No. 14 on Navghar Road for instant B&W (₹3) or colour (₹10) prints and lamination.",
             ),
         ],
         "related": ["pcc-rent-agreement", "rto-driving-license-services", "property-7-12-records"],
@@ -2520,11 +2545,11 @@ def render_seo_landing_body(spec):
           <div class="seva-seo-checklist-box">
             <div>
               <span class="seva-guide-kicker">Pre-Visit Document Prep</span>
-              <h3 id="seo-checklist-title">What to Bring to Navghar Road</h3>
+              <h2 id="seo-checklist-title">What to Bring to Navghar Road</h2>
               <ul>{checklist_html}</ul>
             </div>
             <div class="seva-seo-walkin-card">
-              <h4>One-Stop Counter Inside Neelkanth Stationery</h4>
+              <h3>One-Stop Counter Inside Neelkanth Stationery</h3>
               <p><strong>Shop No. 14, Rashmi Laxmi, Subbalaxmi Sadan</strong>, Navghar Road, Chandan Park, Bhayandar East (5–7 mins from Bhayander East Station).</p>
               <p>On-site high-DPI scanning, KB resizing, B&amp;W/colour printing, passport photos, lamination &amp; folders ready in one visit. <em>Note: Documentation assistance only; approvals stay with the official authority.</em></p>
               <a class="button button--outline" href="/digital-seva-kendra-contact#request-track">Request Assistance or Ask Status &rarr;</a>
@@ -2565,6 +2590,12 @@ def build_seo_extra_schema(spec):
             {
                 "@type": "ListItem",
                 "position": 2,
+                "name": "Service Guides",
+                "item": "__SITE_URL__/digital-seva-kendra-locations",
+            },
+            {
+                "@type": "ListItem",
+                "position": 3,
                 "name": spec["card_title"],
                 "item": canonical_url,
             },
@@ -2620,8 +2651,8 @@ pages = [
         "filename": "digital-seva-kendra.html",
         "canonical": "/digital-seva-kendra",
         "active_nav": "home",
-        "title": "Sarathi Digital Seva Kendra | Shop Act, FSSAI, GST & PAN Card in Bhayander East",
-        "description": "Sarathi Digital Seva Kendra at Shop 14, Navghar Road, Chandan Park, Bhayander East. Fast assistance for Shop Act (Gumasta), FSSAI, Udyam MSME, GST, PAN card, passports & printing.",
+        "title": "Sarathi Digital Seva Kendra | Gumasta, FSSAI, GST & PAN Bhayandar",
+        "description": "Sarathi Digital Seva Kendra at Navghar Rd, Bhayander East. Assistance for Gumasta, FSSAI, Udyam MSME, GST, PAN card, passports & instant printing.",
         "keywords": "Shop Act Bhayander East, Gumasta license Mira Bhayandar, FSSAI food license Bhayander, Udyam MSME registration, GST registration Bhayander, PAN card center Chandan Park, Digital Seva Kendra Bhayander East",
         "og_title": "Sarathi Digital Seva Kendra | Bhayander East, Mira-Bhayandar",
         "og_description": f"{total_services_count} citizen, business registration, pharmacy, food, student, and print services with clear upfront pricing.",
@@ -2631,14 +2662,14 @@ pages = [
         "filename": "digital-seva-kendra-services.html",
         "canonical": "/digital-seva-kendra-services",
         "active_nav": "services",
-        "title": f"All {total_services_count} Services & 12 Startup Packages | Sarathi Digital Seva Kendra",
-        "description": f"Browse all {total_services_count} citizen, business, GST, FSSAI, FDA drug licence, MahaRERA, student, and print services plus 12 startup packages with transparent assistance fees in Bhayander East.",
-        "keywords": "153 services digital seva kendra, startup business packages bhayander, GST Udyam FSSAI fees mira bhayandar, FDA drug licence documentation",
+        "title": f"All {total_services_count} Services & {len(seva_packages)} Bundles | Sarathi Digital Seva",
+        "description": f"Browse all {total_services_count} citizen, GST, FSSAI, FDA drug licence, MahaRERA & print services plus {len(seva_packages)} startup packages in Bhayander East.",
+        "keywords": f"{total_services_count} services digital seva kendra, startup business packages bhayander, GST Udyam FSSAI fees mira bhayandar, FDA drug licence documentation",
         "og_title": f"All {total_services_count} Services & Startup Packages | Sarathi Digital Seva Kendra",
-        "og_description": f"Search and filter all {total_services_count} services and 12 bundled startup packages with upfront assistance fees.",
+        "og_description": f"Search and filter all {total_services_count} services and {len(seva_packages)} bundled startup packages with upfront assistance fees.",
         "body": render_subpage_hero(
             f"Services ({total_services_count}) & Packages",
-            f"Complete {total_services_count}-Service Directory & 12 Startup Packages",
+            f"Complete {total_services_count}-Service Directory & {len(seva_packages)} Startup Packages",
             "Search by service, document, or category, filter across 9 verticals, view checklists, and send a pre-filled WhatsApp enquiry.",
             "/digital-seva-kendra-contact#request-track",
             "Request Custom Assistance",
@@ -2648,7 +2679,7 @@ pages = [
         "filename": "digital-seva-kendra-print.html",
         "canonical": "/digital-seva-kendra-print",
         "active_nav": "print",
-        "title": "Fast Print, Xerox, Lamination & PVC Card Desk | Sarathi Digital Seva Kendra",
+        "title": "Fast Print, Xerox & PVC Card Desk | Sarathi Digital Seva",
         "description": "Same-day B&W print (₹3), Colour print (₹10), photocopy (₹2), scanning, A4/A3 lamination, passport photos, and PVC card printing in Bhayander East.",
         "keywords": "xerox bhayander east, colour print navghar road, pvc card printing chandan park, lamination passport photo bhayander",
         "og_title": "Fast Print, Xerox & PVC Card Desk | Sarathi Digital Seva Kendra",
@@ -2666,8 +2697,8 @@ pages = [
         "filename": "digital-seva-kendra-locations.html",
         "canonical": "/digital-seva-kendra-locations",
         "active_nav": "locations",
-        "title": "Mira-Bhayandar Local Guides & Areas We Serve | Sarathi Digital Seva Kendra",
-        "description": "Practical document checklists for Shop Act, FSSAI, student admissions, and services across Bhayander East, Bhayandar West, Mira Road, Chandan Park, Indralok, and Jesal Park.",
+        "title": "Mira-Bhayandar Guides & Areas Served | Sarathi Digital Seva",
+        "description": "Document checklists for Shop Act, FSSAI, and citizen services in Bhayander East, Bhayandar West, Mira Road, Chandan Park, Indralok & Jesal Park.",
         "keywords": "digital seva kendra chandan park, indralok jesal park document centre, mira road bhayander gumasta fssai guide",
         "og_title": "Mira-Bhayandar Local Guides & Areas We Serve | Sarathi Digital Seva Kendra",
         "og_description": "Explore local Mira-Bhayandar checklists and choose your neighbourhood to pre-fill your enquiry.",
@@ -2683,7 +2714,7 @@ pages = [
         "filename": "digital-seva-kendra-contact.html",
         "canonical": "/digital-seva-kendra-contact",
         "active_nav": "contact",
-        "title": "Enquiry, Timings, Location & FAQ | Sarathi Digital Seva Kendra Bhayander East",
+        "title": "Enquiry, Timings & FAQ | Sarathi Digital Seva Bhayandar",
         "description": "Prepare a WhatsApp enquiry, ask about an application status, view Navghar Road (Chandan Park) timings and map, or read our 10 FAQs.",
         "keywords": "sarathi digital seva kendra contact, navghar road chandan park timings, bhayander east digital centre phone",
         "og_title": "Enquiry, Location & FAQ | Sarathi Digital Seva Kendra",
@@ -2703,7 +2734,7 @@ for spec in SEO_LANDING_PAGES:
         {
             "filename": f"{spec['slug']}.html",
             "canonical": f"/{spec['slug']}",
-            "active_nav": "services",
+            "active_nav": "locations",
             "title": spec["title"],
             "description": spec["description"],
             "keywords": spec["keywords"],

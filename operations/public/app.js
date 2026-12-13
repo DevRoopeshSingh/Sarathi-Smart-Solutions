@@ -414,6 +414,13 @@ function validateCurrentStep() {
       describeEnquiryOptions(checkedValues("needs"), readEnquiryOptions());
     } catch (error) {
       setError(error.message);
+      const inputs = [
+        ...(serviceOptions?.querySelectorAll('fieldset:not([disabled]) input[type="number"]') || [])
+      ];
+      const badInput = inputs.find(
+        (input) => !/^\d+$/.test(input.value.trim()) || !input.checkValidity()
+      );
+      (badInput || inputs[0])?.focus();
       return false;
     }
   }
@@ -723,20 +730,24 @@ function initLeadForms() {
     // Forms also work when browser storage is unavailable.
   }
 
+  let leadFormSeq = 0;
   document.querySelectorAll(".lead-form").forEach((formEl) => {
+    const formIdx = leadFormSeq++;
     const formSource = formEl.dataset.formSource || "website-survey";
     const feedback = formEl.querySelector(".lead-feedback");
     const handoff = formEl.querySelector(".lead-handoff");
     const submitBtn = formEl.querySelector(".lead-submit-btn");
+    if (!submitBtn || !feedback || !handoff) return;
     submitBtn.disabled = false;
     const controls = [...formEl.querySelectorAll("[required]")];
     const errors = new Map();
     controls.forEach((control, index) => {
       const error = element("span", "lead-field-error");
-      error.id = `${formSource}-error-${index}`;
+      error.id = `${formSource}-${formIdx}-error-${index}`;
       error.hidden = true;
-      control.setAttribute("aria-describedby", error.id);
-      control.closest("label").append(error);
+      const describedBy = control.getAttribute("aria-describedby");
+      control.setAttribute("aria-describedby", [describedBy, error.id].filter(Boolean).join(" "));
+      (control.closest("label") || control.parentElement)?.append(error);
       errors.set(control, error);
     });
 
@@ -752,7 +763,7 @@ function initLeadForms() {
       { once: true }
     );
 
-    formEl.addEventListener("input", (event) => {
+    const handleFieldEdit = (event) => {
       const error = errors.get(event.target);
       if (error) {
         error.hidden = true;
@@ -763,7 +774,10 @@ function initLeadForms() {
       handoff.replaceChildren();
       handoff.hidden = true;
       feedback.textContent = "";
-    });
+      feedback.className = "lead-feedback";
+    };
+    formEl.addEventListener("input", handleFieldEdit);
+    formEl.addEventListener("change", handleFieldEdit);
 
     formEl.addEventListener("submit", async (event) => {
       event.preventDefault();
@@ -954,14 +968,14 @@ function initAnalytics() {
     });
   });
 
-  document.querySelectorAll('a[href*="wa.me"]').forEach((link) => {
-    link.addEventListener("click", () => {
+  document.addEventListener("click", (event) => {
+    if (event.target?.closest?.('a[href*="wa.me"]')) {
       window.dispatchEvent(
         new CustomEvent("sarathi:event", {
           detail: { event: "whatsapp_cta_click", whatsapp_click: true }
         })
       );
-    });
+    }
   });
 
   document
@@ -1085,7 +1099,10 @@ function initNavigation() {
       });
     };
     syncActiveHashLink();
-    window.addEventListener("hashchange", () => syncActiveHashLink());
+    window.addEventListener("hashchange", () => {
+      syncActiveHashLink();
+      revealAnchor(window.location.hash);
+    });
     nav.addEventListener("click", (event) => {
       const link = event.target.closest("a");
       if (!link) return;
@@ -1105,17 +1122,27 @@ function initNavigation() {
         }
       }
     });
+    document.addEventListener("click", (event) => {
+      if (
+        toggle.getAttribute("aria-expanded") === "true" &&
+        !nav.contains(event.target) &&
+        !toggle.contains(event.target)
+      ) {
+        closeMenu();
+      }
+    });
     document.addEventListener("keydown", (event) => {
       if (event.key === "Escape" && toggle.getAttribute("aria-expanded") === "true") {
         closeMenu({ restoreFocus: true });
       }
     });
     window.matchMedia("(max-width: 920px)").addEventListener("change", () => closeMenu());
+  } else {
+    window.addEventListener("hashchange", () => revealAnchor(window.location.hash));
   }
   document.querySelectorAll('a[href^="#"]').forEach((link) => {
     link.addEventListener("click", () => revealAnchor(link.getAttribute("href")));
   });
-  window.addEventListener("hashchange", () => revealAnchor(window.location.hash));
   revealAnchor(window.location.hash);
 }
 

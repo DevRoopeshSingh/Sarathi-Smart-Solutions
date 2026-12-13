@@ -205,8 +205,8 @@
       "documents": "Vehicle documents as applicable",
       "notes": "",
       "source": "https://parivahan.gov.in/",
-      "image": "assets/digital-seva/service-cards/fastag-recharge.jpg",
-      "image_alt": "FASTag and vehicle documentation"
+      "image": "assets/digital-seva/service-cards/vehicle-rc-pvc.jpg",
+      "image_alt": "Parivahan RC and vehicle NOC documentation"
     },
     {
       "id": "17",
@@ -584,8 +584,8 @@
       "documents": "Brand/logo + applicant/business details",
       "notes": "Government fee and professional/legal search opinion extra.",
       "source": "https://ipindia.gov.in/",
-      "image": "assets/digital-seva/service-cards/custom-rubber-stamp.jpg",
-      "image_alt": "Brand seal and trademark documentation"
+      "image": "assets/digital-seva/service-cards/official-certificate-pen.jpg",
+      "image_alt": "Trademark application documentation filing"
     },
     {
       "id": "46",
@@ -597,8 +597,8 @@
       "documents": "Proposed brand name/classes",
       "notes": "",
       "source": "https://ipindia.gov.in/",
-      "image": "assets/digital-seva/service-cards/custom-rubber-stamp.jpg",
-      "image_alt": "Trademark search and brand seal"
+      "image": "assets/digital-seva/service-cards/official-certificate-pen.jpg",
+      "image_alt": "Trademark public search report documentation"
     },
     {
       "id": "47",
@@ -623,8 +623,8 @@
       "documents": "Establishment + employee/business documents",
       "notes": "",
       "source": "https://www.esic.gov.in/",
-      "image": "assets/digital-seva/service-cards/eshram-card.jpg",
-      "image_alt": "Employee welfare and ESIC registration"
+      "image": "assets/digital-seva/service-cards/epfo-portal.jpg",
+      "image_alt": "ESIC employer registration portal"
     },
     {
       "id": "49",
@@ -716,8 +716,8 @@
       "documents": "Premises, constitution, pharmacist and ownership documents",
       "notes": "Licence issued by authority; eligibility/inspection requirements apply.",
       "source": "https://fda.maharashtra.gov.in/",
-      "image": "assets/digital-seva/service-cards/ayushman-pmjay-logo.png",
-      "image_alt": "Healthcare and pharmacy compliance"
+      "image": "assets/digital-seva/service-cards/fda-drug-licence.svg",
+      "image_alt": "Maharashtra FDA retail drug licence documentation"
     },
     {
       "id": "56",
@@ -729,8 +729,8 @@
       "documents": "Premises, constitution, competent person and ownership documents",
       "notes": "",
       "source": "https://fda.maharashtra.gov.in/",
-      "image": "assets/digital-seva/service-cards/ayushman-pmjay-logo.png",
-      "image_alt": "Wholesale pharmacy and healthcare compliance"
+      "image": "assets/digital-seva/service-cards/fda-drug-licence.svg",
+      "image_alt": "Maharashtra FDA wholesale drug licence compliance"
     },
     {
       "id": "57",
@@ -742,8 +742,8 @@
       "documents": "Combined licence documentation",
       "notes": "",
       "source": "https://fda.maharashtra.gov.in/",
-      "image": "assets/digital-seva/service-cards/ayushman-pmjay-logo.png",
-      "image_alt": "Retail and wholesale pharmacy documentation"
+      "image": "assets/digital-seva/service-cards/fda-drug-licence.svg",
+      "image_alt": "Combined retail and wholesale FDA drug licence package"
     },
     {
       "id": "58",
@@ -755,7 +755,7 @@
       "documents": "Existing licence + change proof",
       "notes": "",
       "source": "https://fda.maharashtra.gov.in/",
-      "image": "assets/digital-seva/service-cards/ayushman-pmjay-logo.png",
+      "image": "assets/digital-seva/service-cards/fda-drug-licence.svg",
       "image_alt": "Drug licence amendment documentation"
     },
     {
@@ -768,7 +768,7 @@
       "documents": "Existing licence + required compliance documents",
       "notes": "",
       "source": "https://fda.maharashtra.gov.in/",
-      "image": "assets/digital-seva/service-cards/ayushman-pmjay-logo.png",
+      "image": "assets/digital-seva/service-cards/fda-drug-licence.svg",
       "image_alt": "Drug licence renewal documentation"
     },
     {
@@ -781,8 +781,8 @@
       "documents": "Licence + pharmacist registration/appointment documents",
       "notes": "",
       "source": "https://fda.maharashtra.gov.in/",
-      "image": "assets/digital-seva/service-cards/abha-health-card.png",
-      "image_alt": "Pharmacist profile and healthcare ID"
+      "image": "assets/digital-seva/service-cards/pharmacist-mspc.svg",
+      "image_alt": "Pharmacist change documentation and MSPC profile"
     },
     {
       "id": "61",
@@ -794,8 +794,8 @@
       "documents": "Existing licence + new premises documents",
       "notes": "",
       "source": "https://fda.maharashtra.gov.in/",
-      "image": "assets/digital-seva/service-cards/abha-health-logo.jpg",
-      "image_alt": "Healthcare premises documentation"
+      "image": "assets/digital-seva/service-cards/fda-drug-licence.svg",
+      "image_alt": "Pharmacy premises relocation FDA documentation"
     },
     {
       "id": "62",
@@ -807,7 +807,7 @@
       "documents": "Licence details + loss/damage declaration as applicable",
       "notes": "",
       "source": "https://fda.maharashtra.gov.in/",
-      "image": "assets/digital-seva/service-cards/abha-health-logo.jpg",
+      "image": "assets/digital-seva/service-cards/fda-drug-licence.svg",
       "image_alt": "Duplicate drug licence documentation"
     },
     {
@@ -820,8 +820,8 @@
       "documents": "Qualification + identity documents",
       "notes": "",
       "source": "https://online.mspcindia.org/",
-      "image": "assets/digital-seva/service-cards/abha-health-card.png",
-      "image_alt": "Pharmacist registration ID card"
+      "image": "assets/digital-seva/service-cards/pharmacist-mspc.svg",
+      "image_alt": "MSPC pharmacist new registration ID card"
     },
     {
       "id": "64",
@@ -833,8 +833,8 @@
       "documents": "MSPC registration + requested update details",
       "notes": "",
       "source": "https://online.mspcindia.org/",
-      "image": "assets/digital-seva/service-cards/abha-health-card.png",
-      "image_alt": "Pharmacist portal profile assistance"
+      "image": "assets/digital-seva/service-cards/pharmacist-mspc.svg",
+      "image_alt": "MSPC pharmacist portal profile assistance"
     },
     {
       "id": "65",
@@ -846,8 +846,8 @@
       "documents": "Business type, premises, professional registrations",
       "notes": "Final registrations vary by establishment and activity.",
       "source": "",
-      "image": "assets/digital-seva/service-cards/abha-health-logo.jpg",
-      "image_alt": "Clinic and diagnostic centre healthcare"
+      "image": "assets/digital-seva/service-cards/pharmacist-mspc.svg",
+      "image_alt": "Clinic and diagnostic centre documentation"
     },
     {
       "id": "66",
@@ -859,8 +859,8 @@
       "documents": "Healthcare establishment + waste details",
       "notes": "",
       "source": "https://www.mpcb.gov.in/",
-      "image": "assets/digital-seva/service-cards/abha-health-logo.jpg",
-      "image_alt": "Healthcare biomedical waste compliance"
+      "image": "assets/digital-seva/service-cards/fda-drug-licence.svg",
+      "image_alt": "Healthcare biomedical waste MPCB compliance"
     },
     {
       "id": "67",
@@ -872,8 +872,8 @@
       "documents": "Licence/GST/Gumasta/Udyam/business documents",
       "notes": "",
       "source": "",
-      "image": "assets/digital-seva/service-cards/abha-health-logo.jpg",
-      "image_alt": "Medical store business documentation"
+      "image": "assets/digital-seva/service-cards/fda-drug-licence.svg",
+      "image_alt": "Medical store compliance folder setup"
     }
   ],
   "Food, Restaurant & Hospitality": [
@@ -1019,8 +1019,8 @@
       "documents": "Applicant/business/competency and KYC documents",
       "notes": "MahaRERA statutory fee extra.",
       "source": "https://maharera.maharashtra.gov.in/",
-      "image": "assets/digital-seva/service-cards/govt-of-india-logo.svg",
-      "image_alt": "MahaRERA statutory registration documentation"
+      "image": "assets/digital-seva/service-cards/maharera-property.svg",
+      "image_alt": "MahaRERA statutory agent registration documentation"
     },
     {
       "id": "79",
@@ -1032,7 +1032,7 @@
       "documents": "Existing registration + renewal documents",
       "notes": "",
       "source": "https://maharera.maharashtra.gov.in/",
-      "image": "assets/digital-seva/service-cards/govt-of-india-logo.svg",
+      "image": "assets/digital-seva/service-cards/maharera-property.svg",
       "image_alt": "MahaRERA agent renewal documentation"
     },
     {

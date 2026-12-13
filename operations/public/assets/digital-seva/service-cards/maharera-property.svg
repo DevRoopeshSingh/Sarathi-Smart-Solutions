@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180" width="320" height="180" fill="none">
+  <rect width="320" height="180" rx="14" fill="#EEF2FF"/>
+  <circle cx="286" cy="30" r="44" fill="#4F46E5" fill-opacity=".12"/>
+  <rect x="28" y="24" width="264" height="132" rx="14" fill="#FFFFFF" stroke="#C7D2FE" stroke-width="1.5"/>
+  <rect x="28" y="24" width="264" height="30" rx="14" fill="#3730A3"/>
+  <rect x="28" y="42" width="264" height="12" fill="#3730A3"/>
+  <text x="44" y="43" fill="#FFFFFF" font-family="system-ui,sans-serif" font-size="10.5" font-weight="700">MAHARERA REAL ESTATE AGENT PORTAL</text>
+  <path d="M52 126V78l24-16 24 16v48H52z" fill="#E0E7FF" stroke="#4338CA" stroke-width="1.8" stroke-linejoin="round"/>
+  <rect x="68" y="98" width="16" height="28" fill="#4338CA" fill-opacity=".3"/>
+  <rect x="64" y="80" width="8" height="8" rx="1.5" fill="#4338CA"/>
+  <rect x="80" y="80" width="8" height="8" rx="1.5" fill="#4338CA"/>
+  <rect x="116" y="74" width="144" height="9" rx="4.5" fill="#0F172A" fill-opacity=".82"/>
+  <rect x="116" y="91" width="112" height="6" rx="3" fill="#64748B" fill-opacity=".55"/>
+  <rect x="116" y="104" width="130" height="6" rx="3" fill="#CBD5E1"/>
+  <rect x="116" y="120" width="146" height="18" rx="9" fill="#E0E7FF"/>
+  <text x="189" y="132" text-anchor="middle" fill="#3730A3" font-family="system-ui,sans-serif" font-size="8.5" font-weight="700">MAHARASHTRA RERA REGISTRATION</text>
+</svg>

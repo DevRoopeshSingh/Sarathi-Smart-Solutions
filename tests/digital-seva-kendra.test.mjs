@@ -15,8 +15,6 @@ test("digital-seva-kendra assets are registered in PUBLIC_FILES", () => {
   }
   assert.ok(PUBLIC_FILES.includes("digital-seva-kendra.js"));
   assert.ok(PUBLIC_FILES.includes("assets/images/seva-citizen-services.jpg"));
-  assert.ok(PUBLIC_FILES.includes("assets/images/seva-business-gst.jpg"));
-  assert.ok(PUBLIC_FILES.includes("assets/images/seva-pharmacy-fda.jpg"));
   assert.ok(PUBLIC_FILES.includes("assets/digital-seva/hero-digital-desk.svg"));
   assert.ok(PUBLIC_FILES.includes("assets/digital-seva/fast-print-xerox-pvc.svg"));
 });
