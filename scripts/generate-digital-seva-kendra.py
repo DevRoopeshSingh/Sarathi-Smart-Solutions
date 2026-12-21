@@ -21,6 +21,12 @@ with open('docs/extracted_services.json') as f:
 with open('docs/extracted_packages.json') as f:
     packages_raw = json.load(f)
 
+with open('docs/seva_enrichment.json', encoding='utf-8') as f:
+    seva_enrichment = json.load(f)
+
+typical_time_by_id = seva_enrichment.get("typicalTimeById", {})
+keywords_by_id = seva_enrichment.get("keywordsById", {})
+
 CATEGORY_META = {
     "Government & Citizen Services": {
         "slug": "citizen",
@@ -129,8 +135,9 @@ for cat in seva_categories:
         services_by_id[str(s["id"])] = svc_obj
 
 # Compact service payload for client search/modals (omit unused fields like packages/image/source)
-client_services_data = [
-    {
+client_services_data = []
+for s in all_services_data:
+    item = {
         k: s[k]
         for k in (
             "id",
@@ -146,8 +153,21 @@ client_services_data = [
             "notes",
         )
     }
-    for s in all_services_data
-]
+    if item["turnaround"] == "Timing confirmed after review" and item["id"] in typical_time_by_id:
+        item["typicalTime"] = typical_time_by_id[item["id"]]
+    item["keywords"] = keywords_by_id.get(item["id"], [])
+    client_services_data.append(item)
+
+full_seva_dataset = {
+    "localBusiness": seva_enrichment["localBusiness"],
+    "services": client_services_data,
+    "faqs": seva_enrichment["faqs"],
+}
+
+Path("docs/services.json").write_text(
+    json.dumps(full_seva_dataset, ensure_ascii=False, indent=2) + "\n",
+    encoding="utf-8",
+)
 
 # WhatsApp SVG path icon
 WA_SVG = '<svg class="wa-brand-svg" viewBox="0 0 24 24" aria-hidden="true" width="18" height="18" fill="currentColor"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.375c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.125c-.25.703-1.438 1.344-2 1.422-.516.078-1.156.109-1.875-.125-.438-.141-.984-.328-1.688-.641-2.969-1.281-4.906-4.281-5.047-4.469-.141-.188-1.203-1.609-1.203-3.063s.766-2.172 1.031-2.469c.266-.297.578-.375.781-.375.188 0 .391 0 .563.016.188.016.438-.078.688.516.25.609.859 2.094.938 2.25.078.156.125.328.016.531-.094.203-.156.328-.313.5-.156.172-.313.391-.453.516-.156.156-.313.328-.141.641.172.313.781 1.281 1.672 2.078 1.156 1.031 2.125 1.344 2.438 1.5.313.156.484.125.672-.078.188-.203.781-.906.984-1.219.203-.313.406-.266.688-.156.281.109 1.797.844 2.109 1s.516.234.594.359c.078.125.078.734-.172 1.438z"/></svg>'
@@ -449,7 +469,8 @@ for cat in seva_categories:
 
 # Compact JSON dataset for script tag (safely escaped for HTML embedding)
 json_dataset_str = json.dumps(
-    {"services": client_services_data},
+    full_seva_dataset,
+    ensure_ascii=False,
     separators=(",", ":"),
 ).replace("</", "<\\/")
 
@@ -2768,7 +2789,7 @@ for page in pages:
 # Generated HTML is checked in; Cloudflare builds require Node only, not Python.
 subprocess.run([
     "node", "node_modules/prettier/bin/prettier.cjs", "--write",
-    *generated_html_files, "digital-seva-kendra.js", "styles.css"
+    *generated_html_files, "digital-seva-kendra.js", "styles.css", "docs/services.json"
 ], check=True)
 if Path("operations/public").is_dir():
     for filename in (*generated_html_files, "digital-seva-kendra.js", "styles.css"):

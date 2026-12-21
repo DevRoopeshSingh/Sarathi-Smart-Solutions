@@ -149,7 +149,10 @@ function initServiceFinderAndDirectory(allServices) {
   const showAllBtn = document.getElementById("show-all-btn");
 
   const searchableServices = new Map(
-    allServices.map((s) => [String(s.id), `${s.name} ${s.category} ${s.documents}`.toLowerCase()])
+    allServices.map((s) => [
+      String(s.id),
+      `${s.name} ${s.category} ${s.documents} ${(s.keywords || []).join(" ")}`.toLowerCase()
+    ])
   );
   const cardRecords = serviceCards.map((card, order) => ({
     card,
@@ -434,7 +437,9 @@ function initServiceFinderAndDirectory(allServices) {
       return;
     }
     const matches = allServices.filter((s) =>
-      `${s.name} ${s.category} ${s.category_name} ${s.documents}`.toLowerCase().includes(q)
+      `${s.name} ${s.category} ${s.category_name} ${s.documents} ${(s.keywords || []).join(" ")}`
+        .toLowerCase()
+        .includes(q)
     );
     const list = document.createElement("ul");
     list.className = "seva-hero-results-list";
@@ -814,7 +819,13 @@ function initServiceDetailModal(servicesById) {
       modalCategoryPill.className = `seva-category-pill seva-pill--${service.category_slug}`;
     }
     if (modalTurnaroundBadge) {
-      modalTurnaroundBadge.textContent = isPrint ? "Same-day counter pickup" : service.turnaround;
+      if (isPrint) {
+        modalTurnaroundBadge.textContent = "Same-day counter pickup";
+      } else if (service.turnaround === "Timing confirmed after review" && service.typicalTime) {
+        modalTurnaroundBadge.textContent = `Typical: ${service.typicalTime}`;
+      } else {
+        modalTurnaroundBadge.textContent = service.turnaround;
+      }
     }
     if (modalServiceTitle) {
       modalServiceTitle.textContent = service.name;

@@ -14209,6 +14209,41 @@
     <!-- Embedded Dataset for High-Speed Client Interactivity -->
     <script id="seva-data" type="application/json">
       {
+        "localBusiness": {
+          "@type": "LocalBusiness",
+          "name": "Sarathi Digital Seva Kendra",
+          "alternateName": [
+            "Sarathi Seva Kendra",
+            "Sarathi Digital Centre",
+            "Sarathi Digital Seva Kendra inside Neelkanth Stationery"
+          ],
+          "telephone": "+918369704457",
+          "whatsapp": "918369704457",
+          "email": "sarathidigitalsevakendra@gmail.com",
+          "url": "https://sarathismartsolutions.in/digital-seva-kendra",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Shop No. 14, Rashmi Laxmi, Subbalaxmi Sadan, Inside Neelkanth Stationery, Navghar Road, Chandan Park, Bhayander East",
+            "addressLocality": "Mira-Bhayandar, Thane",
+            "addressRegion": "Maharashtra",
+            "postalCode": "401105",
+            "addressCountry": "IN"
+          },
+          "openingHours": "Mon-Sat 9:30 AM - 8:30 PM",
+          "openingHoursSpecification": [
+            {
+              "@type": "OpeningHoursSpecification",
+              "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+              "opens": "09:30",
+              "closes": "20:30"
+            }
+          ],
+          "geo": { "latitude": 19.3032, "longitude": 72.8576 },
+          "hasMap": "https://share.google/iWIPNvJLy2FVB1wBf",
+          "priceRange": "₹",
+          "paymentAccepted": "Cash, UPI, Credit Card, Debit Card",
+          "currenciesAccepted": "INR"
+        },
         "services": [
           {
             "id": "1",
@@ -14221,7 +14256,15 @@
             "official_fee": "Extra at actual",
             "turnaround": "Timing confirmed after review",
             "documents": "PAN application details + KYC documents",
-            "notes": "Official PAN fee/provider charge extra."
+            "notes": "Official PAN fee/provider charge extra.",
+            "typicalTime": "24–48 hrs (filing); 7–15 days (card dispatch)",
+            "keywords": [
+              "naya pan card",
+              "pan card banvana",
+              "pan card kadhane",
+              "पॅन कार्ड",
+              "पैन कार्ड"
+            ]
           },
           {
             "id": "2",
@@ -14234,7 +14277,15 @@
             "official_fee": "Extra at actual",
             "turnaround": "Timing confirmed after review",
             "documents": "Existing PAN + correction proof",
-            "notes": ""
+            "notes": "",
+            "typicalTime": "24–48 hrs (filing); 10–20 days (update)",
+            "keywords": [
+              "pan card sudharna",
+              "pan correction",
+              "naam badalna pan",
+              "पॅन दुरुस्ती",
+              "पैन सुधार"
+            ]
           },
           {
             "id": "3",
@@ -14247,11 +14298,19 @@
             "official_fee": "Extra at actual",
             "turnaround": "Timing confirmed after review",
             "documents": "PAN details + OTP access",
-            "notes": ""
+            "notes": "",
+            "typicalTime": "Same day (filing); 7–15 days (reprint dispatch)",
+            "keywords": [
+              "e pan download",
+              "pan card reprint",
+              "gum pan card",
+              "ई पॅन",
+              "डुप्लीकेट पैन"
+            ]
           },
           {
             "id": "4",
-            "name": "PAN\u2013Aadhaar linking assistance",
+            "name": "PAN–Aadhaar linking assistance",
             "category": "Government & Citizen Services",
             "category_slug": "citizen",
             "category_name": "Citizen & Govt",
@@ -14260,7 +14319,9 @@
             "official_fee": "Extra at actual",
             "turnaround": "Timing confirmed after review",
             "documents": "PAN + Aadhaar details",
-            "notes": ""
+            "notes": "",
+            "typicalTime": "Same day / 24–48 hrs (portal update)",
+            "keywords": ["pan aadhaar link", "aadhaar pan jodna", "पॅन आधार लिंक", "पैन आधार लिंक"]
           },
           {
             "id": "5",
@@ -14273,7 +14334,14 @@
             "official_fee": "Extra at actual",
             "turnaround": "Timing confirmed after review",
             "documents": "Aadhaar/VID + registered mobile",
-            "notes": "Do not present as Aadhaar enrolment/update service unless authorized."
+            "notes": "Do not present as Aadhaar enrolment/update service unless authorized.",
+            "typicalTime": "Same day (15–30 mins)",
+            "keywords": [
+              "aadhaar card download",
+              "e aadhaar print",
+              "आधार कार्ड डाउनलोड",
+              "आधार प्रिंट"
+            ]
           },
           {
             "id": "6",
@@ -14286,7 +14354,14 @@
             "official_fee": "Extra at actual",
             "turnaround": "Timing confirmed after review",
             "documents": "Aadhaar + supporting document",
-            "notes": "Assistance only; update performed at authorized Aadhaar centre."
+            "notes": "Assistance only; update performed at authorized Aadhaar centre.",
+            "typicalTime": "Same day (15–30 mins)",
+            "keywords": [
+              "aadhaar centre appointment",
+              "aadhaar update madad",
+              "आधार अपडेट",
+              "आधार अपॉइंटमेंट"
+            ]
           },
           {
             "id": "7",
@@ -14297,9 +14372,16 @@
             "charge": "100",
             "price_type": "Per card",
             "official_fee": "Included in print rate",
-            "turnaround": "Same-day pickup (15\u201330 mins)",
+            "turnaround": "Same-day pickup (15–30 mins)",
             "documents": "Customer-provided e-Aadhaar/PDF",
-            "notes": "Wallet-sized PVC card printout from your digital copy at our counter. Note: this is a local PVC print service, not a UIDAI-dispatched postal card."
+            "notes": "Wallet-sized PVC card printout from your digital copy at our counter. Note: this is a local PVC print service, not a UIDAI-dispatched postal card.",
+            "keywords": [
+              "aadhaar pvc card",
+              "plastic aadhaar print",
+              "smart aadhaar",
+              "प्लास्टिक आधार",
+              "पीव्हीसी आधार"
+            ]
           },
           {
             "id": "8",
@@ -14312,7 +14394,15 @@
             "official_fee": "Extra at actual",
             "turnaround": "Timing confirmed after review",
             "documents": "Age/address proof + photo",
-            "notes": ""
+            "notes": "",
+            "typicalTime": "24–48 hrs (filing); depends on ECI verification",
+            "keywords": [
+              "naya voter id",
+              "matdar card",
+              "chunav card",
+              "मतदार ओळखपत्र",
+              "वोटर कार्ड"
+            ]
           },
           {
             "id": "9",
@@ -14325,7 +14415,14 @@
             "official_fee": "Extra at actual",
             "turnaround": "Timing confirmed after review",
             "documents": "Voter ID + supporting proof",
-            "notes": ""
+            "notes": "",
+            "typicalTime": "24–48 hrs (filing); depends on ECI verification",
+            "keywords": [
+              "voter id sudharna",
+              "matdar card durusti",
+              "मतदार कार्ड दुरुस्ती",
+              "वोटर सुधार"
+            ]
           },
           {
             "id": "10",
@@ -14338,7 +14435,15 @@
             "official_fee": "Extra at actual",
             "turnaround": "Timing confirmed after review",
             "documents": "Passport Seva required documents",
-            "notes": ""
+            "notes": "",
+            "typicalTime": "24–48 hrs (filing & slot booking)",
+            "keywords": [
+              "naya passport",
+              "passport banvana",
+              "passport arj",
+              "पासपोर्ट",
+              "नवीन पासपोर्ट"
+            ]
           },
           {
             "id": "11",
@@ -14351,7 +14456,14 @@
             "official_fee": "Extra at actual",
             "turnaround": "Timing confirmed after review",
             "documents": "Old passport + required documents",
-            "notes": ""
+            "notes": "",
+            "typicalTime": "24–48 hrs (filing & slot booking)",
+            "keywords": [
+              "passport renew",
+              "passport nutanikaran",
+              "पासपोर्ट रिन्यू",
+              "पासपोर्ट नूतनीकरण"
+            ]
           },
           {
             "id": "12",
@@ -14364,7 +14476,15 @@
             "official_fee": "Extra at actual",
             "turnaround": "Timing confirmed after review",
             "documents": "ID, address and purpose documents",
-            "notes": ""
+            "notes": "",
+            "typicalTime": "24–48 hrs (filing); depends on police verification",
+            "keywords": [
+              "police verification",
+              "pcc",
+              "charitra praman patra",
+              "पोलीस पडताळणी",
+              "पुलिस वेरिफिकेशन"
+            ]
           },
           {
             "id": "13",
@@ -14377,11 +14497,19 @@
             "official_fee": "Extra at actual",
             "turnaround": "Timing confirmed after review",
             "documents": "Licence/learner details + KYC",
-            "notes": ""
+            "notes": "",
+            "typicalTime": "24–48 hrs (filing & slot booking)",
+            "keywords": [
+              "driving licence",
+              "license banvana",
+              "vahan parwana",
+              "ड्रायव्हिंग लायसन्स",
+              "ड्राइविंग लाइसेंस"
+            ]
           },
           {
             "id": "14",
-            "name": "RC transfer assistance \u2013 two-wheeler",
+            "name": "RC transfer assistance – two-wheeler",
             "category": "Government & Citizen Services",
             "category_slug": "citizen",
             "category_name": "Citizen & Govt",
@@ -14390,11 +14518,19 @@
             "official_fee": "Extra at actual",
             "turnaround": "Timing confirmed after review",
             "documents": "RC, insurance, PUC, buyer/seller KYC",
-            "notes": ""
+            "notes": "",
+            "typicalTime": "2–3 working days (filing); RTO approval varies",
+            "keywords": [
+              "bike rc transfer",
+              "gadi naam transfer",
+              "two wheeler rc",
+              "दुचाकी आरसी ट्रान्सफर",
+              "बाइक ट्रांसफर"
+            ]
           },
           {
             "id": "15",
-            "name": "RC transfer assistance \u2013 four-wheeler",
+            "name": "RC transfer assistance – four-wheeler",
             "category": "Government & Citizen Services",
             "category_slug": "citizen",
             "category_name": "Citizen & Govt",
@@ -14403,7 +14539,14 @@
             "official_fee": "Extra at actual",
             "turnaround": "Timing confirmed after review",
             "documents": "RC, insurance, PUC, buyer/seller KYC",
-            "notes": ""
+            "notes": "",
+            "typicalTime": "2–3 working days (filing); RTO approval varies",
+            "keywords": [
+              "car rc transfer",
+              "four wheeler naam badalna",
+              "चारचाकी आरसी ट्रान्सफर",
+              "कार ट्रांसफर"
+            ]
           },
           {
             "id": "16",
@@ -14416,7 +14559,15 @@
             "official_fee": "Extra at actual",
             "turnaround": "Timing confirmed after review",
             "documents": "Vehicle documents as applicable",
-            "notes": ""
+            "notes": "",
+            "typicalTime": "2–3 working days (filing); RTO approval varies",
+            "keywords": [
+              "gadi noc",
+              "hypothecation cancel",
+              "loan hatao rc",
+              "वाहन एनओसी",
+              "गाड़ी एनओसी"
+            ]
           },
           {
             "id": "17",
@@ -14429,7 +14580,15 @@
             "official_fee": "Extra at actual",
             "turnaround": "Timing confirmed after review",
             "documents": "Income + identity/address documents",
-            "notes": ""
+            "notes": "",
+            "typicalTime": "24–48 hrs (filing); 7–15 days (authority issue)",
+            "keywords": [
+              "aay praman patra",
+              "utpann dakhla",
+              "income dakhla",
+              "उत्पन्नाचा दाखला",
+              "आय प्रमाण पत्र"
+            ]
           },
           {
             "id": "18",
@@ -14442,7 +14601,15 @@
             "official_fee": "Extra at actual",
             "turnaround": "Timing confirmed after review",
             "documents": "Residence/education/birth proofs as applicable",
-            "notes": ""
+            "notes": "",
+            "typicalTime": "24–48 hrs (filing); 7–15 days (authority issue)",
+            "keywords": [
+              "nivas praman patra",
+              "domicile dakhla",
+              "rahivasi dakhla",
+              "रहिवासी दाखला",
+              "निवास प्रमाण पत्र"
+            ]
           },
           {
             "id": "19",
@@ -14455,7 +14622,14 @@
             "official_fee": "Extra at actual",
             "turnaround": "Timing confirmed after review",
             "documents": "Birth, residence and education proofs",
-            "notes": ""
+            "notes": "",
+            "typicalTime": "24–48 hrs (filing); 7–15 days (authority issue)",
+            "keywords": [
+              "vay rashtriyatva dakhla",
+              "age nationality domicile",
+              "वय राष्ट्रीयत्व दाखला",
+              "अधिवास प्रमाण पत्र"
+            ]
           },
           {
             "id": "20",
@@ -14468,7 +14642,15 @@
             "official_fee": "Extra at actual",
             "turnaround": "Timing confirmed after review",
             "documents": "Family/caste/revenue records as applicable",
-            "notes": ""
+            "notes": "",
+            "typicalTime": "2–3 working days (filing); authority review varies",
+            "keywords": [
+              "jati praman patra",
+              "jaat dakhla",
+              "caste dakhla",
+              "जातीचा दाखला",
+              "जाति प्रमाण पत्र"
+            ]
           },
           {
             "id": "21",
@@ -14481,7 +14663,14 @@
             "official_fee": "Extra at actual",
             "turnaround": "Timing confirmed after review",
             "documents": "Income + caste + family documents",
-            "notes": ""
+            "notes": "",
+            "typicalTime": "2–3 working days (filing); authority review varies",
+            "keywords": [
+              "non creamy layer",
+              "ncl dakhla",
+              "ओबीसी नॉन क्रिमी लेयर",
+              "नॉन क्रिमीलेयर"
+            ]
           },
           {
             "id": "22",
@@ -14494,7 +14683,14 @@
             "official_fee": "Extra at actual",
             "turnaround": "Timing confirmed after review",
             "documents": "Age + address/identity proof",
-            "notes": ""
+            "notes": "",
+            "typicalTime": "24–48 hrs (filing); 7–15 days (authority issue)",
+            "keywords": [
+              "varishth nagrik card",
+              "senior citizen card",
+              "ज्येष्ठ नागरिक कार्ड",
+              "वरिष्ठ नागरिक"
+            ]
           },
           {
             "id": "23",
@@ -14507,7 +14703,15 @@
             "official_fee": "Extra at actual",
             "turnaround": "Timing confirmed after review",
             "documents": "Affidavit/newspaper/identity documents as applicable",
-            "notes": "Publication/affidavit/notary/newspaper costs extra."
+            "notes": "Publication/affidavit/notary/newspaper costs extra.",
+            "typicalTime": "2–3 working days (prep); Gazette issue varies",
+            "keywords": [
+              "gazette name change",
+              "rajpatra",
+              "naam badal gazette",
+              "राजपत्र",
+              "गजट नाम बदल"
+            ]
           },
           {
             "id": "24",
@@ -14520,7 +14724,14 @@
             "official_fee": "Extra at actual",
             "turnaround": "Timing confirmed after review",
             "documents": "Old/new name + ID details",
-            "notes": "Stamp/notary fee extra."
+            "notes": "Stamp/notary fee extra.",
+            "typicalTime": "Same day / 24 hrs",
+            "keywords": [
+              "naam badal shapathpatra",
+              "name change affidavit",
+              "नाव बदल शपथपत्र",
+              "हलफनामा"
+            ]
           },
           {
             "id": "25",
@@ -14533,7 +14744,15 @@
             "official_fee": "Extra at actual",
             "turnaround": "Timing confirmed after review",
             "documents": "Education gap details + ID",
-            "notes": "Stamp/notary fee extra."
+            "notes": "Stamp/notary fee extra.",
+            "typicalTime": "Same day / 24 hrs",
+            "keywords": [
+              "gap certificate",
+              "gap affidavit",
+              "shikshan gap shapathpatra",
+              "गॅप सर्टिफिकेट",
+              "गैप प्रमाण पत्र"
+            ]
           },
           {
             "id": "26",
@@ -14546,7 +14765,9 @@
             "official_fee": "Extra at actual",
             "turnaround": "Timing confirmed after review",
             "documents": "Case details + ID",
-            "notes": "Legal review/notary/stamp extra where required."
+            "notes": "Legal review/notary/stamp extra where required.",
+            "typicalTime": "Same day / 24 hrs",
+            "keywords": ["shapathpatra", "affidavit", "notary paper", "शपथपत्र", "हलफनामा"]
           },
           {
             "id": "27",
@@ -14559,7 +14780,15 @@
             "official_fee": "Extra at actual",
             "turnaround": "Timing confirmed after review",
             "documents": "Marriage proof + couple/witness documents",
-            "notes": ""
+            "notes": "",
+            "typicalTime": "2–3 working days (filing); slot date varies",
+            "keywords": [
+              "lagna praman patra",
+              "shadi certificate",
+              "vivah nondni",
+              "विवाह नोंदणी",
+              "मैरिज सर्टिफिकेट"
+            ]
           },
           {
             "id": "28",
@@ -14572,7 +14801,14 @@
             "official_fee": "Extra at actual",
             "turnaround": "Timing confirmed after review",
             "documents": "Property papers + society/owner documents",
-            "notes": ""
+            "notes": "",
+            "typicalTime": "24–48 hrs (drafting)",
+            "keywords": [
+              "ghar patti naam badal",
+              "property tax name change",
+              "मालमत्ता कर नाव बदल",
+              "हाउस टैक्स नाम बदल"
+            ]
           },
           {
             "id": "29",
@@ -14585,7 +14821,15 @@
             "official_fee": "Extra at actual",
             "turnaround": "Timing confirmed after review",
             "documents": "Case chronology + supporting documents",
-            "notes": "Legal representation not included."
+            "notes": "Legal representation not included.",
+            "typicalTime": "24–48 hrs (drafting)",
+            "keywords": [
+              "sarkari takrar",
+              "complaint letter",
+              "aaple sarkar grievance",
+              "सरकारी तक्रार",
+              "शिकायत पत्र"
+            ]
           },
           {
             "id": "30",
@@ -14598,7 +14842,15 @@
             "official_fee": "Extra at actual",
             "turnaround": "Timing confirmed after review",
             "documents": "Issue details + public authority",
-            "notes": "RTI filing fee/postage extra."
+            "notes": "RTI filing fee/postage extra.",
+            "typicalTime": "24–48 hrs (drafting)",
+            "keywords": [
+              "mahiti adhikar",
+              "rti arj",
+              "suchna adhikar",
+              "माहितीचा अधिकार",
+              "सूचना का अधिकार"
+            ]
           },
           {
             "id": "31",
@@ -14611,7 +14863,15 @@
             "official_fee": "Extra at actual",
             "turnaround": "Timing confirmed after review",
             "documents": "Aadhaar/PAN/business details",
-            "notes": "Udyam government registration is free; charge only for digital assistance."
+            "notes": "Udyam government registration is free; charge only for digital assistance.",
+            "typicalTime": "24–48 hrs",
+            "keywords": [
+              "udyam aadhaar",
+              "msme registration",
+              "vyavasay nondni",
+              "उद्योग आधार",
+              "उद्यम नोंदणी"
+            ]
           },
           {
             "id": "32",
@@ -14624,7 +14884,9 @@
             "official_fee": "Extra at actual",
             "turnaround": "Timing confirmed after review",
             "documents": "Udyam number + OTP/PAN details",
-            "notes": ""
+            "notes": "",
+            "typicalTime": "24–48 hrs",
+            "keywords": ["udyam update", "msme badlav", "उद्यम दुरुस्ती", "उद्योग आधार अपडेट"]
           },
           {
             "id": "33",
@@ -14637,7 +14899,16 @@
             "official_fee": "Extra at actual",
             "turnaround": "Timing confirmed after review",
             "documents": "Business/address/owner documents",
-            "notes": ""
+            "notes": "",
+            "typicalTime": "24–48 hrs",
+            "keywords": [
+              "gumasta",
+              "dukan licence",
+              "shop act",
+              "gumasta intimation",
+              "गुमास्ता",
+              "दुकान परवाना"
+            ]
           },
           {
             "id": "34",
@@ -14650,7 +14921,15 @@
             "official_fee": "Extra at actual",
             "turnaround": "Timing confirmed after review",
             "documents": "Business/address/employee details",
-            "notes": ""
+            "notes": "",
+            "typicalTime": "2–3 working days (filing); dept review varies",
+            "keywords": [
+              "gumasta registration",
+              "shop act licence",
+              "dukan nondni",
+              "शॉप अ‍ॅक्ट नोंदणी",
+              "दुकान लाइसेंस"
+            ]
           },
           {
             "id": "35",
@@ -14663,7 +14942,15 @@
             "official_fee": "Extra at actual",
             "turnaround": "Timing confirmed after review",
             "documents": "PAN, Aadhaar, bank, address/business proof",
-            "notes": ""
+            "notes": "",
+            "typicalTime": "24–48 hrs (filing); 3–7 working days (ARN review)",
+            "keywords": [
+              "gst number",
+              "naya gst",
+              "gst nondni",
+              "जीएसटी नंबर",
+              "जीएसटी रजिस्ट्रेशन"
+            ]
           },
           {
             "id": "36",
@@ -14676,7 +14963,15 @@
             "official_fee": "Extra at actual",
             "turnaround": "Timing confirmed after review",
             "documents": "GSTIN + amendment proof",
-            "notes": ""
+            "notes": "",
+            "typicalTime": "24–48 hrs (filing); 3–7 working days (review)",
+            "keywords": [
+              "gst badlav",
+              "gst sudharna",
+              "gst address change",
+              "जीएसटी दुरुस्ती",
+              "जीएसटी संशोधन"
+            ]
           },
           {
             "id": "37",
@@ -14689,7 +14984,9 @@
             "official_fee": "Extra at actual",
             "turnaround": "Timing confirmed after review",
             "documents": "GSTIN + reason/supporting documents",
-            "notes": ""
+            "notes": "",
+            "typicalTime": "24–48 hrs (filing); dept review varies",
+            "keywords": ["gst band karna", "gst radd", "gst cancel", "जीएसटी रद्द", "जीएसटी बंद"]
           },
           {
             "id": "38",
@@ -14702,7 +14999,9 @@
             "official_fee": "Extra at actual",
             "turnaround": "Timing confirmed after review",
             "documents": "GSTIN + export details",
-            "notes": ""
+            "notes": "",
+            "typicalTime": "24–48 hrs",
+            "keywords": ["gst lut", "export lut", "जीएसटी एलयूटी"]
           },
           {
             "id": "39",
@@ -14715,7 +15014,13 @@
             "official_fee": "Extra at actual",
             "turnaround": "Timing confirmed after review",
             "documents": "GST credentials/OTP",
-            "notes": ""
+            "notes": "",
+            "typicalTime": "Same day (15–30 mins)",
+            "keywords": [
+              "gst certificate download",
+              "gst praman patra",
+              "जीएसटी सर्टिफिकेट डाउनलोड"
+            ]
           },
           {
             "id": "40",
@@ -14728,7 +15033,9 @@
             "official_fee": "Extra at actual",
             "turnaround": "Timing confirmed after review",
             "documents": "PAN + business/profession details",
-            "notes": ""
+            "notes": "",
+            "typicalTime": "2–3 working days (filing); dept review varies",
+            "keywords": ["ptec", "vyavasay kar", "professional tax", "व्यवसाय कर", "पीटीईसी"]
           },
           {
             "id": "41",
@@ -14741,7 +15048,9 @@
             "official_fee": "Extra at actual",
             "turnaround": "Timing confirmed after review",
             "documents": "PAN + employee/payroll details",
-            "notes": ""
+            "notes": "",
+            "typicalTime": "2–3 working days (filing); dept review varies",
+            "keywords": ["ptrc", "karmchari vyavasay kar", "पगार व्यवसाय कर", "पीटीआरसी"]
           },
           {
             "id": "42",
@@ -14754,7 +15063,9 @@
             "official_fee": "Extra at actual",
             "turnaround": "Timing confirmed after review",
             "documents": "Business + employee details",
-            "notes": ""
+            "notes": "",
+            "typicalTime": "2–4 working days (filing); dept review varies",
+            "keywords": ["ptec ptrc", "professional tax registration", "व्यवसाय कर नोंदणी"]
           },
           {
             "id": "43",
@@ -14767,7 +15078,15 @@
             "official_fee": "Extra at actual",
             "turnaround": "Timing confirmed after review",
             "documents": "PAN, bank, address/business details",
-            "notes": ""
+            "notes": "",
+            "typicalTime": "24–48 hrs (filing); 1–3 working days (DGFT)",
+            "keywords": [
+              "iec code",
+              "import export licence",
+              "aayat niryat code",
+              "आयात निर्यात कोड",
+              "आईईसी कोड"
+            ]
           },
           {
             "id": "44",
@@ -14780,7 +15099,9 @@
             "official_fee": "Extra at actual",
             "turnaround": "Timing confirmed after review",
             "documents": "IEC + updated details",
-            "notes": ""
+            "notes": "",
+            "typicalTime": "24–48 hrs",
+            "keywords": ["iec update", "iec renewal", "आयात निर्यात अपडेट"]
           },
           {
             "id": "45",
@@ -14793,7 +15114,14 @@
             "official_fee": "Extra at actual",
             "turnaround": "Timing confirmed after review",
             "documents": "Brand/logo + applicant/business details",
-            "notes": "Government fee and professional/legal search opinion extra."
+            "notes": "Government fee and professional/legal search opinion extra.",
+            "typicalTime": "2–4 working days (doc prep & filing)",
+            "keywords": [
+              "trademark registration",
+              "brand name register",
+              "ट्रेडमार्क नोंदणी",
+              "ब्रांड रजिस्ट्रेशन"
+            ]
           },
           {
             "id": "46",
@@ -14806,7 +15134,9 @@
             "official_fee": "Extra at actual",
             "turnaround": "Timing confirmed after review",
             "documents": "Proposed brand name/classes",
-            "notes": ""
+            "notes": "",
+            "typicalTime": "24–48 hrs",
+            "keywords": ["trademark search", "brand check", "ट्रेडमार्क शोध"]
           },
           {
             "id": "47",
@@ -14819,7 +15149,15 @@
             "official_fee": "Extra at actual",
             "turnaround": "Timing confirmed after review",
             "documents": "Establishment + employee/business documents",
-            "notes": ""
+            "notes": "",
+            "typicalTime": "2–3 working days (filing); dept review varies",
+            "keywords": [
+              "pf registration",
+              "epfo company",
+              "bhavishya nirvah nidhi",
+              "पीएफ नोंदणी",
+              "भविष्य निधि"
+            ]
           },
           {
             "id": "48",
@@ -14832,7 +15170,9 @@
             "official_fee": "Extra at actual",
             "turnaround": "Timing confirmed after review",
             "documents": "Establishment + employee/business documents",
-            "notes": ""
+            "notes": "",
+            "typicalTime": "2–3 working days (filing); dept review varies",
+            "keywords": ["esic registration", "kamgar vima", "ईएसआयसी नोंदणी", "कर्मचारी बीमा"]
           },
           {
             "id": "49",
@@ -14845,7 +15185,9 @@
             "official_fee": "Extra at actual",
             "turnaround": "Timing confirmed after review",
             "documents": "Establishment + employee/business documents",
-            "notes": ""
+            "notes": "",
+            "typicalTime": "3–5 working days (filing); dept review varies",
+            "keywords": ["pf esic package", "epfo esic registration", "पीएफ ईएसआयसी"]
           },
           {
             "id": "50",
@@ -14858,7 +15200,9 @@
             "official_fee": "Extra at actual",
             "turnaround": "Timing confirmed after review",
             "documents": "KYC + email/mobile",
-            "notes": "DSC provider fee extra."
+            "notes": "DSC provider fee extra.",
+            "typicalTime": "24–48 hrs (after video/e-KYC)",
+            "keywords": ["dsc", "digital signature", "e signature", "डिजिटल सिग्नेचर", "डीएससी"]
           },
           {
             "id": "51",
@@ -14871,7 +15215,14 @@
             "official_fee": "Extra at actual",
             "turnaround": "Timing confirmed after review",
             "documents": "Business KYC + registration documents",
-            "notes": "Bank approval/requirements vary."
+            "notes": "Bank approval/requirements vary.",
+            "typicalTime": "24–48 hrs",
+            "keywords": [
+              "current account kagadpatra",
+              "chalu khate",
+              "चालू खाते कागदपत्रे",
+              "करंट अकाउंट"
+            ]
           },
           {
             "id": "52",
@@ -14884,7 +15235,9 @@
             "official_fee": "Extra at actual",
             "turnaround": "Timing confirmed after review",
             "documents": "Business type + activity + location",
-            "notes": "Not a CA/CS/legal opinion."
+            "notes": "Not a CA/CS/legal opinion.",
+            "typicalTime": "Same day / 24 hrs",
+            "keywords": ["business licence checklist", "vyavasay kagadpatra", "व्यवसाय कागदपत्रे"]
           },
           {
             "id": "53",
@@ -14897,7 +15250,9 @@
             "official_fee": "Extra at actual",
             "turnaround": "Timing confirmed after review",
             "documents": "Business details + logos + documents",
-            "notes": ""
+            "notes": "",
+            "typicalTime": "2–3 working days",
+            "keywords": ["company profile folder", "vyavasay file", "कंपनी प्रोफाईल"]
           },
           {
             "id": "54",
@@ -14910,7 +15265,9 @@
             "official_fee": "Extra at actual",
             "turnaround": "Timing confirmed after review",
             "documents": "Business name + GST/bank/payment details",
-            "notes": ""
+            "notes": "",
+            "typicalTime": "24–48 hrs",
+            "keywords": ["bill book format", "quotation template", "बिल फॉरमॅट", "कोटेशन"]
           },
           {
             "id": "55",
@@ -14923,7 +15280,15 @@
             "official_fee": "Extra at actual",
             "turnaround": "Timing confirmed after review",
             "documents": "Premises, constitution, pharmacist and ownership documents",
-            "notes": "Licence issued by authority; eligibility/inspection requirements apply."
+            "notes": "Licence issued by authority; eligibility/inspection requirements apply.",
+            "typicalTime": "3–5 working days (doc prep); FDA review varies",
+            "keywords": [
+              "medical store licence",
+              "dava dukan parwana",
+              "retail drug licence",
+              "मेडिकल लायसन्स",
+              "दवा दुकान लाइसेंस"
+            ]
           },
           {
             "id": "56",
@@ -14936,7 +15301,14 @@
             "official_fee": "Extra at actual",
             "turnaround": "Timing confirmed after review",
             "documents": "Premises, constitution, competent person and ownership documents",
-            "notes": ""
+            "notes": "",
+            "typicalTime": "3–5 working days (doc prep); FDA review varies",
+            "keywords": [
+              "wholesale medical licence",
+              "thok dava parwana",
+              "होलसेल औषध परवाना",
+              "थोक दवा लाइसेंस"
+            ]
           },
           {
             "id": "57",
@@ -14949,7 +15321,13 @@
             "official_fee": "Extra at actual",
             "turnaround": "Timing confirmed after review",
             "documents": "Combined licence documentation",
-            "notes": ""
+            "notes": "",
+            "typicalTime": "5–7 working days (doc prep); FDA review varies",
+            "keywords": [
+              "retail wholesale drug licence",
+              "medical store package",
+              "रिटेल होलसेल औषध परवाना"
+            ]
           },
           {
             "id": "58",
@@ -14962,7 +15340,9 @@
             "official_fee": "Extra at actual",
             "turnaround": "Timing confirmed after review",
             "documents": "Existing licence + change proof",
-            "notes": ""
+            "notes": "",
+            "typicalTime": "2–4 working days (doc prep); FDA review varies",
+            "keywords": ["drug licence sudharna", "fda amendment", "औषध परवाना दुरुस्ती"]
           },
           {
             "id": "59",
@@ -14975,7 +15355,13 @@
             "official_fee": "Extra at actual",
             "turnaround": "Timing confirmed after review",
             "documents": "Existing licence + required compliance documents",
-            "notes": ""
+            "notes": "",
+            "typicalTime": "2–4 working days (doc prep); FDA review varies",
+            "keywords": [
+              "drug licence renewal",
+              "medical licence nutanikaran",
+              "औषध परवाना नूतनीकरण"
+            ]
           },
           {
             "id": "60",
@@ -14988,7 +15374,9 @@
             "official_fee": "Extra at actual",
             "turnaround": "Timing confirmed after review",
             "documents": "Licence + pharmacist registration/appointment documents",
-            "notes": ""
+            "notes": "",
+            "typicalTime": "2–3 working days (doc prep); FDA review varies",
+            "keywords": ["pharmacist badalna", "change of pharmacist", "फार्मासिस्ट बदल"]
           },
           {
             "id": "61",
@@ -15001,7 +15389,9 @@
             "official_fee": "Extra at actual",
             "turnaround": "Timing confirmed after review",
             "documents": "Existing licence + new premises documents",
-            "notes": ""
+            "notes": "",
+            "typicalTime": "3–5 working days (doc prep); FDA review varies",
+            "keywords": ["medical address change", "dukan jagah badalna fda", "औषध दुकान पत्ता बदल"]
           },
           {
             "id": "62",
@@ -15014,7 +15404,9 @@
             "official_fee": "Extra at actual",
             "turnaround": "Timing confirmed after review",
             "documents": "Licence details + loss/damage declaration as applicable",
-            "notes": ""
+            "notes": "",
+            "typicalTime": "2–3 working days (doc prep); FDA review varies",
+            "keywords": ["duplicate drug licence", "gum medical licence", "डुप्लिकेट औषध परवाना"]
           },
           {
             "id": "63",
@@ -15027,7 +15419,9 @@
             "official_fee": "Extra at actual",
             "turnaround": "Timing confirmed after review",
             "documents": "Qualification + identity documents",
-            "notes": ""
+            "notes": "",
+            "typicalTime": "2–3 working days (filing); council review varies",
+            "keywords": ["pharmacist nondni", "pci registration", "फार्मासिस्ट नोंदणी"]
           },
           {
             "id": "64",
@@ -15040,7 +15434,9 @@
             "official_fee": "Extra at actual",
             "turnaround": "Timing confirmed after review",
             "documents": "MSPC registration + requested update details",
-            "notes": ""
+            "notes": "",
+            "typicalTime": "24–48 hrs",
+            "keywords": ["pharmacist portal", "fda profile", "फार्मासिस्ट पोर्टल"]
           },
           {
             "id": "65",
@@ -15053,7 +15449,9 @@
             "official_fee": "Extra at actual",
             "turnaround": "Timing confirmed after review",
             "documents": "Business type, premises, professional registrations",
-            "notes": "Final registrations vary by establishment and activity."
+            "notes": "Final registrations vary by establishment and activity.",
+            "typicalTime": "24–48 hrs",
+            "keywords": ["clinic licence", "davakhana nondni", "क्लिनिक कागदपत्रे", "दवाखाना"]
           },
           {
             "id": "66",
@@ -15066,7 +15464,9 @@
             "official_fee": "Extra at actual",
             "turnaround": "Timing confirmed after review",
             "documents": "Healthcare establishment + waste details",
-            "notes": ""
+            "notes": "",
+            "typicalTime": "3–5 working days (doc prep); authority review varies",
+            "keywords": ["biomedical waste", "bmw authorization", "वैद्यकीय कचरा परवाना"]
           },
           {
             "id": "67",
@@ -15079,7 +15479,9 @@
             "official_fee": "Extra at actual",
             "turnaround": "Timing confirmed after review",
             "documents": "Licence/GST/Gumasta/Udyam/business documents",
-            "notes": ""
+            "notes": "",
+            "typicalTime": "2–4 working days",
+            "keywords": ["medical document folder", "pharmacy file", "मेडिकल दुकान फाईल"]
           },
           {
             "id": "68",
@@ -15092,7 +15494,15 @@
             "official_fee": "Extra at actual",
             "turnaround": "Timing confirmed after review",
             "documents": "Food business details + KYC/address proof",
-            "notes": "FoSCoS government fee extra."
+            "notes": "FoSCoS government fee extra.",
+            "typicalTime": "Same day / 24 hrs (filing); 7–15 days (review)",
+            "keywords": [
+              "food licence",
+              "fssai basic",
+              "anna suraksha parwana",
+              "फूड लायसन्स",
+              "अन्न सुरक्षा परवाना"
+            ]
           },
           {
             "id": "69",
@@ -15105,7 +15515,14 @@
             "official_fee": "Extra at actual",
             "turnaround": "Timing confirmed after review",
             "documents": "Business/category-specific documents",
-            "notes": ""
+            "notes": "",
+            "typicalTime": "2–3 working days (filing); 15–30 days (review)",
+            "keywords": [
+              "fssai state",
+              "hotel food licence",
+              "मोठा फूड लायसन्स",
+              "स्टेट फूड लाइसेंस"
+            ]
           },
           {
             "id": "70",
@@ -15118,7 +15535,9 @@
             "official_fee": "Extra at actual",
             "turnaround": "Timing confirmed after review",
             "documents": "Business/category-specific documents",
-            "notes": ""
+            "notes": "",
+            "typicalTime": "3–5 working days (filing); 30+ days (review)",
+            "keywords": ["fssai central", "manufacturer food licence", "सेंट्रल फूड लायसन्स"]
           },
           {
             "id": "71",
@@ -15131,7 +15550,9 @@
             "official_fee": "Extra at actual",
             "turnaround": "Timing confirmed after review",
             "documents": "Existing FSSAI + updated details",
-            "notes": ""
+            "notes": "",
+            "typicalTime": "24–48 hrs (filing); authority review varies",
+            "keywords": ["food licence renewal", "fssai nutanikaran", "फूड लायसन्स नूतनीकरण"]
           },
           {
             "id": "72",
@@ -15144,7 +15565,9 @@
             "official_fee": "Extra at actual",
             "turnaround": "Timing confirmed after review",
             "documents": "Existing licence + change documents",
-            "notes": ""
+            "notes": "",
+            "typicalTime": "24–48 hrs (filing); authority review varies",
+            "keywords": ["food licence sudharna", "fssai update", "फूड लायसन्स दुरुस्ती"]
           },
           {
             "id": "73",
@@ -15157,7 +15580,13 @@
             "official_fee": "Extra at actual",
             "turnaround": "Timing confirmed after review",
             "documents": "Business/KYC/premises/menu details",
-            "notes": "Authority fees extra."
+            "notes": "Authority fees extra.",
+            "typicalTime": "3–5 working days (doc prep & filings)",
+            "keywords": [
+              "cloud kitchen licence",
+              "tiffin business registration",
+              "क्लाउड किचन परवाना"
+            ]
           },
           {
             "id": "74",
@@ -15170,11 +15599,13 @@
             "official_fee": "Extra at actual",
             "turnaround": "Timing confirmed after review",
             "documents": "Business/KYC/premises/food activity details",
-            "notes": ""
+            "notes": "",
+            "typicalTime": "5–7 working days (doc prep & filings)",
+            "keywords": ["restaurant licence", "hotel setup package", "हॉटेल रेस्टॉरंट परवाना"]
           },
           {
             "id": "75",
-            "name": "Menu design \u2013 single / small menu",
+            "name": "Menu design – single / small menu",
             "category": "Food, Restaurant & Hospitality",
             "category_slug": "food",
             "category_name": "Food & FSSAI",
@@ -15183,7 +15614,9 @@
             "official_fee": "Extra at actual",
             "turnaround": "Timing confirmed after review",
             "documents": "Menu items + prices + logo/photos",
-            "notes": ""
+            "notes": "",
+            "typicalTime": "24–48 hrs",
+            "keywords": ["hotel menu design", "khana menu card", "मेनू कार्ड डिझाईन"]
           },
           {
             "id": "76",
@@ -15196,7 +15629,9 @@
             "official_fee": "Extra at actual",
             "turnaround": "Timing confirmed after review",
             "documents": "Menu content + online destination",
-            "notes": ""
+            "notes": "",
+            "typicalTime": "24–48 hrs",
+            "keywords": ["qr menu", "digital menu card", "क्यूआर मेनू"]
           },
           {
             "id": "77",
@@ -15209,7 +15644,9 @@
             "official_fee": "Extra at actual",
             "turnaround": "Timing confirmed after review",
             "documents": "Business details + photos + verification access",
-            "notes": ""
+            "notes": "",
+            "typicalTime": "24–48 hrs (setup); Google verification varies",
+            "keywords": ["google map restaurant", "hotel google listing", "गूगल मॅप हॉटेल"]
           },
           {
             "id": "78",
@@ -15222,7 +15659,14 @@
             "official_fee": "Extra at actual",
             "turnaround": "Timing confirmed after review",
             "documents": "Applicant/business/competency and KYC documents",
-            "notes": "MahaRERA statutory fee extra."
+            "notes": "MahaRERA statutory fee extra.",
+            "typicalTime": "3–5 working days (doc prep); MahaRERA review varies",
+            "keywords": [
+              "maharera agent",
+              "broker rera registration",
+              "महारेरा एजंट",
+              "रेरा ब्रोकर"
+            ]
           },
           {
             "id": "79",
@@ -15235,7 +15679,9 @@
             "official_fee": "Extra at actual",
             "turnaround": "Timing confirmed after review",
             "documents": "Existing registration + renewal documents",
-            "notes": ""
+            "notes": "",
+            "typicalTime": "2–3 working days (doc prep); MahaRERA review varies",
+            "keywords": ["maharera renewal", "rera agent nutanikaran", "महारेरा नूतनीकरण"]
           },
           {
             "id": "80",
@@ -15248,7 +15694,9 @@
             "official_fee": "Extra at actual",
             "turnaround": "Timing confirmed after review",
             "documents": "Owner/tenant/property terms",
-            "notes": "Stamp duty/registration/service-provider charges extra."
+            "notes": "Stamp duty/registration/service-provider charges extra.",
+            "typicalTime": "Same day / 24 hrs",
+            "keywords": ["bhade karar", "rent agreement", "kiraya nama", "भाडेकरार", "किरायानामा"]
           },
           {
             "id": "81",
@@ -15261,7 +15709,14 @@
             "official_fee": "Extra at actual",
             "turnaround": "Timing confirmed after review",
             "documents": "Owner/tenant/property details",
-            "notes": ""
+            "notes": "",
+            "typicalTime": "Same day / 24 hrs",
+            "keywords": [
+              "leave and licence",
+              "bhadekarar kagadpatra",
+              "लिव्ह अँड लायसन्स",
+              "भाडे करार कागदपत्रे"
+            ]
           },
           {
             "id": "82",
@@ -15274,7 +15729,15 @@
             "official_fee": "Extra at actual",
             "turnaround": "Timing confirmed after review",
             "documents": "Society/member/property details",
-            "notes": ""
+            "notes": "",
+            "typicalTime": "Same day / 24 hrs",
+            "keywords": [
+              "society noc",
+              "bharna patra",
+              "noc arj",
+              "सोसायटी एनओसी",
+              "अनापत्ति प्रमाणपत्र"
+            ]
           },
           {
             "id": "83",
@@ -15287,7 +15750,9 @@
             "official_fee": "Extra at actual",
             "turnaround": "Timing confirmed after review",
             "documents": "Property papers + proof of change",
-            "notes": ""
+            "notes": "",
+            "typicalTime": "24–48 hrs (drafting)",
+            "keywords": ["satbara", "7/12", "property naam badal", "सातबारा", "मालमत्ता नाव बदल"]
           },
           {
             "id": "84",
@@ -15300,7 +15765,15 @@
             "official_fee": "Extra at actual",
             "turnaround": "Timing confirmed after review",
             "documents": "Property document set",
-            "notes": ""
+            "notes": "",
+            "typicalTime": "24–48 hrs",
+            "keywords": [
+              "satbara scan",
+              "7/12 pdf",
+              "property document scan",
+              "मालमत्ता कागदपत्रे स्कॅन",
+              "सातबारा स्कॅन"
+            ]
           },
           {
             "id": "85",
@@ -15313,7 +15786,9 @@
             "official_fee": "Extra at actual",
             "turnaround": "Timing confirmed after review",
             "documents": "Business details + branding",
-            "notes": ""
+            "notes": "",
+            "typicalTime": "3–5 working days",
+            "keywords": ["real estate broker setup", "estate agent digital", "इस्टेट एजंट सेटअप"]
           },
           {
             "id": "86",
@@ -15326,7 +15801,9 @@
             "official_fee": "Extra at actual",
             "turnaround": "Timing confirmed after review",
             "documents": "Property details + photos",
-            "notes": ""
+            "notes": "",
+            "typicalTime": "Same day / 24 hrs",
+            "keywords": ["flat sale poster", "property banner", "प्रॉपर्टी पोस्टर", "फ्लॅट जाहिरात"]
           },
           {
             "id": "87",
@@ -15339,7 +15816,9 @@
             "official_fee": "Extra at actual",
             "turnaround": "Timing confirmed after review",
             "documents": "Project/property details + images",
-            "notes": ""
+            "notes": "",
+            "typicalTime": "2–4 working days",
+            "keywords": ["property brochure", "project presentation", "प्रॉपर्टी ब्रोशर"]
           },
           {
             "id": "88",
@@ -15352,7 +15831,9 @@
             "official_fee": "Extra at actual",
             "turnaround": "Timing confirmed after review",
             "documents": "Seller KYC, GST if applicable, bank and business details",
-            "notes": ""
+            "notes": "",
+            "typicalTime": "24–48 hrs (setup); marketplace approval varies",
+            "keywords": ["amazon seller", "amazon var vikri", "अमेझॉन सेलर", "ऑनलाइन दुकान"]
           },
           {
             "id": "89",
@@ -15365,7 +15846,9 @@
             "official_fee": "Extra at actual",
             "turnaround": "Timing confirmed after review",
             "documents": "Seller KYC, GST if applicable, bank and business details",
-            "notes": ""
+            "notes": "",
+            "typicalTime": "24–48 hrs (setup); marketplace approval varies",
+            "keywords": ["flipkart seller", "flipkart var vikri", "फ्लिपकार्ट सेलर"]
           },
           {
             "id": "90",
@@ -15378,11 +15861,13 @@
             "official_fee": "Extra at actual",
             "turnaround": "Timing confirmed after review",
             "documents": "Seller KYC + bank/business details",
-            "notes": ""
+            "notes": "",
+            "typicalTime": "24–48 hrs (setup); marketplace approval varies",
+            "keywords": ["meesho seller", "meesho var vikri", "मीशो सेलर"]
           },
           {
             "id": "91",
-            "name": "Marketplace product listing \u2013 basic",
+            "name": "Marketplace product listing – basic",
             "category": "E-commerce & Import-Export",
             "category_slug": "ecommerce",
             "category_name": "E-commerce & Sellers",
@@ -15391,7 +15876,9 @@
             "official_fee": "Extra at actual",
             "turnaround": "Timing confirmed after review",
             "documents": "Product title/specs/photos/price",
-            "notes": ""
+            "notes": "",
+            "typicalTime": "24 hrs",
+            "keywords": ["product listing", "saman online dalna", "प्रॉडक्ट लिस्टिंग"]
           },
           {
             "id": "92",
@@ -15404,7 +15891,13 @@
             "official_fee": "Extra at actual",
             "turnaround": "Timing confirmed after review",
             "documents": "Product details + keywords + photos",
-            "notes": ""
+            "notes": "",
+            "typicalTime": "24–48 hrs",
+            "keywords": [
+              "seo product listing",
+              "online vikri optimization",
+              "प्रॉडक्ट लिस्टिंग सुधार"
+            ]
           },
           {
             "id": "93",
@@ -15417,7 +15910,9 @@
             "official_fee": "Extra at actual",
             "turnaround": "Timing confirmed after review",
             "documents": "Up to 10 products",
-            "notes": ""
+            "notes": "",
+            "typicalTime": "2–4 working days",
+            "keywords": ["10 product listing", "seller listing package", "विक्रेता लिस्टिंग पॅकेज"]
           },
           {
             "id": "94",
@@ -15430,7 +15925,9 @@
             "official_fee": "Extra at actual",
             "turnaround": "Timing confirmed after review",
             "documents": "Products, prices, photos, logo",
-            "notes": ""
+            "notes": "",
+            "typicalTime": "2–3 working days",
+            "keywords": ["product catalogue", "rate list pdf", "प्रॉडक्ट कॅटलॉग"]
           },
           {
             "id": "95",
@@ -15443,7 +15940,9 @@
             "official_fee": "Extra at actual",
             "turnaround": "Timing confirmed after review",
             "documents": "Product photo",
-            "notes": ""
+            "notes": "",
+            "typicalTime": "Same day / 24 hrs",
+            "keywords": ["photo background white", "product photo edit", "फोटो बॅकग्राउंड सफेद"]
           },
           {
             "id": "96",
@@ -15456,7 +15955,9 @@
             "official_fee": "Extra at actual",
             "turnaround": "Timing confirmed after review",
             "documents": "Business/export details",
-            "notes": ""
+            "notes": "",
+            "typicalTime": "24–48 hrs",
+            "keywords": ["export quotation", "proforma invoice", "निर्यात कोटेशन"]
           },
           {
             "id": "97",
@@ -15469,7 +15970,9 @@
             "official_fee": "Extra at actual",
             "turnaround": "Timing confirmed after review",
             "documents": "Business/KYC/bank/product details",
-            "notes": "Includes assistance bundle; statutory fees extra."
+            "notes": "Includes assistance bundle; statutory fees extra.",
+            "typicalTime": "5–7 working days (doc prep & filings)",
+            "keywords": ["import export setup", "aayat niryat package", "आयात निर्यात पॅकेज"]
           },
           {
             "id": "98",
@@ -15482,7 +15985,9 @@
             "official_fee": "Extra at actual",
             "turnaround": "Timing confirmed after review",
             "documents": "Aadhaar/academic details",
-            "notes": ""
+            "notes": "",
+            "typicalTime": "Same day (15–30 mins)",
+            "keywords": ["abc id", "apaar id", "vidyarthi id", "एबीसी आयडी", "विद्यार्थी आयडी"]
           },
           {
             "id": "99",
@@ -15495,7 +16000,9 @@
             "official_fee": "Extra at actual",
             "turnaround": "Timing confirmed after review",
             "documents": "Student documents + preferences",
-            "notes": ""
+            "notes": "",
+            "typicalTime": "Same day / 24 hrs",
+            "keywords": ["11vi admission", "fyjc form", "अकरावी प्रवेश फॉर्म", "11वीं एडमिशन"]
           },
           {
             "id": "100",
@@ -15508,7 +16015,9 @@
             "official_fee": "Extra at actual",
             "turnaround": "Timing confirmed after review",
             "documents": "Student/academic documents",
-            "notes": ""
+            "notes": "",
+            "typicalTime": "Same day / 24 hrs",
+            "keywords": ["mumbai university form", "mu admission", "मुंबई विद्यापीठ फॉर्म"]
           },
           {
             "id": "101",
@@ -15521,7 +16030,9 @@
             "official_fee": "Extra at actual",
             "turnaround": "Timing confirmed after review",
             "documents": "Student/academic documents",
-            "notes": ""
+            "notes": "",
+            "typicalTime": "Same day / 24 hrs",
+            "keywords": ["college form", "admission form bharna", "कॉलेज प्रवेश फॉर्म"]
           },
           {
             "id": "102",
@@ -15534,7 +16045,15 @@
             "official_fee": "Extra at actual",
             "turnaround": "Timing confirmed after review",
             "documents": "Student + income/category/bank documents",
-            "notes": ""
+            "notes": "",
+            "typicalTime": "24–48 hrs",
+            "keywords": [
+              "scholarship form",
+              "mahadbt",
+              "shishyavrutti",
+              "शिष्यवृत्ती फॉर्म",
+              "छात्रवृत्ति"
+            ]
           },
           {
             "id": "103",
@@ -15547,7 +16066,15 @@
             "official_fee": "Extra at actual",
             "turnaround": "Timing confirmed after review",
             "documents": "Applicant documents + photo/signature",
-            "notes": ""
+            "notes": "",
+            "typicalTime": "Same day / 24 hrs",
+            "keywords": [
+              "exam form",
+              "pariksha form",
+              "spardha pariksha",
+              "परीक्षा फॉर्म",
+              "प्रतियोगी परीक्षा"
+            ]
           },
           {
             "id": "104",
@@ -15560,7 +16087,9 @@
             "official_fee": "Extra at actual",
             "turnaround": "Timing confirmed after review",
             "documents": "Applicant documents",
-            "notes": ""
+            "notes": "",
+            "typicalTime": "Same day / 24 hrs",
+            "keywords": ["sarkari naukri form", "bharti form", "सरकारी नोकरी फॉर्म", "सरकारी नौकरी"]
           },
           {
             "id": "105",
@@ -15573,7 +16102,9 @@
             "official_fee": "Extra at actual",
             "turnaround": "Timing confirmed after review",
             "documents": "Resume + application information",
-            "notes": ""
+            "notes": "",
+            "typicalTime": "Same day / 24 hrs",
+            "keywords": ["private job form", "naukri arj", "खाजगी नोकरी अर्ज", "प्राइवेट जॉब"]
           },
           {
             "id": "106",
@@ -15586,7 +16117,9 @@
             "official_fee": "Extra at actual",
             "turnaround": "Timing confirmed after review",
             "documents": "Career/education/work details",
-            "notes": ""
+            "notes": "",
+            "typicalTime": "24 hrs",
+            "keywords": ["biodata", "sada resume", "cv banvana", "बायोडाटा", "रेझ्युमे"]
           },
           {
             "id": "107",
@@ -15599,7 +16132,9 @@
             "official_fee": "Extra at actual",
             "turnaround": "Timing confirmed after review",
             "documents": "Career/education/work details",
-            "notes": ""
+            "notes": "",
+            "typicalTime": "24–48 hrs",
+            "keywords": ["professional resume", "naukri cv", "प्रोफेशनल रेझ्युमे"]
           },
           {
             "id": "108",
@@ -15612,7 +16147,9 @@
             "official_fee": "Extra at actual",
             "turnaround": "Timing confirmed after review",
             "documents": "Target role + career details",
-            "notes": ""
+            "notes": "",
+            "typicalTime": "24–48 hrs",
+            "keywords": ["ats resume", "modern cv", "एटीएस रेझ्युमे"]
           },
           {
             "id": "109",
@@ -15625,7 +16162,9 @@
             "official_fee": "Extra at actual",
             "turnaround": "Timing confirmed after review",
             "documents": "Target role + career details",
-            "notes": ""
+            "notes": "",
+            "typicalTime": "24–48 hrs",
+            "keywords": ["resume cover letter", "arj patra", "रेझ्युमे कव्हर लेटर"]
           },
           {
             "id": "110",
@@ -15638,7 +16177,9 @@
             "official_fee": "Extra at actual",
             "turnaround": "Timing confirmed after review",
             "documents": "Current profile + career details",
-            "notes": ""
+            "notes": "",
+            "typicalTime": "24–48 hrs",
+            "keywords": ["linkedin profile", "naukri profile", "लिंक्डइन प्रोफाईल"]
           },
           {
             "id": "111",
@@ -15651,7 +16192,9 @@
             "official_fee": "Extra at actual",
             "turnaround": "Timing confirmed after review",
             "documents": "Career details + target roles",
-            "notes": ""
+            "notes": "",
+            "typicalTime": "2–3 working days",
+            "keywords": ["resume linkedin package", "career package", "रेझ्युमे लिंक्डइन"]
           },
           {
             "id": "112",
@@ -15664,7 +16207,9 @@
             "official_fee": "Extra at actual",
             "turnaround": "Timing confirmed after review",
             "documents": "Course/university/background details",
-            "notes": ""
+            "notes": "",
+            "typicalTime": "2–3 working days",
+            "keywords": ["sop writing", "scholarship nibandh", "निबंध लेखन", "एसओपी"]
           },
           {
             "id": "113",
@@ -15677,7 +16222,15 @@
             "official_fee": "Extra at actual",
             "turnaround": "Timing confirmed after review",
             "documents": "Documents + portal specifications",
-            "notes": ""
+            "notes": "",
+            "typicalTime": "Same day (15–30 mins)",
+            "keywords": [
+              "photo resize",
+              "form upload scan",
+              "pdf size kam karna",
+              "फोटो साईझ",
+              "डॉक्युमेंट स्कॅन"
+            ]
           },
           {
             "id": "114",
@@ -15690,7 +16243,9 @@
             "official_fee": "Extra at actual",
             "turnaround": "Timing confirmed after review",
             "documents": "Offer/text/logo/photos",
-            "notes": ""
+            "notes": "",
+            "typicalTime": "24 hrs",
+            "keywords": ["poster design", "jahirat banner", "पोस्टर डिझाईन", "बैनर"]
           },
           {
             "id": "115",
@@ -15703,7 +16258,9 @@
             "official_fee": "Extra at actual",
             "turnaround": "Timing confirmed after review",
             "documents": "Offer/text/logo/photos",
-            "notes": ""
+            "notes": "",
+            "typicalTime": "24–48 hrs",
+            "keywords": ["premium poster", "social media design", "प्रीमियम पोस्टर"]
           },
           {
             "id": "116",
@@ -15716,7 +16273,9 @@
             "official_fee": "Extra at actual",
             "turnaround": "Timing confirmed after review",
             "documents": "Business details/logo",
-            "notes": ""
+            "notes": "",
+            "typicalTime": "Same day / 24 hrs",
+            "keywords": ["san post", "tyohar poster", "festival post", "सण पोस्टर", "त्योहार पोस्ट"]
           },
           {
             "id": "117",
@@ -15729,7 +16288,9 @@
             "official_fee": "Extra at actual",
             "turnaround": "Timing confirmed after review",
             "documents": "Business/contact details",
-            "notes": ""
+            "notes": "",
+            "typicalTime": "24–48 hrs",
+            "keywords": ["visiting card", "business card design", "व्हिजिटिंग कार्ड"]
           },
           {
             "id": "118",
@@ -15742,7 +16303,9 @@
             "official_fee": "Extra at actual",
             "turnaround": "Timing confirmed after review",
             "documents": "Business/contact details",
-            "notes": ""
+            "notes": "",
+            "typicalTime": "24–48 hrs",
+            "keywords": ["letterhead design", "pad design", "लेटरहेड डिझाईन"]
           },
           {
             "id": "119",
@@ -15755,7 +16318,9 @@
             "official_fee": "Extra at actual",
             "turnaround": "Timing confirmed after review",
             "documents": "Business fields + branding",
-            "notes": ""
+            "notes": "",
+            "typicalTime": "24–48 hrs",
+            "keywords": ["bill book design", "invoice challan", "बिल बुक डिझाईन", "इनव्हॉइस"]
           },
           {
             "id": "120",
@@ -15768,7 +16333,15 @@
             "official_fee": "Extra at actual",
             "turnaround": "Timing confirmed after review",
             "documents": "Size + business details + logo",
-            "notes": ""
+            "notes": "",
+            "typicalTime": "24–48 hrs",
+            "keywords": [
+              "dukan board",
+              "banner design",
+              "flex board",
+              "दुकान बोर्ड",
+              "फ्लेक्स बॅनर"
+            ]
           },
           {
             "id": "121",
@@ -15781,7 +16354,9 @@
             "official_fee": "Extra at actual",
             "turnaround": "Timing confirmed after review",
             "documents": "Business name + preferences",
-            "notes": ""
+            "notes": "",
+            "typicalTime": "2–3 working days",
+            "keywords": ["logo design", "dukan logo", "लोगो डिझाईन"]
           },
           {
             "id": "122",
@@ -15794,7 +16369,9 @@
             "official_fee": "Extra at actual",
             "turnaround": "Timing confirmed after review",
             "documents": "Business name + preferences",
-            "notes": ""
+            "notes": "",
+            "typicalTime": "3–5 working days",
+            "keywords": ["brand kit", "logo design package", "लोगो ब्रँड किट"]
           },
           {
             "id": "123",
@@ -15807,7 +16384,9 @@
             "official_fee": "Extra at actual",
             "turnaround": "Timing confirmed after review",
             "documents": "Business content + photos",
-            "notes": ""
+            "notes": "",
+            "typicalTime": "2–4 working days",
+            "keywords": ["brochure design", "pamphlet design", "माहिती पत्रक", "ब्रोशर"]
           },
           {
             "id": "124",
@@ -15820,7 +16399,9 @@
             "official_fee": "Extra at actual",
             "turnaround": "Timing confirmed after review",
             "documents": "Business details + services + photos",
-            "notes": ""
+            "notes": "",
+            "typicalTime": "3–5 working days",
+            "keywords": ["company profile", "vyavasay parichay", "कंपनी प्रोफाईल"]
           },
           {
             "id": "125",
@@ -15833,7 +16414,9 @@
             "official_fee": "Extra at actual",
             "turnaround": "Timing confirmed after review",
             "documents": "Proposal objective + business details",
-            "notes": ""
+            "notes": "",
+            "typicalTime": "2–4 working days",
+            "keywords": ["business proposal", "vyavasay prastav", "व्यवसाय प्रस्ताव"]
           },
           {
             "id": "126",
@@ -15846,7 +16429,9 @@
             "official_fee": "Extra at actual",
             "turnaround": "Timing confirmed after review",
             "documents": "Business details + products/services",
-            "notes": ""
+            "notes": "",
+            "typicalTime": "24–48 hrs",
+            "keywords": ["whatsapp business", "whatsapp catalogue", "व्हॉट्सअॅप बिझनेस"]
           },
           {
             "id": "127",
@@ -15859,7 +16444,14 @@
             "official_fee": "Extra at actual",
             "turnaround": "Timing confirmed after review",
             "documents": "Business details + verification access",
-            "notes": ""
+            "notes": "",
+            "typicalTime": "24–48 hrs (setup); Google verification varies",
+            "keywords": [
+              "google map listing",
+              "dukan google var",
+              "गूगल बिझनेस प्रोफाईल",
+              "गूगल मॅप"
+            ]
           },
           {
             "id": "128",
@@ -15872,7 +16464,9 @@
             "official_fee": "Extra at actual",
             "turnaround": "Timing confirmed after review",
             "documents": "Business details + branding",
-            "notes": ""
+            "notes": "",
+            "typicalTime": "24–48 hrs",
+            "keywords": ["facebook instagram page", "social media page", "फेसबुक इन्स्टाग्राम पेज"]
           },
           {
             "id": "129",
@@ -15885,7 +16479,9 @@
             "official_fee": "Extra at actual",
             "turnaround": "Timing confirmed after review",
             "documents": "Business content + domain/hosting separate",
-            "notes": ""
+            "notes": "",
+            "typicalTime": "3–5 working days",
+            "keywords": ["website banana", "1 page website", "वेबसाईट बनवणे"]
           },
           {
             "id": "130",
@@ -15898,7 +16494,9 @@
             "official_fee": "Extra at actual",
             "turnaround": "Timing confirmed after review",
             "documents": "Scope + content + hosting/domain separate",
-            "notes": ""
+            "notes": "",
+            "typicalTime": "7–14 working days",
+            "keywords": ["multi page website", "business website", "कंपनी वेबसाईट"]
           },
           {
             "id": "131",
@@ -15911,11 +16509,13 @@
             "official_fee": "Extra at actual",
             "turnaround": "Timing confirmed after review",
             "documents": "Logo/visiting card/Google/WhatsApp/basic creatives",
-            "notes": ""
+            "notes": "",
+            "typicalTime": "5–7 working days",
+            "keywords": ["digital starter package", "dukan online kit", "डिजिटल बिझनेस पॅकेज"]
           },
           {
             "id": "132",
-            "name": "Monthly social media content \u2013 12 creatives",
+            "name": "Monthly social media content – 12 creatives",
             "category": "Design & Business Growth",
             "category_slug": "design",
             "category_name": "Design & Branding",
@@ -15924,7 +16524,9 @@
             "official_fee": "Extra at actual",
             "turnaround": "Timing confirmed after review",
             "documents": "Monthly offers/content plan",
-            "notes": ""
+            "notes": "",
+            "typicalTime": "Monthly delivery (first post in 48 hrs)",
+            "keywords": ["monthly social media", "12 poster package", "मासिक सोशल मीडिया"]
           },
           {
             "id": "133",
@@ -15937,7 +16539,9 @@
             "official_fee": "Extra at actual",
             "turnaround": "Timing confirmed after review",
             "documents": "Business need + source information",
-            "notes": ""
+            "notes": "",
+            "typicalTime": "Same day / 24 hrs",
+            "keywords": ["ai documentation", "smart document help", "एआय दस्तऐवज मदत"]
           },
           {
             "id": "134",
@@ -15950,7 +16554,14 @@
             "official_fee": "Included in print rate",
             "turnaround": "Instant / same-day pickup",
             "documents": "PDF, Word, or image file via WhatsApp / USB + Page count & paper preference",
-            "notes": ""
+            "notes": "",
+            "keywords": [
+              "black white print",
+              "sada print",
+              "printout",
+              "ब्लॅक अँड व्हाईट प्रिंट",
+              "प्रिंटआउट"
+            ]
           },
           {
             "id": "135",
@@ -15963,7 +16574,8 @@
             "official_fee": "Included in print rate",
             "turnaround": "Instant / same-day pickup",
             "documents": "PDF, Word, or image file via WhatsApp / USB + Colour print layout preference",
-            "notes": ""
+            "notes": "",
+            "keywords": ["colour print", "rangin print", "कलर प्रिंट", "रंगीन प्रिंट"]
           },
           {
             "id": "136",
@@ -15976,7 +16588,8 @@
             "official_fee": "Included in print rate",
             "turnaround": "Instant walk-in pickup",
             "documents": "Original document pages to copy + Single or double-sided preference",
-            "notes": ""
+            "notes": "",
+            "keywords": ["xerox", "photocopy", "jherox", "झेरॉक्स", "फोटोकॉपी"]
           },
           {
             "id": "137",
@@ -15989,7 +16602,8 @@
             "official_fee": "Included in print rate",
             "turnaround": "Instant walk-in pickup",
             "documents": "Original colour document or ID + Single or double-sided preference",
-            "notes": ""
+            "notes": "",
+            "keywords": ["colour xerox", "rangin photocopy", "कलर झेरॉक्स", "रंगीन फोटोकॉपी"]
           },
           {
             "id": "138",
@@ -16002,7 +16616,8 @@
             "official_fee": "Included in print rate",
             "turnaround": "Instant / same-day pickup",
             "documents": "Original physical document + Preferred output format (PDF or JPEG)",
-            "notes": ""
+            "notes": "",
+            "keywords": ["scan karna", "document scan", "स्कॅन करणे"]
           },
           {
             "id": "139",
@@ -16015,7 +16630,8 @@
             "official_fee": "Included in print rate",
             "turnaround": "Instant / same-day delivery",
             "documents": "Original physical document + Recipient email ID or WhatsApp number",
-            "notes": ""
+            "notes": "",
+            "keywords": ["scan email whatsapp", "pdf pathavna", "स्कॅन ईमेल व्हॉट्सअॅप"]
           },
           {
             "id": "140",
@@ -16028,7 +16644,8 @@
             "official_fee": "Included in print rate",
             "turnaround": "Instant / same-day pickup",
             "documents": "A4 certificate or document sheet + Matte or glossy pouch preference",
-            "notes": ""
+            "notes": "",
+            "keywords": ["a4 lamination", "lamination", "लॅमिनेशन"]
           },
           {
             "id": "141",
@@ -16041,20 +16658,22 @@
             "official_fee": "Included in print rate",
             "turnaround": "Same-day pickup",
             "documents": "A3 sheet, chart, or certificate + Glossy thermal pouch finish",
-            "notes": ""
+            "notes": "",
+            "keywords": ["a3 lamination", "motha lamination", "मोठे लॅमिनेशन"]
           },
           {
             "id": "142",
-            "name": "Passport photo \u2013 8 copies",
+            "name": "Passport photo – 8 copies",
             "category": "Printing, Photo & Office Services",
             "category_slug": "printing",
             "category_name": "Printing & Xerox",
             "charge": "80",
             "price_type": "Per set",
             "official_fee": "Included in print rate",
-            "turnaround": "Same-day pickup (10\u201320 mins)",
+            "turnaround": "Same-day pickup (10–20 mins)",
             "documents": "Clear portrait photo or walk-in capture + Print size requirement",
-            "notes": ""
+            "notes": "",
+            "keywords": ["passport photo", "8 photo print", "पासपोर्ट फोटो"]
           },
           {
             "id": "143",
@@ -16065,9 +16684,10 @@
             "charge": "50",
             "price_type": "Per photo",
             "official_fee": "Included in print rate",
-            "turnaround": "Same-day pickup (15\u201330 mins)",
+            "turnaround": "Same-day pickup (15–30 mins)",
             "documents": "Portrait photo file via WhatsApp + Target dimensions or portal pixel limit",
-            "notes": ""
+            "notes": "",
+            "keywords": ["photo editing", "id photo edit", "पासपोर्ट फोटो एडिट"]
           },
           {
             "id": "144",
@@ -16080,11 +16700,12 @@
             "official_fee": "Included in print rate",
             "turnaround": "Same-day / 24 hr turnaround",
             "documents": "High-resolution portrait photo + Required background colour (white or blue)",
-            "notes": ""
+            "notes": "",
+            "keywords": ["photo background change", "background safai", "फोटो बॅकग्राउंड बदल"]
           },
           {
             "id": "145",
-            "name": "Old photo restoration \u2013 basic",
+            "name": "Old photo restoration – basic",
             "category": "Printing, Photo & Office Services",
             "category_slug": "printing",
             "category_name": "Printing & Xerox",
@@ -16093,7 +16714,8 @@
             "official_fee": "Included in print rate",
             "turnaround": "Same-day / 24 hr turnaround",
             "documents": "Scanned or photographed old print + Notes on creases or spots to fix",
-            "notes": ""
+            "notes": "",
+            "keywords": ["juna photo sudharna", "old photo repair", "जुना फोटो दुरुस्ती"]
           },
           {
             "id": "146",
@@ -16104,9 +16726,10 @@
             "charge": "500",
             "price_type": "Starting from",
             "official_fee": "Included in print rate",
-            "turnaround": "1\u20132 working days",
+            "turnaround": "1–2 working days",
             "documents": "High-DPI scan of damaged photo + Colour or print size instructions",
-            "notes": ""
+            "notes": "",
+            "keywords": ["kharab photo restoration", "photo marammat", "जुना फोटो पुनर्संचयन"]
           },
           {
             "id": "147",
@@ -16117,9 +16740,10 @@
             "charge": "500",
             "price_type": "Starting from",
             "official_fee": "Included in print rate",
-            "turnaround": "1\u20132 working days",
+            "turnaround": "1–2 working days",
             "documents": "Individual portrait photos + Desired arrangement and frame print size",
-            "notes": ""
+            "notes": "",
+            "keywords": ["family photo jodo", "photo mix", "कौटुंबिक फोटो एडिट"]
           },
           {
             "id": "148",
@@ -16132,7 +16756,8 @@
             "official_fee": "Included in print rate",
             "turnaround": "Same-day / 24 hr turnaround",
             "documents": "Selected photos via WhatsApp + Orientation and print/frame size",
-            "notes": ""
+            "notes": "",
+            "keywords": ["photo collage", "photo frame design", "फोटो कोलाज"]
           },
           {
             "id": "149",
@@ -16145,11 +16770,18 @@
             "official_fee": "Included in print rate",
             "turnaround": "Same-day pickup",
             "documents": "Digital ID PDF or design file + Single or double-sided print choice",
-            "notes": ""
+            "notes": "",
+            "keywords": [
+              "pvc card print",
+              "smart card print",
+              "plastic id card",
+              "पीव्हीसी कार्ड",
+              "प्लास्टिक आयडी"
+            ]
           },
           {
             "id": "150",
-            "name": "Employee ID card \u2013 first card with design",
+            "name": "Employee ID card – first card with design",
             "category": "Printing, Photo & Office Services",
             "category_slug": "printing",
             "category_name": "Printing & Xerox",
@@ -16158,7 +16790,8 @@
             "official_fee": "Included in print rate",
             "turnaround": "Same-day / 24 hr turnaround",
             "documents": "Employee photo, Name & designation details, Company logo & brand colours",
-            "notes": ""
+            "notes": "",
+            "keywords": ["employee id card", "karmchari card", "कर्मचारी आयडी कार्ड"]
           },
           {
             "id": "151",
@@ -16171,11 +16804,12 @@
             "official_fee": "Included in print rate",
             "turnaround": "Same-day pickup",
             "documents": "Approved ID card template + New staff photo & details",
-            "notes": ""
+            "notes": "",
+            "keywords": ["extra id card", "duplicate employee card", "अतिरिक्त आयडी कार्ड"]
           },
           {
             "id": "152",
-            "name": "Document typing \u2013 English/Hindi/Marathi",
+            "name": "Document typing – English/Hindi/Marathi",
             "category": "Printing, Photo & Office Services",
             "category_slug": "printing",
             "category_name": "Printing & Xerox",
@@ -16184,7 +16818,14 @@
             "official_fee": "Included in print rate",
             "turnaround": "Same-day / 24 hr turnaround",
             "documents": "Handwritten draft or reference copy + Language choice (English, Hindi, or Marathi)",
-            "notes": ""
+            "notes": "",
+            "keywords": [
+              "marathi typing",
+              "hindi typing",
+              "english typing",
+              "मराठी टायपिंग",
+              "हिंदी टायपिंग"
+            ]
           },
           {
             "id": "153",
@@ -16197,7 +16838,68 @@
             "official_fee": "Included in print rate",
             "turnaround": "Instant / same-day pickup",
             "documents": "Source PDF or image files + Required page order or target KB size limit",
-            "notes": ""
+            "notes": "",
+            "keywords": [
+              "pdf jodo",
+              "pdf compress",
+              "pdf size kam",
+              "पीडीएफ मर्ज",
+              "पीडीएफ कॉम्प्रेस"
+            ]
+          }
+        ],
+        "faqs": [
+          {
+            "question": "What is Sarathi Digital Seva Kendra and what services do you provide?",
+            "answer": "Sarathi Digital Seva Kendra is a digital facilitation centre based on Navghar Road (Chandan Park), Bhayander East. We assist citizens, students, and businesses with online government applications (PAN, Aadhaar appointment guidance, Voter ID), business compliance (Udyam MSME, Gumasta, GST, FSSAI), healthcare and property documentation (FDA drug licences, MahaRERA), resume drafting, online admissions, and high-quality printing, scanning, and lamination."
+          },
+          {
+            "question": "Are government or portal fees included in the prices shown?",
+            "answer": "No. Our displayed rates are strictly for our professional digital assistance, verification, document formatting, and submission. Government statutory fees (such as PAN official fees, GST challans, FoSCoS portal fees, MahaRERA statutory fees, and stamp duties) are charged extra at exact actuals, with official receipts provided."
+          },
+          {
+            "question": "Can I submit documents via WhatsApp without visiting in person?",
+            "answer": "Yes. For most services (PAN applications, GST amendments, Udyam registration, resume creation, print jobs, and online college forms), you can send clear photos or PDF documents directly to our verified WhatsApp number (+91 83697 04457). We process your application and send you the acknowledgement slip digitally."
+          },
+          {
+            "question": "Is government Udyam registration free? Why do you charge?",
+            "answer": "Yes, the Ministry of MSME portal (udyamregistration.gov.in) provides free registration. We do not charge for the government certificate itself. Our fee of ₹300 is solely for guided digital assistance: validating business NIC codes, organizing Aadhaar/PAN details, formatting enterprise information, and checking details before portal submission."
+          },
+          {
+            "question": "Do you guarantee approval for FDA drug licences or FSSAI licences?",
+            "answer": "No agency can legally guarantee approval. We provide comprehensive documentation preparation, checklist verification, and portal application assistance. The statutory authority (such as Maharashtra FDA or FoSCoS) conducts verification and inspection to determine eligibility and grant approval."
+          },
+          {
+            "question": "What is the turnaround time for PAN card applications?",
+            "answer": "Timing depends on document readiness, portal availability, and processing by the issuing authority. Our desk will explain the expected steps after reviewing your documents. Please use the official acknowledgment to check progress after submission."
+          },
+          {
+            "question": "Do you serve nearby areas like Chandan Park, Indralok, and Jesal Park?",
+            "answer": "Yes. Our physical centre is located at Shop No. 14, Subbalaxmi Sadan on Navghar Road in Chandan Park. We actively assist residents, students, and businesses from Chandan Park, Indralok (Phases 1 to 6), Jesal Park, Navghar Village, Goddev, Cabin Road, Station Road, and across Mira-Bhayandar through walk-ins or our dedicated WhatsApp desk."
+          },
+          {
+            "question": "How fast can I get a Shop Act (Gumasta) or FSSAI food license?",
+            "answer": "Most basic registrations—such as Maharashtra Shop Act Intimation (Gumasta for under 10 employees) and Udyam MSME—are typically completed within 24 to 48 hours once all required documents (Aadhaar, PAN, electricity bill, rent agreement/ownership proof) are verified. FSSAI food safety registrations are submitted immediately upon verification, and we provide you with the application reference number and tracking slip on the same day."
+          },
+          {
+            "question": "Do you provide high-speed printing, xerox, and PVC card printing?",
+            "answer": "Yes. We offer crisp black & white (₹3/page) and full-colour (₹10/page) laser printing, high-speed photocopying, document scanning, A4/A3 heat lamination, and PVC-style ID card printing with immediate same-day delivery."
+          },
+          {
+            "question": "What are your centre opening hours and Sunday availability?",
+            "answer": "Sarathi Digital Seva Kendra is open Monday to Saturday from 9:30 AM to 8:30 PM at Shop No. 14, Subbalaxmi Sadan, inside Neelkanth Stationery, Navghar Road, Chandan Park, Bhayander East. Sunday visits are available by prior appointment via WhatsApp or phone (+91 83697 04457)."
+          },
+          {
+            "question": "What payment methods do you accept?",
+            "answer": "We accept Cash, UPI, Credit Cards, and Debit Cards in INR at our Navghar Road desk."
+          },
+          {
+            "question": "Do you provide assistance and typing in Hindi and Marathi?",
+            "answer": "Yes. Our desk provides guidance in English, Hindi, and Marathi, and we also offer document typing services in English, Hindi, and Marathi."
+          },
+          {
+            "question": "How can I check the status of my submitted application?",
+            "answer": "Use the official acknowledgement or reference number provided after submission on the respective government portal. You can also send your reference number to our WhatsApp desk (+91 83697 04457) for staff-assisted status guidance."
           }
         ]
       }
