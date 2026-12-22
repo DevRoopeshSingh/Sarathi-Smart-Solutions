@@ -159,7 +159,7 @@ test("checklists, cross-page service preselection, and FAQs remain functional", 
   await page.locator("#popular .seva-btn-details").first().click();
   await page.locator(".seva-doc-cb").first().check();
   await expect(page.locator("#checklist-counter")).toHaveText("1 of 2 documents ready");
-  expect(await message(page.locator("#modal-wa-btn"))).toContain("₹250");
+  expect(await message(page.locator("#modal-wa-btn"))).toContain("₹300");
   await page.keyboard.press("Escape");
   await expect(page.locator("#seva-detail-modal")).not.toBeVisible();
 
@@ -207,7 +207,7 @@ for (const mode of ["walk-in", "online-wa"]) {
     const text = await message(page.locator("#confirm-wa-btn"));
     for (const part of [
       "New PAN application assistance",
-      "₹250",
+      "₹300",
       "QA Customer",
       "+919876543210",
       "Please check my documents & explain the fees.",

@@ -1527,7 +1527,7 @@ sections_bundle_html = f"""
                 <span class="seva-faq-toggle" aria-hidden="true">+</span>
               </summary>
               <div class="seva-faq-answer">
-                <p>Yes, the Ministry of MSME portal (udyamregistration.gov.in) provides free registration. We do not charge for the government certificate itself. Our fee of ₹300 is solely for guided digital assistance: validating business NIC codes, organizing Aadhaar/PAN details, formatting enterprise information, and checking details before portal submission.</p>
+                <p>Yes, the Ministry of MSME portal (udyamregistration.gov.in) provides free registration. We do not charge for the government certificate itself. Our fee of ₹450 is solely for guided digital assistance: validating business NIC codes, organizing Aadhaar/PAN details, formatting enterprise information, and checking details before portal submission.</p>
               </div>
             </details>
 
@@ -2036,21 +2036,21 @@ SEO_LANDING_PAGES = [
             {
                 "tag": "Revenue & Tahsildar Filing",
                 "title": "Income Certificate Assistance",
-                "desc": "Assistance fee ₹250 (govt/statutory fee extra at actuals). Document check for salary/income proofs, self-declaration formatting, and portal upload.",
+                "desc": "Assistance fee ₹350 (govt/statutory fee extra at actuals). Document check for salary/income proofs, self-declaration formatting, and portal upload.",
                 "points": ["Income Tax Return / Form 16 / employer letter or affidavit prep", "Aadhaar, Ration Card & electricity bill scan formatting", "Portal receipt & acknowledgement printout at the counter"],
                 "service_id": "17",
             },
             {
                 "tag": "Residence & Education",
                 "title": "Age, Nationality & Domicile",
-                "desc": "Domicile (₹300) or combined Age, Nationality & Domicile (₹350) assistance with 15-year Maharashtra residence proof compilation.",
+                "desc": "Domicile (₹400) or combined Age, Nationality & Domicile (₹450) assistance with 15-year Maharashtra residence proof compilation.",
                 "points": ["Birth certificate, school leaving (LC) & SSC marksheet scans", "Ration card, rent agreement / tax receipt or utility bills", "Pre-submission verification to avoid Tahsildar query returns"],
                 "service_id": "19",
             },
             {
                 "tag": "Reservation & Scholarships",
                 "title": "Caste & Non-Creamy Layer (NCL)",
-                "desc": "Caste Certificate (₹400) & Non-Creamy Layer Certificate (₹450) filing preparation with family genealogy & revenue proof scanning.",
+                "desc": "Caste Certificate (₹550) & Non-Creamy Layer Certificate (₹600) filing preparation with family genealogy & revenue proof scanning.",
                 "points": ["Father/relative caste proof, old school records & 7/12 or revenue extract", "3-year income proof set for Non-Creamy Layer submissions", "PDF compression to exact Aaple Sarkar KB/DPI specifications"],
                 "service_id": "21",
             },
@@ -2065,7 +2065,7 @@ SEO_LANDING_PAGES = [
         "faqs": [
             (
                 "How much are the charges for Income, Domicile or Caste certificate assistance?",
-                "Assistance charges are transparent and quoted upfront (e.g., Income Certificate ₹250, Domicile ₹300, Age/Nationality/Domicile ₹350, Caste ₹400, Non-Creamy Layer ₹450). Official Aaple Sarkar portal/stamp/affidavit fees are payable separately at actuals with official receipts.",
+                "Assistance charges are transparent and quoted upfront (e.g., Income Certificate ₹350, Domicile ₹400, Age/Nationality/Domicile ₹450, Caste ₹550, Non-Creamy Layer ₹600). Official Aaple Sarkar portal/stamp/affidavit fees are payable separately at actuals with official receipts.",
             ),
             (
                 "Can you handle scanning, PDF resizing, and self-declaration printouts together?",
@@ -2093,21 +2093,21 @@ SEO_LANDING_PAGES = [
             {
                 "tag": "Rajpatra Publication Prep",
                 "title": "Maharashtra Gazette Name Change",
-                "desc": "Complete Gazette documentation package starting from ₹1,500 (government publication, notary & newspaper fees extra at actuals).",
+                "desc": "Complete Gazette documentation package starting from ₹2,200 (government publication, notary & newspaper fees extra at actuals).",
                 "points": ["DGPS portal registration & applicant proforma preparation", "Post-marriage, spelling correction & surname change support", "Digital tracking printout & Gazette PDF printing/lamination"],
                 "service_id": "23",
             },
             {
                 "tag": "Drafting & Printout",
                 "title": "Name, Gap & General Affidavits",
-                "desc": "Name change affidavit (₹400), educational gap affidavit (₹400), or general affidavit drafting (starting ₹300); stamp paper & notary charges extra.",
+                "desc": "Name change affidavit (₹500), educational gap affidavit (₹500), or general affidavit drafting (starting ₹350); stamp paper & notary charges extra.",
                 "points": ["Structured bilingual/English draft preparation before printing", "Address, date-of-birth, surname & college gap declarations", "Clear printouts ready for stamp paper & notarization"],
                 "service_id": "24",
             },
             {
                 "tag": "Civil Registration Prep",
                 "title": "Marriage & Certificate Correction Prep",
-                "desc": "Marriage registration application assistance (starting ₹800) and birth/certificate spelling correction file compilation.",
+                "desc": "Marriage registration application assistance (starting ₹1,200) and birth/certificate spelling correction file compilation.",
                 "points": ["Couple, witness & venue proof checklist verification", "Scanned annexures for MBMC / municipal submissions", "Note: Legal representation is not included; strictly documentation help"],
                 "service_id": "27",
             },
@@ -2155,14 +2155,14 @@ SEO_LANDING_PAGES = [
             {
                 "tag": "MBMC & Society Drafting",
                 "title": "Property Tax Name-Change & Society NOC",
-                "desc": "Property tax / name-change application drafting (₹500) and Society NOC / share-certificate transfer request letters (starting ₹300).",
+                "desc": "Property tax / name-change application drafting (₹650) and Society NOC / share-certificate transfer request letters (starting ₹450).",
                 "points": ["MBMC property tax transfer form & enclosure checklist", "Indexing Index-II, sale agreement & society NOC drafts", "Formatted typed letters ready for society committee submission"],
                 "service_id": "28",
             },
             {
                 "tag": "Archive & Compliance",
                 "title": "Indexed Property Scanning & MahaRERA",
-                "desc": "High-DPI property file scanning into bookmarked PDF folders (starting ₹500) and MahaRERA agent documentation assistance.",
+                "desc": "High-DPI property file scanning into bookmarked PDF folders (starting ₹750) and MahaRERA agent documentation assistance.",
                 "points": ["Legal/A4 multi-page sale deed & chain agreement scanning", "Size-optimized PDFs for bank home loans or legal review", "MahaRERA new registration & renewal filing support"],
                 "service_id": "84",
             },
@@ -2204,21 +2204,21 @@ SEO_LANDING_PAGES = [
             {
                 "tag": "Parivahan Portal Filing",
                 "title": "Learner & Permanent Driving License",
-                "desc": "Online application assistance (₹400; official Parivahan / RTO fees extra at actuals) covering LL, permanent DL, renewal & address change.",
+                "desc": "Online application assistance (₹550; official Parivahan / RTO fees extra at actuals) covering LL, permanent DL, renewal & address change.",
                 "points": ["Aadhaar-based or non-Aadhaar Parivahan form & photo/sign upload", "Form 1 / 1A medical guidance & RTO test slot selection", "Printed application slip, Form 2/4 & fee receipt folder"],
                 "service_id": "13",
             },
             {
                 "tag": "Vehicle Ownership Transfer",
                 "title": "2-Wheeler & 4-Wheeler RC Transfer",
-                "desc": "Documentation & portal prep for two-wheeler (₹800) and four-wheeler (starting ₹1,200) ownership transfer & Form 29/30 preparation.",
+                "desc": "Documentation & portal prep for two-wheeler (₹1,000) and four-wheeler (starting ₹1,800) ownership transfer & Form 29/30 preparation.",
                 "points": ["Buyer/seller KYC, insurance & PUC validation before filing", "Form 29 & Form 30 neat printouts + Parivahan upload", "Chassis/engine pencil print checklist & submission folder"],
                 "service_id": "14",
             },
             {
                 "tag": "Clearance & Hypothecation",
                 "title": "Vehicle NOC & HP Termination",
-                "desc": "Inter-state NOC or loan hypothecation termination (Form 35 + Bank NOC) application preparation starting from ₹600.",
+                "desc": "Inter-state NOC or loan hypothecation termination (Form 35 + Bank NOC) application preparation starting from ₹800.",
                 "points": ["Bank Form 35 & loan closure NOC document verification", "Parivahan application entry & statutory fee challan print", "Reminder for mandatory physical RTO inspection where required"],
                 "service_id": "16",
             },
@@ -2235,8 +2235,8 @@ SEO_LANDING_PAGES = [
                 "Yes. While we handle the online Parivahan application, document uploads, fee payment guidance, and slot booking, the applicant must appear in person at the designated RTO (e.g., Thane / Vasai-Virar) for mandatory driving tests or physical checks where required.",
             ),
             (
-                "Are government RTO challan fees included in ₹400?",
-                "No. ₹400 is our transparent documentation and portal assistance fee. Official Parivahan/RTO statutory fees are paid separately at exact actuals with official receipts.",
+                "Are government RTO challan fees included in ₹550?",
+                "No. ₹550 is our transparent documentation and portal assistance fee. Official Parivahan/RTO statutory fees are paid separately at exact actuals with official receipts.",
             ),
             (
                 "Can you print Form 29, Form 30, and my Learner application on the spot?",
@@ -2260,7 +2260,7 @@ SEO_LANDING_PAGES = [
             {
                 "tag": "Aaple Sarkar Citizen Card",
                 "title": "Maharashtra Senior Citizen Certificate",
-                "desc": "End-to-end Aaple Sarkar portal form preparation & document upload (₹250 assistance fee; official statutory fees extra at actuals).",
+                "desc": "End-to-end Aaple Sarkar portal form preparation & document upload (₹300 assistance fee; official statutory fees extra at actuals).",
                 "points": ["Age verification (60+/65+ as per scheme), Aadhaar & photo upload", "Application tracking & certificate download on approval", "Printed & laminated certificate + optional PVC-style pocket card"],
                 "service_id": "22",
             },
@@ -2315,21 +2315,21 @@ SEO_LANDING_PAGES = [
             {
                 "tag": "Employment, Passport & Visa",
                 "title": "Police Clearance & Verification Prep",
-                "desc": "Online application assistance (₹300; official police portal fee extra at actuals) for employment PCC, character verification & tenant intimation.",
+                "desc": "Online application assistance (₹400; official police portal fee extra at actuals) for employment PCC, character verification & tenant intimation.",
                 "points": ["PCS Maharashtra portal entry & employer request letter scan", "Mira-Bhayandar / Thane tenant verification form & annexure upload", "Acknowledgement slip print for your local police station visit"],
                 "service_id": "12",
             },
             {
                 "tag": "IGR Leave & Licence Prep",
                 "title": "Online Rent Agreement Data Prep",
-                "desc": "Structured Leave & Licence data-preparation assistance (starting ₹500) & document checklist (₹400); stamp duty & registration charges extra.",
+                "desc": "Structured Leave & Licence data-preparation assistance (starting ₹700) & document checklist (₹550); stamp duty & registration charges extra.",
                 "points": ["Owner, tenant & 2 witness KYC verification before draft entry", "Monthly rent, deposit, lock-in & fixture clause preparation", "Draft review printout prior to authorized biometric e-registration"],
                 "service_id": "80",
             },
             {
                 "tag": "Housing Society Support",
                 "title": "Society NOC & Moving-In File",
-                "desc": "Complete tenant move-in folder including Society NOC request letter (starting ₹300), Aadhaar/PAN photocopies, and passport photos.",
+                "desc": "Complete tenant move-in folder including Society NOC request letter (starting ₹450), Aadhaar/PAN photocopies, and passport photos.",
                 "points": ["Formatted society intimation & tenant undertaking letters", "Immediate colour/B&W printouts & spiral/folder binding", "Accepted workflow support for housing societies across Bhayandar & Mira Road"],
                 "service_id": "82",
             },
@@ -2343,7 +2343,7 @@ SEO_LANDING_PAGES = [
         "faqs": [
             (
                 "What fees apply for a registered Online Rent Agreement?",
-                "Our assistance fee for Leave & Licence data preparation starts at ₹500 (checklist prep ₹400). Government stamp duty, registration fee, DHC, and authorized biometric/e-registration charges are payable separately at exact actuals.",
+                "Our assistance fee for Leave & Licence data preparation starts at ₹700 (checklist prep ₹550). Government stamp duty, registration fee, DHC, and authorized biometric/e-registration charges are payable separately at exact actuals.",
             ),
             (
                 "Does Police Verification require a physical police station visit?",
@@ -2377,7 +2377,7 @@ SEO_LANDING_PAGES = [
             {
                 "tag": "KYC & Compliance",
                 "title": "UAN KYC & Employer EPFO/ESIC",
-                "desc": "Assisted seeding of Bank Account, IFSC, PAN & Aadhaar KYC on UAN—plus Employer EPFO Registration (₹1,500) for businesses.",
+                "desc": "Assisted seeding of Bank Account, IFSC, PAN & Aadhaar KYC on UAN—plus Employer EPFO Registration (₹2,200) for businesses.",
                 "points": ["Cancelled cheque / passbook PDF resized to EPFO portal rules", "Tracking employer digital approval status on member portal", "New company EPFO & ESIC registration packages available"],
                 "service_id": "49",
             },
@@ -2405,7 +2405,7 @@ SEO_LANDING_PAGES = [
             ),
             (
                 "Do you also assist businesses in Bhayandar East with new EPFO/ESIC codes?",
-                "Yes. Companies, clinics, and commercial establishments can enquire for our EPFO Employer Registration (₹1,500) and combined EPFO + ESIC Package (₹2,500) assistance.",
+                "Yes. Companies, clinics, and commercial establishments can enquire for our EPFO Employer Registration (₹2,200) and combined EPFO + ESIC Package (₹4,000) assistance.",
             ),
         ],
         "related": ["health-senior-citizen-cards", "utility-ration-irctc", "maharashtra-certificates"],

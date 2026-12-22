@@ -3,7 +3,7 @@
     {
       "id": "1",
       "name": "New PAN application assistance",
-      "charge": "250",
+      "charge": "300",
       "price_type": "Fixed",
       "official_fee": "Extra at actual",
       "turnaround": "Same day / depends on portal",
@@ -16,7 +16,7 @@
     {
       "id": "2",
       "name": "PAN correction assistance",
-      "charge": "300",
+      "charge": "350",
       "price_type": "Fixed",
       "official_fee": "Extra at actual",
       "turnaround": "Same day / depends on portal",
@@ -29,7 +29,7 @@
     {
       "id": "3",
       "name": "PAN reprint / e-PAN assistance",
-      "charge": "150",
+      "charge": "180",
       "price_type": "Fixed",
       "official_fee": "Extra at actual",
       "turnaround": "Same day / depends on portal",
@@ -42,7 +42,7 @@
     {
       "id": "4",
       "name": "PAN–Aadhaar linking assistance",
-      "charge": "200",
+      "charge": "250",
       "price_type": "Fixed",
       "official_fee": "Extra at actual",
       "turnaround": "Same day / depends on portal",
@@ -94,7 +94,7 @@
     {
       "id": "8",
       "name": "Voter ID new application assistance",
-      "charge": "200",
+      "charge": "250",
       "price_type": "Fixed",
       "official_fee": "Extra at actual",
       "turnaround": "Same day / depends on portal",
@@ -107,7 +107,7 @@
     {
       "id": "9",
       "name": "Voter ID correction / update assistance",
-      "charge": "200",
+      "charge": "250",
       "price_type": "Fixed",
       "official_fee": "Extra at actual",
       "turnaround": "Same day / depends on portal",
@@ -120,7 +120,7 @@
     {
       "id": "10",
       "name": "Passport new application assistance",
-      "charge": "500",
+      "charge": "700",
       "price_type": "Fixed",
       "official_fee": "Extra at actual",
       "turnaround": "Same day / depends on portal",
@@ -133,7 +133,7 @@
     {
       "id": "11",
       "name": "Passport renewal assistance",
-      "charge": "500",
+      "charge": "700",
       "price_type": "Fixed",
       "official_fee": "Extra at actual",
       "turnaround": "Same day / depends on portal",
@@ -146,7 +146,7 @@
     {
       "id": "12",
       "name": "Police verification application assistance",
-      "charge": "300",
+      "charge": "400",
       "price_type": "Fixed",
       "official_fee": "Extra at actual",
       "turnaround": "Same day / depends on portal",
@@ -159,7 +159,7 @@
     {
       "id": "13",
       "name": "Driving licence online application assistance",
-      "charge": "400",
+      "charge": "550",
       "price_type": "Fixed",
       "official_fee": "Extra at actual",
       "turnaround": "Same day / depends on portal",
@@ -172,7 +172,7 @@
     {
       "id": "14",
       "name": "RC transfer assistance – two-wheeler",
-      "charge": "800",
+      "charge": "1000",
       "price_type": "Fixed",
       "official_fee": "Extra at actual",
       "turnaround": "Same day / depends on portal",
@@ -185,7 +185,7 @@
     {
       "id": "15",
       "name": "RC transfer assistance – four-wheeler",
-      "charge": "1200",
+      "charge": "1800",
       "price_type": "Starting from",
       "official_fee": "Extra at actual",
       "turnaround": "Same day / depends on portal",
@@ -198,7 +198,7 @@
     {
       "id": "16",
       "name": "Vehicle NOC / hypothecation assistance",
-      "charge": "600",
+      "charge": "800",
       "price_type": "Starting from",
       "official_fee": "Extra at actual",
       "turnaround": "Same day / depends on portal",
@@ -211,7 +211,7 @@
     {
       "id": "17",
       "name": "Income Certificate assistance",
-      "charge": "250",
+      "charge": "350",
       "price_type": "Fixed",
       "official_fee": "Extra at actual",
       "turnaround": "Same day / depends on portal",
@@ -224,7 +224,7 @@
     {
       "id": "18",
       "name": "Domicile Certificate assistance",
-      "charge": "300",
+      "charge": "400",
       "price_type": "Fixed",
       "official_fee": "Extra at actual",
       "turnaround": "Same day / depends on portal",
@@ -237,7 +237,7 @@
     {
       "id": "19",
       "name": "Age, Nationality & Domicile assistance",
-      "charge": "350",
+      "charge": "450",
       "price_type": "Fixed",
       "official_fee": "Extra at actual",
       "turnaround": "Same day / depends on portal",
@@ -250,7 +250,7 @@
     {
       "id": "20",
       "name": "Caste Certificate application assistance",
-      "charge": "400",
+      "charge": "550",
       "price_type": "Fixed",
       "official_fee": "Extra at actual",
       "turnaround": "Same day / depends on portal",
@@ -263,7 +263,7 @@
     {
       "id": "21",
       "name": "Non-Creamy Layer Certificate assistance",
-      "charge": "450",
+      "charge": "600",
       "price_type": "Fixed",
       "official_fee": "Extra at actual",
       "turnaround": "Same day / depends on portal",
@@ -276,7 +276,7 @@
     {
       "id": "22",
       "name": "Senior Citizen Certificate assistance",
-      "charge": "250",
+      "charge": "300",
       "price_type": "Fixed",
       "official_fee": "Extra at actual",
       "turnaround": "Same day / depends on portal",
@@ -289,7 +289,7 @@
     {
       "id": "23",
       "name": "Gazette name change documentation package",
-      "charge": "1500",
+      "charge": "2200",
       "price_type": "Starting from",
       "official_fee": "Extra at actual",
       "turnaround": "Same day / depends on portal",
@@ -302,7 +302,7 @@
     {
       "id": "24",
       "name": "Name change affidavit drafting assistance",
-      "charge": "400",
+      "charge": "500",
       "price_type": "Fixed",
       "official_fee": "Extra at actual",
       "turnaround": "Same day / depends on portal",
@@ -315,7 +315,7 @@
     {
       "id": "25",
       "name": "Gap affidavit / certificate drafting assistance",
-      "charge": "400",
+      "charge": "500",
       "price_type": "Fixed",
       "official_fee": "Extra at actual",
       "turnaround": "Same day / depends on portal",
@@ -328,7 +328,7 @@
     {
       "id": "26",
       "name": "General affidavit drafting assistance",
-      "charge": "300",
+      "charge": "350",
       "price_type": "Starting from",
       "official_fee": "Extra at actual",
       "turnaround": "Same day / depends on portal",
@@ -341,7 +341,7 @@
     {
       "id": "27",
       "name": "Marriage certificate application assistance",
-      "charge": "800",
+      "charge": "1200",
       "price_type": "Starting from",
       "official_fee": "Extra at actual",
       "turnaround": "Same day / depends on portal",
@@ -354,7 +354,7 @@
     {
       "id": "28",
       "name": "Property tax name-change application drafting",
-      "charge": "500",
+      "charge": "650",
       "price_type": "Fixed",
       "official_fee": "Extra at actual",
       "turnaround": "Same day / depends on portal",
@@ -367,7 +367,7 @@
     {
       "id": "29",
       "name": "Government grievance / petition drafting",
-      "charge": "500",
+      "charge": "650",
       "price_type": "Starting from",
       "official_fee": "Extra at actual",
       "turnaround": "Same day / depends on portal",
@@ -380,7 +380,7 @@
     {
       "id": "30",
       "name": "RTI application drafting assistance",
-      "charge": "500",
+      "charge": "600",
       "price_type": "Starting from",
       "official_fee": "Extra at actual",
       "turnaround": "Same day / depends on portal",
@@ -395,7 +395,7 @@
     {
       "id": "31",
       "name": "Udyam registration digital assistance",
-      "charge": "300",
+      "charge": "450",
       "price_type": "Fixed",
       "official_fee": "Extra at actual",
       "turnaround": "Same day / depends on portal",
@@ -408,7 +408,7 @@
     {
       "id": "32",
       "name": "Udyam update / activity update assistance",
-      "charge": "250",
+      "charge": "350",
       "price_type": "Fixed",
       "official_fee": "Extra at actual",
       "turnaround": "Same day / depends on portal",
@@ -421,7 +421,7 @@
     {
       "id": "33",
       "name": "Gumasta / Shop Act intimation assistance",
-      "charge": "500",
+      "charge": "750",
       "price_type": "Starting from",
       "official_fee": "Extra at actual",
       "turnaround": "Same day / depends on portal",
@@ -434,7 +434,7 @@
     {
       "id": "34",
       "name": "Shop Act registration assistance",
-      "charge": "800",
+      "charge": "1200",
       "price_type": "Starting from",
       "official_fee": "Extra at actual",
       "turnaround": "Same day / depends on portal",
@@ -447,7 +447,7 @@
     {
       "id": "35",
       "name": "GST new registration assistance",
-      "charge": "1200",
+      "charge": "2000",
       "price_type": "Starting from",
       "official_fee": "Extra at actual",
       "turnaround": "Same day / depends on portal",
@@ -460,7 +460,7 @@
     {
       "id": "36",
       "name": "GST amendment assistance",
-      "charge": "600",
+      "charge": "900",
       "price_type": "Starting from",
       "official_fee": "Extra at actual",
       "turnaround": "Same day / depends on portal",
@@ -473,7 +473,7 @@
     {
       "id": "37",
       "name": "GST cancellation assistance",
-      "charge": "800",
+      "charge": "1200",
       "price_type": "Starting from",
       "official_fee": "Extra at actual",
       "turnaround": "Same day / depends on portal",
@@ -486,7 +486,7 @@
     {
       "id": "38",
       "name": "GST LUT application assistance",
-      "charge": "500",
+      "charge": "750",
       "price_type": "Fixed",
       "official_fee": "Extra at actual",
       "turnaround": "Same day / depends on portal",
@@ -499,7 +499,7 @@
     {
       "id": "39",
       "name": "GST registration certificate download / basic portal help",
-      "charge": "200",
+      "charge": "250",
       "price_type": "Fixed",
       "official_fee": "Extra at actual",
       "turnaround": "Same day / depends on portal",
@@ -512,7 +512,7 @@
     {
       "id": "40",
       "name": "PTEC registration assistance",
-      "charge": "800",
+      "charge": "1200",
       "price_type": "Starting from",
       "official_fee": "Extra at actual",
       "turnaround": "Same day / depends on portal",
@@ -525,7 +525,7 @@
     {
       "id": "41",
       "name": "PTRC registration assistance",
-      "charge": "1000",
+      "charge": "1500",
       "price_type": "Starting from",
       "official_fee": "Extra at actual",
       "turnaround": "Same day / depends on portal",
@@ -538,7 +538,7 @@
     {
       "id": "42",
       "name": "PTEC + PTRC combined assistance",
-      "charge": "1500",
+      "charge": "2500",
       "price_type": "Starting from",
       "official_fee": "Extra at actual",
       "turnaround": "Same day / depends on portal",
@@ -551,7 +551,7 @@
     {
       "id": "43",
       "name": "IEC (Import Export Code) application assistance",
-      "charge": "1000",
+      "charge": "1500",
       "price_type": "Fixed",
       "official_fee": "Extra at actual",
       "turnaround": "Same day / depends on portal",
@@ -564,7 +564,7 @@
     {
       "id": "44",
       "name": "IEC modification / annual confirmation assistance",
-      "charge": "500",
+      "charge": "750",
       "price_type": "Fixed",
       "official_fee": "Extra at actual",
       "turnaround": "Same day / depends on portal",
@@ -577,7 +577,7 @@
     {
       "id": "45",
       "name": "Trademark application documentation assistance",
-      "charge": "1500",
+      "charge": "2500",
       "price_type": "Starting from",
       "official_fee": "Extra at actual",
       "turnaround": "Same day / depends on portal",
@@ -590,7 +590,7 @@
     {
       "id": "46",
       "name": "Trademark search report assistance",
-      "charge": "500",
+      "charge": "750",
       "price_type": "Starting from",
       "official_fee": "Extra at actual",
       "turnaround": "Same day / depends on portal",
@@ -603,7 +603,7 @@
     {
       "id": "47",
       "name": "EPFO employer registration assistance",
-      "charge": "1500",
+      "charge": "2200",
       "price_type": "Starting from",
       "official_fee": "Extra at actual",
       "turnaround": "Same day / depends on portal",
@@ -616,7 +616,7 @@
     {
       "id": "48",
       "name": "ESIC employer registration assistance",
-      "charge": "1500",
+      "charge": "2200",
       "price_type": "Starting from",
       "official_fee": "Extra at actual",
       "turnaround": "Same day / depends on portal",
@@ -629,7 +629,7 @@
     {
       "id": "49",
       "name": "EPFO + ESIC registration package",
-      "charge": "2500",
+      "charge": "4000",
       "price_type": "Starting from",
       "official_fee": "Extra at actual",
       "turnaround": "Same day / depends on portal",
@@ -642,7 +642,7 @@
     {
       "id": "50",
       "name": "Digital Signature Certificate coordination",
-      "charge": "800",
+      "charge": "1200",
       "price_type": "Starting from",
       "official_fee": "Extra at actual",
       "turnaround": "Same day / depends on portal",
@@ -655,7 +655,7 @@
     {
       "id": "51",
       "name": "Business bank-current-account documentation support",
-      "charge": "500",
+      "charge": "750",
       "price_type": "Starting from",
       "official_fee": "Extra at actual",
       "turnaround": "Same day / depends on portal",
@@ -668,7 +668,7 @@
     {
       "id": "52",
       "name": "Basic compliance document checklist consultation",
-      "charge": "500",
+      "charge": "700",
       "price_type": "Fixed",
       "official_fee": "Extra at actual",
       "turnaround": "Same day / depends on portal",
@@ -681,7 +681,7 @@
     {
       "id": "53",
       "name": "Company profile + registration document folder setup",
-      "charge": "1800",
+      "charge": "2500",
       "price_type": "Starting from",
       "official_fee": "Extra at actual",
       "turnaround": "Same day / depends on portal",
@@ -694,7 +694,7 @@
     {
       "id": "54",
       "name": "Business quotation/invoice template setup",
-      "charge": "500",
+      "charge": "750",
       "price_type": "Fixed",
       "official_fee": "Extra at actual",
       "turnaround": "Same day / depends on portal",
@@ -709,7 +709,7 @@
     {
       "id": "55",
       "name": "Retail drug licence application documentation assistance",
-      "charge": "2000",
+      "charge": "3500",
       "price_type": "Starting from",
       "official_fee": "Extra at actual",
       "turnaround": "Same day / depends on portal",
@@ -722,7 +722,7 @@
     {
       "id": "56",
       "name": "Wholesale drug licence application documentation assistance",
-      "charge": "2500",
+      "charge": "4500",
       "price_type": "Starting from",
       "official_fee": "Extra at actual",
       "turnaround": "Same day / depends on portal",
@@ -735,7 +735,7 @@
     {
       "id": "57",
       "name": "Retail + wholesale drug licence documentation package",
-      "charge": "3500",
+      "charge": "6500",
       "price_type": "Starting from",
       "official_fee": "Extra at actual",
       "turnaround": "Same day / depends on portal",
@@ -748,7 +748,7 @@
     {
       "id": "58",
       "name": "Drug licence amendment assistance",
-      "charge": "1000",
+      "charge": "1500",
       "price_type": "Starting from",
       "official_fee": "Extra at actual",
       "turnaround": "Same day / depends on portal",
@@ -761,7 +761,7 @@
     {
       "id": "59",
       "name": "Drug licence renewal / retention assistance",
-      "charge": "1000",
+      "charge": "1500",
       "price_type": "Starting from",
       "official_fee": "Extra at actual",
       "turnaround": "Same day / depends on portal",
@@ -774,7 +774,7 @@
     {
       "id": "60",
       "name": "Change of pharmacist documentation assistance",
-      "charge": "800",
+      "charge": "1200",
       "price_type": "Starting from",
       "official_fee": "Extra at actual",
       "turnaround": "Same day / depends on portal",
@@ -787,7 +787,7 @@
     {
       "id": "61",
       "name": "Change of premises / address documentation assistance",
-      "charge": "1500",
+      "charge": "2500",
       "price_type": "Starting from",
       "official_fee": "Extra at actual",
       "turnaround": "Same day / depends on portal",
@@ -800,7 +800,7 @@
     {
       "id": "62",
       "name": "Duplicate drug licence documentation assistance",
-      "charge": "500",
+      "charge": "800",
       "price_type": "Starting from",
       "official_fee": "Extra at actual",
       "turnaround": "Same day / depends on portal",
@@ -813,7 +813,7 @@
     {
       "id": "63",
       "name": "Pharmacist new registration application assistance",
-      "charge": "700",
+      "charge": "1000",
       "price_type": "Starting from",
       "official_fee": "Extra at actual",
       "turnaround": "Same day / depends on portal",
@@ -826,7 +826,7 @@
     {
       "id": "64",
       "name": "Pharmacist profile / registration portal assistance",
-      "charge": "400",
+      "charge": "600",
       "price_type": "Starting from",
       "official_fee": "Extra at actual",
       "turnaround": "Same day / depends on portal",
@@ -839,7 +839,7 @@
     {
       "id": "65",
       "name": "Clinic / diagnostic centre documentation consultation",
-      "charge": "1200",
+      "charge": "1800",
       "price_type": "Starting from",
       "official_fee": "Extra at actual",
       "turnaround": "Same day / depends on portal",
@@ -852,7 +852,7 @@
     {
       "id": "66",
       "name": "Biomedical-waste authorization documentation assistance",
-      "charge": "1500",
+      "charge": "2500",
       "price_type": "Starting from",
       "official_fee": "Extra at actual",
       "turnaround": "Same day / depends on portal",
@@ -865,7 +865,7 @@
     {
       "id": "67",
       "name": "Medical store complete business-document folder setup",
-      "charge": "1000",
+      "charge": "1500",
       "price_type": "Starting from",
       "official_fee": "Extra at actual",
       "turnaround": "Same day / depends on portal",
@@ -880,7 +880,7 @@
     {
       "id": "68",
       "name": "FSSAI Basic Registration assistance",
-      "charge": "800",
+      "charge": "1100",
       "price_type": "Starting from",
       "official_fee": "Extra at actual",
       "turnaround": "Same day / depends on portal",
@@ -893,7 +893,7 @@
     {
       "id": "69",
       "name": "FSSAI State Licence assistance",
-      "charge": "1500",
+      "charge": "2500",
       "price_type": "Starting from",
       "official_fee": "Extra at actual",
       "turnaround": "Same day / depends on portal",
@@ -906,7 +906,7 @@
     {
       "id": "70",
       "name": "FSSAI Central Licence assistance",
-      "charge": "2500",
+      "charge": "4000",
       "price_type": "Starting from",
       "official_fee": "Extra at actual",
       "turnaround": "Same day / depends on portal",
@@ -919,7 +919,7 @@
     {
       "id": "71",
       "name": "FSSAI renewal assistance",
-      "charge": "700",
+      "charge": "1000",
       "price_type": "Starting from",
       "official_fee": "Extra at actual",
       "turnaround": "Same day / depends on portal",
@@ -932,7 +932,7 @@
     {
       "id": "72",
       "name": "FSSAI modification assistance",
-      "charge": "800",
+      "charge": "1200",
       "price_type": "Starting from",
       "official_fee": "Extra at actual",
       "turnaround": "Same day / depends on portal",
@@ -945,7 +945,7 @@
     {
       "id": "73",
       "name": "Cloud kitchen startup documentation package",
-      "charge": "3999",
+      "charge": "5999",
       "price_type": "Starting from",
       "official_fee": "Extra at actual",
       "turnaround": "Same day / depends on portal",
@@ -958,7 +958,7 @@
     {
       "id": "74",
       "name": "Restaurant startup documentation package",
-      "charge": "4999",
+      "charge": "7999",
       "price_type": "Starting from",
       "official_fee": "Extra at actual",
       "turnaround": "Same day / depends on portal",
@@ -971,7 +971,7 @@
     {
       "id": "75",
       "name": "Menu design – single / small menu",
-      "charge": "600",
+      "charge": "900",
       "price_type": "Starting from",
       "official_fee": "Extra at actual",
       "turnaround": "Same day / depends on portal",
@@ -984,7 +984,7 @@
     {
       "id": "76",
       "name": "QR menu setup",
-      "charge": "500",
+      "charge": "750",
       "price_type": "Starting from",
       "official_fee": "Extra at actual",
       "turnaround": "Same day / depends on portal",
@@ -997,7 +997,7 @@
     {
       "id": "77",
       "name": "Restaurant Google Business Profile setup",
-      "charge": "800",
+      "charge": "1200",
       "price_type": "Starting from",
       "official_fee": "Extra at actual",
       "turnaround": "Same day / depends on portal",
@@ -1012,7 +1012,7 @@
     {
       "id": "78",
       "name": "MahaRERA agent registration documentation assistance",
-      "charge": "2500",
+      "charge": "3800",
       "price_type": "Starting from",
       "official_fee": "Extra at actual",
       "turnaround": "Same day / depends on portal",
@@ -1025,7 +1025,7 @@
     {
       "id": "79",
       "name": "MahaRERA agent renewal documentation assistance",
-      "charge": "2000",
+      "charge": "2800",
       "price_type": "Starting from",
       "official_fee": "Extra at actual",
       "turnaround": "Same day / depends on portal",
@@ -1038,7 +1038,7 @@
     {
       "id": "80",
       "name": "Property rent agreement data-preparation assistance",
-      "charge": "500",
+      "charge": "700",
       "price_type": "Starting from",
       "official_fee": "Extra at actual",
       "turnaround": "Same day / depends on portal",
@@ -1051,7 +1051,7 @@
     {
       "id": "81",
       "name": "Leave & licence document checklist assistance",
-      "charge": "400",
+      "charge": "550",
       "price_type": "Fixed",
       "official_fee": "Extra at actual",
       "turnaround": "Same day / depends on portal",
@@ -1064,7 +1064,7 @@
     {
       "id": "82",
       "name": "Society NOC / request letter drafting",
-      "charge": "300",
+      "charge": "450",
       "price_type": "Starting from",
       "official_fee": "Extra at actual",
       "turnaround": "Same day / depends on portal",
@@ -1077,7 +1077,7 @@
     {
       "id": "83",
       "name": "Property name-change application drafting",
-      "charge": "500",
+      "charge": "650",
       "price_type": "Starting from",
       "official_fee": "Extra at actual",
       "turnaround": "Same day / depends on portal",
@@ -1090,7 +1090,7 @@
     {
       "id": "84",
       "name": "Property document scanning & indexed PDF folder",
-      "charge": "500",
+      "charge": "750",
       "price_type": "Starting from",
       "official_fee": "Extra at actual",
       "turnaround": "Same day / depends on portal",
@@ -1103,7 +1103,7 @@
     {
       "id": "85",
       "name": "Real-estate broker digital business setup",
-      "charge": "2500",
+      "charge": "3500",
       "price_type": "Starting from",
       "official_fee": "Extra at actual",
       "turnaround": "Same day / depends on portal",
@@ -1116,7 +1116,7 @@
     {
       "id": "86",
       "name": "Property listing poster / creative",
-      "charge": "300",
+      "charge": "450",
       "price_type": "Per creative",
       "official_fee": "Extra at actual",
       "turnaround": "Same day / depends on portal",
@@ -1129,7 +1129,7 @@
     {
       "id": "87",
       "name": "Property brochure / project presentation",
-      "charge": "1500",
+      "charge": "2200",
       "price_type": "Starting from",
       "official_fee": "Extra at actual",
       "turnaround": "Same day / depends on portal",
@@ -1144,7 +1144,7 @@
     {
       "id": "88",
       "name": "Amazon seller account setup assistance",
-      "charge": "1000",
+      "charge": "1500",
       "price_type": "Starting from",
       "official_fee": "Extra at actual",
       "turnaround": "Same day / depends on portal",
@@ -1157,7 +1157,7 @@
     {
       "id": "89",
       "name": "Flipkart seller account setup assistance",
-      "charge": "1000",
+      "charge": "1500",
       "price_type": "Starting from",
       "official_fee": "Extra at actual",
       "turnaround": "Same day / depends on portal",
@@ -1170,7 +1170,7 @@
     {
       "id": "90",
       "name": "Meesho seller account setup assistance",
-      "charge": "800",
+      "charge": "1200",
       "price_type": "Starting from",
       "official_fee": "Extra at actual",
       "turnaround": "Same day / depends on portal",
@@ -1183,7 +1183,7 @@
     {
       "id": "91",
       "name": "Marketplace product listing – basic",
-      "charge": "150",
+      "charge": "200",
       "price_type": "Per SKU",
       "official_fee": "Extra at actual",
       "turnaround": "Same day / depends on portal",
@@ -1196,7 +1196,7 @@
     {
       "id": "92",
       "name": "Marketplace optimized product listing",
-      "charge": "300",
+      "charge": "400",
       "price_type": "Per SKU",
       "official_fee": "Extra at actual",
       "turnaround": "Same day / depends on portal",
@@ -1209,7 +1209,7 @@
     {
       "id": "93",
       "name": "10-product seller listing package",
-      "charge": "2000",
+      "charge": "3000",
       "price_type": "Package",
       "official_fee": "Extra at actual",
       "turnaround": "Same day / depends on portal",
@@ -1222,7 +1222,7 @@
     {
       "id": "94",
       "name": "Product catalogue PDF",
-      "charge": "1500",
+      "charge": "2200",
       "price_type": "Starting from",
       "official_fee": "Extra at actual",
       "turnaround": "Same day / depends on portal",
@@ -1235,7 +1235,7 @@
     {
       "id": "95",
       "name": "Product image cleanup / white background",
-      "charge": "100",
+      "charge": "120",
       "price_type": "Per image",
       "official_fee": "Extra at actual",
       "turnaround": "Same day / depends on portal",
@@ -1248,7 +1248,7 @@
     {
       "id": "96",
       "name": "Export quotation / proforma invoice template",
-      "charge": "600",
+      "charge": "900",
       "price_type": "Starting from",
       "official_fee": "Extra at actual",
       "turnaround": "Same day / depends on portal",
@@ -1261,7 +1261,7 @@
     {
       "id": "97",
       "name": "Import-export starter documentation package",
-      "charge": "4999",
+      "charge": "6999",
       "price_type": "Starting from",
       "official_fee": "Extra at actual",
       "turnaround": "Same day / depends on portal",
@@ -1328,7 +1328,7 @@
     {
       "id": "102",
       "name": "Scholarship application assistance",
-      "charge": "300",
+      "charge": "350",
       "price_type": "Starting from",
       "official_fee": "Extra at actual",
       "turnaround": "Same day / depends on portal",
@@ -1341,7 +1341,7 @@
     {
       "id": "103",
       "name": "Competitive exam application assistance",
-      "charge": "250",
+      "charge": "300",
       "price_type": "Fixed",
       "official_fee": "Extra at actual",
       "turnaround": "Same day / depends on portal",
@@ -1354,7 +1354,7 @@
     {
       "id": "104",
       "name": "Government job application assistance",
-      "charge": "250",
+      "charge": "300",
       "price_type": "Fixed",
       "official_fee": "Extra at actual",
       "turnaround": "Same day / depends on portal",
@@ -1367,7 +1367,7 @@
     {
       "id": "105",
       "name": "Private job online application assistance",
-      "charge": "150",
+      "charge": "200",
       "price_type": "Fixed",
       "official_fee": "Extra at actual",
       "turnaround": "Same day / depends on portal",
@@ -1380,7 +1380,7 @@
     {
       "id": "106",
       "name": "Basic resume creation",
-      "charge": "300",
+      "charge": "400",
       "price_type": "Fixed",
       "official_fee": "Extra at actual",
       "turnaround": "Same day / depends on portal",
@@ -1393,7 +1393,7 @@
     {
       "id": "107",
       "name": "Professional resume creation",
-      "charge": "500",
+      "charge": "700",
       "price_type": "Fixed",
       "official_fee": "Extra at actual",
       "turnaround": "Same day / depends on portal",
@@ -1406,7 +1406,7 @@
     {
       "id": "108",
       "name": "ATS-optimized resume",
-      "charge": "700",
+      "charge": "1000",
       "price_type": "Fixed",
       "official_fee": "Extra at actual",
       "turnaround": "Same day / depends on portal",
@@ -1419,7 +1419,7 @@
     {
       "id": "109",
       "name": "Resume + cover letter package",
-      "charge": "850",
+      "charge": "1200",
       "price_type": "Fixed",
       "official_fee": "Extra at actual",
       "turnaround": "Same day / depends on portal",
@@ -1432,7 +1432,7 @@
     {
       "id": "110",
       "name": "LinkedIn profile optimization",
-      "charge": "700",
+      "charge": "1000",
       "price_type": "Fixed",
       "official_fee": "Extra at actual",
       "turnaround": "Same day / depends on portal",
@@ -1445,7 +1445,7 @@
     {
       "id": "111",
       "name": "Resume + LinkedIn package",
-      "charge": "1200",
+      "charge": "1800",
       "price_type": "Package",
       "official_fee": "Extra at actual",
       "turnaround": "Same day / depends on portal",
@@ -1458,7 +1458,7 @@
     {
       "id": "112",
       "name": "Statement of Purpose / scholarship essay",
-      "charge": "800",
+      "charge": "1200",
       "price_type": "Starting from",
       "official_fee": "Extra at actual",
       "turnaround": "Same day / depends on portal",
@@ -1486,7 +1486,7 @@
     {
       "id": "114",
       "name": "Simple social media poster",
-      "charge": "300",
+      "charge": "400",
       "price_type": "Per creative",
       "official_fee": "Extra at actual",
       "turnaround": "Same day / depends on portal",
@@ -1499,7 +1499,7 @@
     {
       "id": "115",
       "name": "Premium social media poster",
-      "charge": "500",
+      "charge": "750",
       "price_type": "Per creative",
       "official_fee": "Extra at actual",
       "turnaround": "Same day / depends on portal",
@@ -1512,7 +1512,7 @@
     {
       "id": "116",
       "name": "Festival social post",
-      "charge": "250",
+      "charge": "350",
       "price_type": "Per creative",
       "official_fee": "Extra at actual",
       "turnaround": "Same day / depends on portal",
@@ -1525,7 +1525,7 @@
     {
       "id": "117",
       "name": "Visiting card design",
-      "charge": "500",
+      "charge": "700",
       "price_type": "Fixed",
       "official_fee": "Extra at actual",
       "turnaround": "Same day / depends on portal",
@@ -1538,7 +1538,7 @@
     {
       "id": "118",
       "name": "Letterhead design",
-      "charge": "400",
+      "charge": "600",
       "price_type": "Fixed",
       "official_fee": "Extra at actual",
       "turnaround": "Same day / depends on portal",
@@ -1551,7 +1551,7 @@
     {
       "id": "119",
       "name": "Invoice / challan / bill-book design",
-      "charge": "500",
+      "charge": "750",
       "price_type": "Starting from",
       "official_fee": "Extra at actual",
       "turnaround": "Same day / depends on portal",
@@ -1564,7 +1564,7 @@
     {
       "id": "120",
       "name": "Shop board / banner design",
-      "charge": "700",
+      "charge": "1000",
       "price_type": "Starting from",
       "official_fee": "Extra at actual",
       "turnaround": "Same day / depends on portal",
@@ -1577,7 +1577,7 @@
     {
       "id": "121",
       "name": "Basic logo design",
-      "charge": "1000",
+      "charge": "1500",
       "price_type": "Starting from",
       "official_fee": "Extra at actual",
       "turnaround": "Same day / depends on portal",
@@ -1590,7 +1590,7 @@
     {
       "id": "122",
       "name": "Professional logo + mini brand kit",
-      "charge": "1800",
+      "charge": "3000",
       "price_type": "Starting from",
       "official_fee": "Extra at actual",
       "turnaround": "Same day / depends on portal",
@@ -1603,7 +1603,7 @@
     {
       "id": "123",
       "name": "Brochure design",
-      "charge": "1500",
+      "charge": "2200",
       "price_type": "Starting from",
       "official_fee": "Extra at actual",
       "turnaround": "Same day / depends on portal",
@@ -1616,7 +1616,7 @@
     {
       "id": "124",
       "name": "Company profile design & writing",
-      "charge": "2500",
+      "charge": "3500",
       "price_type": "Starting from",
       "official_fee": "Extra at actual",
       "turnaround": "Same day / depends on portal",
@@ -1629,7 +1629,7 @@
     {
       "id": "125",
       "name": "Business proposal document",
-      "charge": "1500",
+      "charge": "2200",
       "price_type": "Starting from",
       "official_fee": "Extra at actual",
       "turnaround": "Same day / depends on portal",
@@ -1642,7 +1642,7 @@
     {
       "id": "126",
       "name": "WhatsApp Business setup & catalogue assistance",
-      "charge": "700",
+      "charge": "1000",
       "price_type": "Starting from",
       "official_fee": "Extra at actual",
       "turnaround": "Same day / depends on portal",
@@ -1655,7 +1655,7 @@
     {
       "id": "127",
       "name": "Google Business Profile setup assistance",
-      "charge": "800",
+      "charge": "1200",
       "price_type": "Starting from",
       "official_fee": "Extra at actual",
       "turnaround": "Same day / depends on portal",
@@ -1668,7 +1668,7 @@
     {
       "id": "128",
       "name": "Facebook / Instagram business-page setup",
-      "charge": "800",
+      "charge": "1200",
       "price_type": "Starting from",
       "official_fee": "Extra at actual",
       "turnaround": "Same day / depends on portal",
@@ -1681,7 +1681,7 @@
     {
       "id": "129",
       "name": "Basic 1-page business website",
-      "charge": "5000",
+      "charge": "7500",
       "price_type": "Starting from",
       "official_fee": "Extra at actual",
       "turnaround": "Same day / depends on portal",
@@ -1694,7 +1694,7 @@
     {
       "id": "130",
       "name": "Professional multi-page website",
-      "charge": "10000",
+      "charge": "15000",
       "price_type": "Starting from",
       "official_fee": "Extra at actual",
       "turnaround": "Same day / depends on portal",
@@ -1707,7 +1707,7 @@
     {
       "id": "131",
       "name": "Digital business starter package",
-      "charge": "3999",
+      "charge": "5999",
       "price_type": "Package",
       "official_fee": "Extra at actual",
       "turnaround": "Same day / depends on portal",
@@ -1720,7 +1720,7 @@
     {
       "id": "132",
       "name": "Monthly social media content – 12 creatives",
-      "charge": "4500",
+      "charge": "6500",
       "price_type": "Package",
       "official_fee": "Extra at actual",
       "turnaround": "Same day / depends on portal",
@@ -1733,7 +1733,7 @@
     {
       "id": "133",
       "name": "AI-assisted business documentation session",
-      "charge": "500",
+      "charge": "750",
       "price_type": "Per session",
       "official_fee": "Extra at actual",
       "turnaround": "Same day / depends on portal",
@@ -1891,7 +1891,7 @@
     {
       "id": "145",
       "name": "Old photo restoration – basic",
-      "charge": "300",
+      "charge": "350",
       "price_type": "Starting from",
       "official_fee": "Included in print rate",
       "turnaround": "Same-day / 24 hr turnaround",
@@ -1904,7 +1904,7 @@
     {
       "id": "146",
       "name": "Advanced photo restoration",
-      "charge": "500",
+      "charge": "700",
       "price_type": "Starting from",
       "official_fee": "Included in print rate",
       "turnaround": "1–2 working days",
@@ -1917,7 +1917,7 @@
     {
       "id": "147",
       "name": "Family photo / composition edit",
-      "charge": "500",
+      "charge": "700",
       "price_type": "Starting from",
       "official_fee": "Included in print rate",
       "turnaround": "1–2 working days",
@@ -1930,7 +1930,7 @@
     {
       "id": "148",
       "name": "Photo collage design",
-      "charge": "500",
+      "charge": "650",
       "price_type": "Starting from",
       "official_fee": "Included in print rate",
       "turnaround": "Same-day / 24 hr turnaround",
@@ -1943,7 +1943,7 @@
     {
       "id": "149",
       "name": "Custom PVC ID card",
-      "charge": "150",
+      "charge": "180",
       "price_type": "Per card",
       "official_fee": "Included in print rate",
       "turnaround": "Same-day pickup",
@@ -1956,7 +1956,7 @@
     {
       "id": "150",
       "name": "Employee ID card – first card with design",
-      "charge": "200",
+      "charge": "250",
       "price_type": "First card",
       "official_fee": "Included in print rate",
       "turnaround": "Same-day / 24 hr turnaround",
@@ -1982,7 +1982,7 @@
     {
       "id": "152",
       "name": "Document typing – English/Hindi/Marathi",
-      "charge": "50",
+      "charge": "60",
       "price_type": "Per page",
       "official_fee": "Included in print rate",
       "turnaround": "Same-day / 24 hr turnaround",
